@@ -42,7 +42,7 @@ jobs:
 
       - name: Save changes
         run: |
-          git add data index.html ar sitemap.xml
+          git add data index.html 404.html ar projects sitemap.xml
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -53,7 +53,7 @@ jobs:
       - name: Collect the public files
         run: |
           mkdir _site
-          cp -r index.html ar style.css sitemap.xml img fonts cv _site/
+          cp -r index.html 404.html ar projects style.css robots.txt sitemap.xml img fonts cv _site/
 
       - uses: actions/configure-pages@v5
 

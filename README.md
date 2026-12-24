@@ -14,7 +14,13 @@ To change what shows, edit `"github"` in `data/site.json`: `hide` leaves reposit
 2. Run `node build.mjs`. It needs Node and nothing else.
 3. Commit. Pushing to `main` publishes the site.
 
-Images go in `img/` as WebP files. The CV is `cv/Bahaa-Mohammed-CV.pdf`.
+## Client projects and reviews
+
+Each entry in `"projects"` gets a card on the home page and its own page in both languages. `gallery` lists its pictures, and `video` is optional.
+
+Add a review to `"quotes"` as `{"name", "role_en", "role_ar", "en", "ar"}`. The section appears once there is one. Only use words a client really wrote and agreed to share.
+
+Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for each project. The CV is `cv/Bahaa-Mohammed-CV.pdf`.
 
 ## Fonts
 

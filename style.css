@@ -6,6 +6,7 @@
 :root{color-scheme:light dark;--amber:#ffc21a;--ink:#15140f;--bg:#fff;--text:#15140f;--soft:#55534a;--rule:#dcdad2;--display:Kufam,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#15140f;--text:#f6f4ec;--soft:#b9b6a9;--rule:#3a3830}}
 *{box-sizing:border-box;margin:0;padding:0}
+@view-transition{navigation:auto}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:300 1.0625rem/1.65 Readex,sans-serif;background:var(--bg);color:var(--text)}
 img{display:block;max-width:100%;height:auto}
@@ -74,6 +75,44 @@ section{scroll-margin-top:1rem}
 .tools time{font-size:.95rem}
 .note{margin-top:1.25rem}
 
+.quotes{background:var(--ink);color:#fff;padding-block:5rem}
+.quotes figure{margin-top:2.5rem;max-width:52rem}
+.quotes blockquote{font:600 clamp(1.5rem,3vw,2.3rem)/1.35 var(--display)}
+.quotes figcaption{margin-top:1rem;color:var(--amber)}
+
+.dark{--room:#0f0f10;--fg:#fff;--line:#ffffff40}
+.cream{--room:#ecdccc;--fg:#2a1a12;--line:#2a1a1240}
+.red{--room:#9b2a12;--fg:#fff;--line:#ffffff50}
+.case{background:linear-gradient(var(--room) calc(100% - 11rem),var(--bg) 0);color:var(--fg)}
+.case-top{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem 5rem;align-items:end;padding-block:3.5rem 3.5rem}
+.case-top p{margin-top:1.25rem;font-size:1.2rem;max-width:34rem}
+.case-top .btn{margin-top:1.75rem;background:var(--fg);border-color:var(--fg);color:var(--room)}
+.case-top dl div{padding-block:.8rem;border-top:1px solid var(--line)}
+.case-top dt{font-weight:600}
+.case-picture img,.case-picture video{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:1rem;box-shadow:0 1.5rem 4rem #0003;background:#fff}
+.telling{display:grid;grid-template-columns:1fr 1.6fr;gap:1.25rem 4rem;padding-top:5rem}
+.telling h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.telling>p{font-size:1.2rem;max-width:42rem}
+.telling dl{border-top:2px solid var(--text)}
+.telling dl div{padding-block:1.1rem;border-bottom:1px solid var(--rule)}
+.telling dt{font:600 1.25rem/1.3 var(--display)}
+.telling dd{margin-top:.25rem;color:var(--soft)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;padding-top:5rem}
+.gallery img{width:100%;border-radius:.9rem;outline:1px solid var(--rule);outline-offset:-1px}
+.gallery figcaption{margin-top:.75rem;color:var(--soft)}
+.gallery .phone{grid-column:1/-1}
+.gallery .phone div{display:flex;justify-content:center;gap:2rem;padding:3rem 1.25rem 0;height:34rem;overflow:hidden;background:var(--amber);border-radius:1rem}
+.gallery .phone img{width:min(46%,290px);height:auto;align-self:start;border-radius:2.2rem;outline:7px solid var(--ink);outline-offset:0}
+.next{display:block;margin-top:6rem;background:var(--room);color:var(--fg);text-decoration:none}
+.next .wrap{display:block;padding-block:3.5rem}
+.next small{display:block;font-size:1.05rem}
+.next b{font:800 clamp(2.2rem,6vw,4.6rem)/1.15 var(--display)}
+.next:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.15em}
+.missing{background:var(--amber);color:var(--ink)}
+.missing main{display:grid;gap:4rem;align-content:center;min-height:100vh;padding-block:3rem}
+.missing h1{font-size:clamp(2.2rem,6vw,4rem)}
+.missing p{margin-block:1rem 1.5rem;font-size:1.2rem;font-weight:400}
+
 footer{background:var(--amber);color:var(--ink);padding-block:5rem 2rem}
 footer h2{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:800;max-width:14ch}
 footer p{font-size:1.15rem;margin-top:1rem;font-weight:400}
@@ -95,7 +134,14 @@ footer p{font-size:1.15rem;margin-top:1rem;font-weight:400}
   .process li::before{top:.45rem;inset-inline-start:-9px}
   .tools li{grid-template-columns:1fr auto}
   .tools p{grid-column:1/-1;grid-row:2}
+  .case-top,.telling,.gallery{grid-template-columns:minmax(0,1fr)}
+  .case-top{gap:2rem;padding-block:2rem 2.5rem}
+  .case{background:linear-gradient(var(--room) calc(100% - 5rem),var(--bg) 0)}
+  .telling,.gallery{padding-top:3.5rem}
+  .gallery .phone div{gap:1rem;height:24rem;padding-top:2rem}
+  .gallery .phone img{border-radius:1.5rem;outline-width:4px}
+  .next{margin-top:4rem}
   .foot span:last-child{margin-inline-start:0}
 }
 @media (max-width:480px){.actions .btn{flex:1 1 100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}html{scroll-behavior:auto}}
