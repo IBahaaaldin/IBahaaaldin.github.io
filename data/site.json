@@ -208,16 +208,16 @@
       "show": true,
       "reason": "paid, live users",
       "url": "https://hashtagsstudios.com",
-      "image": "app-casting",
+      "image": "hashtags",
       "en": {
         "name": "Hashtags Studio",
         "summary": "A casting platform where companies post jobs, book talent and pay. I'm the only developer.",
-        "alt": "Hashtags Studio app showing a casting with pay, dates and location"
+        "alt": "Hashtags Studios home page: One platform. Every skill."
       },
       "ar": {
         "name": "هاشتاغز ستوديو",
         "summary": "منصة كاستينغ تنشر فيها الشركات الوظائف وتحجز المواهب وتدفع. أنا المطوّر الوحيد.",
-        "alt": "تطبيق هاشتاغز ستوديو يعرض فرصة كاستينغ مع الأجر والتواريخ والموقع"
+        "alt": "الصفحة الرئيسية لموقع هاشتاغز ستوديو"
       }
     },
     {
@@ -228,12 +228,12 @@
       "image": "designers-puzzle",
       "en": {
         "name": "Designers Puzzle",
-        "summary": "A marketplace where customers book designers, agree on a quote and pay.",
+        "summary": "A home and interiors marketplace. Customers shop, book verified designers and get clear quotes.",
         "alt": "Designers Puzzle home page"
       },
       "ar": {
         "name": "ديزاينرز بازل",
-        "summary": "سوق يحجز فيه العملاء المصممين ويتفقون على السعر ويدفعون.",
+        "summary": "سوق للمنازل والديكور. يتسوّق فيه العملاء ويحجزون مصممين موثّقين ويحصلون على عروض أسعار واضحة.",
         "alt": "الصفحة الرئيسية لموقع ديزاينرز بازل"
       }
     },
