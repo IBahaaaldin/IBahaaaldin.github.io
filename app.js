@@ -355,6 +355,38 @@ function food(box) {
     if (!b.isConnected) ($(same, phone) || $('button', phone))?.focus({ preventScroll: true });
   });
   box.addEventListener('focusin', (e) => { const i = phones.indexOf(e.target.closest('.phone')); if (i >= 0 && row.classList.contains('one') && e.target.matches(':focus-visible')) go(i, true); });
+  // One phone at a time can also be swiped. The phones follow the finger, then settle on the nearest one.
+  let from = null, dragged = false;
+  const at = () => phones.findIndex((p) => p.classList.contains('on')), way = root.dir === 'rtl' ? -1 : 1;
+  row.addEventListener('pointerdown', (e) => {
+    dragged = false;
+    if (e.isPrimary && e.button === 0 && row.classList.contains('one')) from = { x: e.clientX, y: e.clientY, when: e.timeStamp };
+  });
+  row.addEventListener('pointermove', (e) => {
+    if (!from || !e.isPrimary) return;
+    const x = e.clientX - from.x;
+    if (!dragged) {
+      if (Math.abs(x) < 8 || Math.abs(x) < Math.abs(e.clientY - from.y)) return;
+      dragged = true;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add('drag');
+    }
+    const end = !phones[at() - Math.sign(x) * way];
+    row.style.setProperty('--drag', `${end ? x * 0.25 : x}px`);
+  });
+  const settle = (e) => {
+    if (from && dragged) {
+      const x = e.clientX - from.x, fast = Math.abs(x) / Math.max(1, e.timeStamp - from.when) > 0.4;
+      const next = clamp(at() - (e.type === 'pointerup' && (fast || Math.abs(x) > 60) ? Math.sign(x) * way : 0), 0, phones.length - 1);
+      row.classList.remove('drag');
+      row.style.removeProperty('--drag');
+      go(next, true);
+    }
+    from = null;
+  };
+  ['pointerup', 'pointercancel'].forEach((n) => row.addEventListener(n, settle));
+  // Letting go after a swipe is not a tap on what is under the finger.
+  box.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
   new ResizeObserver(() => row.classList.toggle('one', getComputedStyle(row).getPropertyValue('--one').trim() === '1')).observe(box);
   drawMenu(); drawDish(); drawBag(); go(0, true);
 }

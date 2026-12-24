@@ -267,8 +267,12 @@ button.round{background:#f1f2f6!important}
 .sheet>.main{width:100%}
 [dir=rtl] .screen .round .icon:has([d^="M14.5"]){scale:-1 1}
 @container food (max-width:37rem){
-  .phones{--one:1;--wide:min((var(--tall) - 2rem)*.475,72cqw);justify-content:flex-start;gap:.9rem;padding-inline-start:calc((100cqw - var(--wide))/2);translate:calc(var(--at,0)*-1*(var(--wide) + .9rem));transition:translate .45s cubic-bezier(.3,1,.4,1)}
-  [dir=rtl] .phones{translate:calc(var(--at,0)*(var(--wide) + .9rem))}
+  .phones{--one:1;--wide:min((var(--tall) - 2rem)*.475,72cqw);justify-content:flex-start;gap:.9rem;padding-inline-start:calc((100cqw - var(--wide))/2);translate:calc(var(--at,0)*-1*(var(--wide) + .9rem) + var(--drag,0px));transition:translate .45s cubic-bezier(.3,1,.4,1)}
+  [dir=rtl] .phones{translate:calc(var(--at,0)*(var(--wide) + .9rem) + var(--drag,0px))}
+  .phones,.phones *{touch-action:pan-y!important}
+  .phones{user-select:none;-webkit-user-select:none}
+  .phones img{pointer-events:none}
+  .phones.drag{transition:none}
   .phone{transition:opacity .3s,scale .45s}
   .phone:not(.on){opacity:.75;scale:.94}
   .phone:not(.on) .screen{pointer-events:none}
