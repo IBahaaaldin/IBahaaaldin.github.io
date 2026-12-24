@@ -48,7 +48,7 @@
         ],
         [
           "AI features",
-          "Assistants, translation and checks inside a product you already have."
+          "Reading, translating and checking, inside a product you already have."
         ]
       ],
       "aboutHeading": "My story",
@@ -156,34 +156,44 @@
         "lamp": "A desk lamp in 3D. Use the arrow keys to turn it."
       },
       "tryIt": "Samples I made. Try them.",
-      "market": {
-        "name": "Layali",
-        "shops": [
-          "Qamar",
-          "Noor",
-          "Qamar",
-          "Sadaf"
-        ],
-        "names": [
-          "Terracotta",
-          "Sand",
-          "Olive",
-          "Black"
-        ],
-        "lamps": "Lamps",
-        "from": "Shops",
-        "total": "Total",
+      "hall": {
+        "name": "Masrah",
+        "title": "A night of oud",
+        "when": "Friday, 9:00 PM",
+        "stage": "Stage",
+        "map": "Seats. Use the arrow keys to move and Space to choose.",
+        "row": "Row",
+        "seat": "seat",
         "currency": "AED {n}",
-        "pay": "Pay once",
-        "paid": "Paid",
-        "done": "Paid once. Each shop got its share."
+        "taken": "taken",
+        "none": "Choose your seats.",
+        "total": "Total",
+        "pay": "Pay",
+        "done": "Booked. See you on Friday.",
+        "again": "Book again",
+        "comma": ", "
       },
-      "app": {
-        "name": "Desk lamp",
-        "off": "Off",
-        "slider": "Brightness"
+      "sky": {
+        "city": "Dubai",
+        "night": "Night",
+        "dawn": "Dawn",
+        "golden": "Golden hour",
+        "day": "Daylight",
+        "dusk": "Dusk",
+        "rise": "Sunrise",
+        "set": "Sunset",
+        "now": "Now",
+        "slider": "Time of day"
       },
-      "tongues": "Shop language"
+      "reader": {
+        "hint": "Draw a number from 0 to 9",
+        "pad": "Drawing area",
+        "sure": "{n}% sure",
+        "unsure": "Not sure yet",
+        "note": "A small neural network reads it, here on your device.",
+        "draw": "Draw one for me",
+        "clear": "Clear"
+      }
     },
     "ar": {
       "name": "بهاء محمد",
@@ -223,7 +233,7 @@
         ],
         [
           "مزايا الذكاء الاصطناعي",
-          "مساعد ذكي وترجمة وفحص آلي داخل منتجك الحالي."
+          "قراءة وترجمة وفحص آلي داخل منتجك الحالي."
         ]
       ],
       "aboutHeading": "قصتي",
@@ -331,34 +341,44 @@
         "lamp": "مصباح مكتب ثلاثي الأبعاد. استخدم الأسهم لتديره."
       },
       "tryIt": "نماذج من صنعي. جرّبها.",
-      "market": {
-        "name": "ليالي",
-        "shops": [
-          "قمر",
-          "نور",
-          "قمر",
-          "صدف"
-        ],
-        "names": [
-          "طيني",
-          "رملي",
-          "زيتوني",
-          "أسود"
-        ],
-        "lamps": "المصابيح",
-        "from": "المتاجر",
-        "total": "المجموع",
+      "hall": {
+        "name": "مسرح",
+        "title": "ليلة عود",
+        "when": "الجمعة، 9:00 مساءً",
+        "stage": "المسرح",
+        "map": "المقاعد. تنقّل بالأسهم واختر بزر المسافة.",
+        "row": "الصف",
+        "seat": "المقعد",
         "currency": "{n} د.إ",
-        "pay": "ادفع مرة واحدة",
-        "paid": "تم الدفع",
-        "done": "دفعة واحدة، وكل متجر أخذ حصته."
+        "taken": "محجوز",
+        "none": "اختر مقاعدك.",
+        "total": "المجموع",
+        "pay": "ادفع",
+        "done": "تم الحجز. نراك يوم الجمعة.",
+        "again": "احجز من جديد",
+        "comma": "، "
       },
-      "app": {
-        "name": "مصباح المكتب",
-        "off": "مطفأ",
-        "slider": "السطوع"
+      "sky": {
+        "city": "دبي",
+        "night": "ليل",
+        "dawn": "فجر",
+        "golden": "الساعة الذهبية",
+        "day": "نهار",
+        "dusk": "غسق",
+        "rise": "الشروق",
+        "set": "الغروب",
+        "now": "الآن",
+        "slider": "وقت اليوم"
       },
-      "tongues": "لغة المتجر"
+      "reader": {
+        "hint": "ارسم رقمًا من 0 إلى 9",
+        "pad": "مساحة الرسم",
+        "sure": "متأكد بنسبة {n}%",
+        "unsure": "لست متأكدًا بعد",
+        "note": "تقرؤه شبكة عصبية صغيرة على جهازك مباشرة.",
+        "draw": "ارسم لي رقمًا",
+        "clear": "امسح"
+      }
     }
   },
   "skills": [
@@ -695,47 +715,5 @@
       }
     }
   },
-  "quotes": [],
-  "tongues": [
-    [
-      "fr",
-      "Français",
-      "Une lampe pour les longues nuits",
-      "Acier thermolaqué, col en laiton.",
-      "Ajouter au panier",
-      "420 AED"
-    ],
-    [
-      "es",
-      "Español",
-      "Una lámpara para noches largas",
-      "Acero lacado con cuello de latón.",
-      "Añadir a la bolsa",
-      "420 AED"
-    ],
-    [
-      "ru",
-      "Русский",
-      "Лампа для поздних вечеров",
-      "Окрашенная сталь и латунная стойка.",
-      "В корзину",
-      "420 AED"
-    ],
-    [
-      "hi",
-      "हिन्दी",
-      "देर रातों के लिए एक लैंप",
-      "पाउडर-कोटेड स्टील और पीतल की गर्दन।",
-      "बैग में डालें",
-      "AED 420"
-    ],
-    [
-      "zh",
-      "中文",
-      "深夜里的一盏灯",
-      "粉末涂层钢，配黄铜灯颈。",
-      "加入购物袋",
-      "420 迪拉姆"
-    ]
-  ]
+  "quotes": []
 }

@@ -26,7 +26,9 @@ Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for e
 
 `app.js` holds the moving headline, the character's eyes, the four samples in "What I do", the skills you can throw, the restyle panel and the light and dark switch in the header. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript. The site is light until a visitor chooses dark; their choice is remembered.
 
-The four samples use one lamp: a shop in 3D, a marketplace with one basket, an app on two phones, and the shop in seven languages. They were made for this site, not for clients, and the text above them says they are samples.
+The four samples are different products: a lamp shop in 3D, a hall where you choose seats and pay, a Dubai sky app on two phones, and a neural network that reads a number you draw. They were made for this site, not for clients, and the text above them says they are samples. Nothing is really sold or booked.
+
+The sky app works out the sun's height for Dubai on today's date. The network was trained on the MNIST digits by `src/digits.py`, which writes `vendor/digits.js`; it runs in the browser and sends nothing anywhere.
 
 Two libraries, both MIT and both in `vendor/`, load only when needed: Matter.js for the skills, and Three.js for the lamp. The lamp's source is `src/lamp.js`; its first line says how to rebuild `vendor/lamp.js`.
 

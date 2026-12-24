@@ -55,7 +55,7 @@ function restyle(t) {
 </form>`;
 }
 
-// "What I do": four samples made with one lamp. First, a shop. app.js puts the 3D lamp in it.
+// "What I do": four samples, each a different product. First, a shop. app.js puts the 3D lamp in it.
 const LAMPS = ['#c8492c', '#e4d3b2', '#56653a', '#1c1c20'];
 function shop({ img, t, ar }) {
   const s = t.shop;
@@ -66,29 +66,24 @@ function shop({ img, t, ar }) {
           <div class="shop-buy"><button type="button" data-added="${esc(s.added)}">${esc(s.add)}</button><b>${esc(s.price)}</b></div></div></div>`;
 }
 
-// Second, a marketplace: several shops, one basket, one payment.
-const PRICES = [420, 360, 510, 290];
-function market({ img, t }) {
-  const m = t.market;
-  const price = (n) => esc(m.currency.replace('{n}', n));
-  return `<div class="market" data-market="${esc(m.currency)}"><p class="market-bar"><b>${esc(m.name)}</b></p>
-        <div class="stalls">${PRICES.map((n, i) => `<button type="button" aria-pressed="${i % 2 === 1}" data-price="${n}" data-shop-name="${esc(m.shops[i])}">${img(`lamp-${i}`, '')}${img(`lamp-${i}-on`, '')}<span><b>${esc(m.names[i])}</b> <small>${esc(m.shops[i])}</small> <em>${price(n)}</em></span></button>`).join('')}</div>
-        <div class="basket" aria-live="polite"><p>${[m.lamps, m.from, m.total].map((n) => `<span>${esc(n)} <b></b></span>`).join(' ')}</p><p hidden>${esc(m.done)}</p><button type="button" data-paid="${esc(m.paid)}">${esc(m.pay)}</button></div></div>`;
+// Second, a booking platform. app.js draws the seats.
+function hall({ t }) {
+  const h = t.hall;
+  return `<div class="hall" data-hall="${esc(JSON.stringify(h))}"><div class="plan"><svg role="group" aria-label="${esc(h.map)}"></svg><p>${[350, 220, 120].map((n) => `<span class="z${n}">${esc(h.currency.replace('{n}', n))}</span>`).join('')}</p></div>
+        <div class="ticket"><p class="ticket-top"><b>${esc(h.name)}</b><strong>${esc(h.title)}</strong>${esc(h.when)}</p><div class="chosen" aria-live="polite"></div><p class="ticket-sum"><span>${esc(h.total)}</span><b></b></p><button type="button">${esc(h.pay)}</button></div></div>`;
 }
 
-// Third, one app on two phones. Moving either slider moves both.
-function phones({ img, t }) {
-  const a = t.app;
-  return `<div class="phones" data-phones>${['iPhone', 'Android'].map((name) => `<figure class="${name}"><div>${img('lamp-0', '')}${img('lamp-0-on', '')}<p><b>${esc(a.name)}</b><output data-off="${esc(a.off)}">85%</output></p><input type="range" min="0" max="100" value="85" aria-label="${esc(a.slider)}, ${name}"></div><figcaption>${name}</figcaption></figure>`).join('')}</div>`;
+// Third, one app on two phones. The sun is where it really is over Dubai at the chosen time.
+function sky({ t, ar }) {
+  const s = t.sky;
+  return `<div class="skies" data-sky="${esc(JSON.stringify({ ...s, lang: ar ? 'ar-AE-u-nu-latn' : 'en-US' }))}">${['iPhone', 'Android'].map((name) => `<figure class="${name}"><div class="phone"><i class="stars"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><i class="sun"></i><i class="sea"></i><i class="ring"></i><p class="clock"><span>${esc(s.city)}</span><b></b><span></span></p><p class="times" dir="ltr"><span>${esc(s.rise)}<b></b></span><span>${esc(s.set)}<b></b></span></p><input type="range" dir="ltr" min="0" max="1439" value="0" aria-label="${esc(s.slider)}, ${name}"><button type="button">${esc(s.now)}</button></div><figcaption>${name}</figcaption></figure>`).join('')}</div>`;
 }
 
-// Fourth, the same shop in seven languages.
-function tongues({ img, t, lang }) {
-  const own = (code, name) => { const s = d.text[code].shop; return [code, name, s.title, s.body, s.add, s.price]; };
-  const all = [own('en', 'English'), own('ar', 'العربية'), ...d.tongues];
-  const now = all.find(([code]) => code === lang);
-  return `<div class="tongues" data-tongues><div class="shop" lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" aria-live="polite">${img('lamp-night', '')}<p class="shop-bar"><b>${esc(t.shop.name)}</b></p><div class="shop-text"><p class="shop-title">${esc(now[2])}</p><p>${esc(now[3])}</p><div class="shop-buy"><span>${esc(now[4])}</span><b>${esc(now[5])}</b></div></div></div>
-        <div class="langs" role="group" aria-label="${esc(t.tongues)}">${all.map(([code, name, ...text]) => `<button type="button" lang="${code}" aria-pressed="${code === lang}" data-text="${esc(JSON.stringify(text))}">${esc(name)}</button>`).join('')}</div></div>`;
+// Fourth, a neural network that reads a drawn number. src/digits.py trains it.
+function reader({ t }) {
+  const r = t.reader;
+  return `<div class="reader" data-reader="${esc(JSON.stringify(r))}"><div class="pad"><canvas role="img" aria-label="${esc(r.pad)}"></canvas><p>${esc(r.hint)}</p></div>
+        <div class="guess"><p aria-live="polite"><b></b><span>${esc(r.unsure)}</span></p><ol dir="ltr" aria-hidden="true">${[...Array(10).keys()].map((n) => `<li><i></i>${n}</li>`).join('')}</ol><p class="note">${esc(r.note)}</p><div><button type="button">${esc(r.draw)}</button><button type="button">${esc(r.clear)}</button></div></div></div>`;
 }
 
 // The character's eyes, drawn over the picture so they can follow the pointer.
@@ -212,7 +207,7 @@ function homePage(lang) {
   <div class="wrap show">
     <div class="show-head"><h2 id="h-services">${esc(t.servicesHeading)}</h2><p>${esc(t.tryIt)}</p></div>
     <div class="tabs" role="tablist" aria-labelledby="h-services" aria-orientation="vertical">${t.services.map(([n], i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div>
-    <div class="panels">${[shop, market, phones, tongues].map((sample, i) => `
+    <div class="panels">${[shop, hall, sky, reader].map((sample, i) => `
       <div class="panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"><h3>${esc(t.services[i][0])}</h3>${sample(k)}<p class="say">${esc(t.services[i][1])}</p></div>`).join('')}
     </div>
   </div>
