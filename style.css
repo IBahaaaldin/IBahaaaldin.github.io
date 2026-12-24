@@ -397,32 +397,33 @@ footer p{font-size:1.15rem;margin-top:1rem;font-weight:400}
 .foot span:last-child{margin-inline-start:auto}
 .foot button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
 
-/* The restyle panel */
+/* The restyle panel. Its height is written out, because Safari stretched it up the whole screen. */
 .restyle{position:fixed;z-index:5;bottom:max(1rem,env(safe-area-inset-bottom));inset-inline-end:1rem;display:flex;align-items:center;gap:.6rem;min-height:3rem;padding:.4rem .95rem;border:2px solid #fff;border-radius:calc(.9rem*var(--r));background:var(--ink);color:#fff;font:500 1rem Readex,sans-serif;cursor:pointer;transition:transform .3s var(--spring)}
 .restyle span{max-width:8rem;overflow:hidden;white-space:nowrap;transition:max-width .4s,opacity .3s,margin .4s}
 .restyle.small:not(:hover,:focus-visible) span{max-width:0;opacity:0;margin-inline-start:-.6rem}
 .restyle:hover{transform:translateY(-3px)}
 .restyle i{width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff7d5c 0 25%,#ffc21a 0 50%,#8fc9ff 0 75%,#ffa3c7 0)}
 .restyle:hover i{rotate:180deg;transition:rotate .5s}
-#look{position:fixed;inset:auto;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.75rem);inset-inline-end:1rem;width:min(20rem,100vw - 2rem);padding:1.25rem;border:2px solid var(--ink);border-radius:calc(1.25rem*var(--r));background:#fff;color:var(--ink);color-scheme:light;font-weight:400;transition:transform .35s var(--spring),opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete;opacity:0;transform:translateY(16px) scale(.96)}
-#look:popover-open{display:grid;gap:.35rem;opacity:1;transform:none}
+#look{position:fixed;inset:auto;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.75rem);inset-inline-end:1rem;width:15.5rem;height:max-content;max-height:calc(100svh - 6rem);margin:0;overflow:auto;padding:.8rem .95rem .9rem;border:2px solid var(--ink);border-radius:calc(.95rem*var(--r));background:#fff;color:var(--ink);color-scheme:light;font-size:.95rem;line-height:1.4;font-weight:400;transition:transform .35s var(--spring),opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete;opacity:0;transform:translateY(16px) scale(.96)}
+#look:popover-open{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.1rem;opacity:1;transform:none}
 @starting-style{#look:popover-open{opacity:0;transform:translateY(16px) scale(.96)}}
-#look b{font:700 1.25rem/1.4 var(--display)}
-#look fieldset{display:flex;gap:.5rem;border:0;margin-block:.5rem}
-#look legend{margin-bottom:.35rem}
-#look fieldset label{position:relative;width:44px;height:44px;border-radius:calc(.8rem*var(--r));background:var(--c);cursor:pointer;transition:transform .25s var(--spring)}
+#look b{font:700 1.1rem/1.4 var(--display)}
+#look fieldset{display:flex;justify-content:space-between;border:0;margin-block:.4rem .3rem}
+#look legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#look fieldset label{position:relative;width:34px;height:34px;border-radius:calc(.6rem*var(--r));background:var(--c);cursor:pointer;transition:transform .25s var(--spring)}
 #look fieldset label:hover{transform:scale(1.08)}
 #look fieldset label:has(:checked){outline:3px solid var(--ink);outline-offset:2px}
 #look fieldset label:has(:focus-visible){outline:3px solid #1a5fd0;outline-offset:3px}
 #look fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}
-#look>label{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
-#look [type=range]{width:9rem;accent-color:var(--ink)}
+#look>label{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:36px;white-space:nowrap}
+#look [type=range]{flex:0 1 7rem;min-width:0;accent-color:var(--ink)}
 #look [role=switch]{appearance:none;width:3.1rem;height:1.8rem;padding:3px;border-radius:99px;background:#8b897f;cursor:pointer;transition:background .2s}
 #look [role=switch]::before{content:"";display:block;height:100%;aspect-ratio:1;border-radius:50%;background:#fff;transition:translate .3s var(--spring)}
 #look [role=switch]:checked{background:var(--ink)}
 #look [role=switch]:checked::before{translate:1.3rem}
 [dir=rtl] #look [role=switch]:checked::before{translate:-1.3rem}
-#look button{min-height:44px;margin-top:.25rem;border:2px solid var(--ink);border-radius:calc(.75rem*var(--r));background:none;color:inherit;font:500 1rem Readex,sans-serif;cursor:pointer}
+@media (pointer:coarse){#look{width:17.5rem}#look fieldset label{width:44px;height:44px}#look>label,#look button{min-height:44px}}
+#look button{min-height:36px;margin-top:.35rem;border:2px solid var(--ink);border-radius:calc(.6rem*var(--r));background:none;color:inherit;font:500 .95rem Readex,sans-serif;cursor:pointer}
 .spreading::view-transition-old(root),.spreading::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-group(picture){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
 
