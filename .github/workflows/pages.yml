@@ -53,7 +53,7 @@ jobs:
       - name: Collect the public files
         run: |
           mkdir _site
-          cp -r index.html 404.html ar projects style.css robots.txt sitemap.xml img fonts cv _site/
+          cp -r index.html 404.html ar projects style.css app.js vendor robots.txt sitemap.xml img fonts cv _site/
 
       - uses: actions/configure-pages@v5
 

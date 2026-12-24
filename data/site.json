@@ -117,6 +117,137 @@
       "proof": {
         "title": "One client trusted me with two projects",
         "body": "I built Hashtags Studio and Designers Puzzle for the same client. Both are online today."
+      },
+      "tryIt": "These are small working products. Go ahead and use them.",
+      "demos": {
+        "site": {
+          "hint": "Drag the edge to change its size",
+          "grip": "Website width",
+          "phone": "Phone",
+          "tablet": "Tablet",
+          "laptop": "Laptop",
+          "label": "Demo shop"
+        },
+        "shop": {
+          "name": "Qahwa House",
+          "links": [
+            "Coffee",
+            "Brewing",
+            "Visit us"
+          ],
+          "bag": "Bag",
+          "title": "Coffee roasted this morning",
+          "body": "Three beans, one small roastery. Order before noon and it leaves today.",
+          "cta": "See the beans",
+          "add": "Add",
+          "currency": "AED",
+          "items": [
+            [
+              "Yemen",
+              "Dates and cocoa",
+              62
+            ],
+            [
+              "Ethiopia",
+              "Peach and jasmine",
+              54
+            ],
+            [
+              "Colombia",
+              "Caramel and orange",
+              48
+            ]
+          ]
+        },
+        "pay": {
+          "who": [
+            "Customer",
+            "Held safely",
+            "Designer"
+          ],
+          "amount": "AED 500",
+          "steps": [
+            "The customer books a designer for AED 500.",
+            "The money is held. The designer can start work.",
+            "The job is done, so the designer gets paid."
+          ],
+          "buttons": [
+            "Pay AED 500",
+            "Confirm the job is done",
+            "Start again"
+          ]
+        },
+        "app": {
+          "title": "Jobs near you",
+          "skip": "Skip",
+          "save": "Save",
+          "saved": "Saved",
+          "hint": "Swipe a card, or use the buttons",
+          "cards": [
+            [
+              "Photo shoot",
+              "Dubai Marina",
+              "Saturday, 9:00"
+            ],
+            [
+              "Host for an event",
+              "Expo City",
+              "Sunday, 17:00"
+            ],
+            [
+              "Voice recording",
+              "Al Quoz",
+              "Monday, 11:00"
+            ],
+            [
+              "TV advert",
+              "Abu Dhabi",
+              "Thursday, 8:00"
+            ]
+          ]
+        },
+        "chat": {
+          "title": "Ask about me",
+          "note": "I wrote these answers myself. A real assistant would answer from your own content.",
+          "you": "You",
+          "qa": [
+            [
+              "Are you open to work?",
+              "Yes. Full-time, part-time, internships and freelance projects."
+            ],
+            [
+              "What was hard to build?",
+              "The daily matching in Hashtags Studio. In a test with 500 talents it took 91 seconds, and I got it down to 11."
+            ],
+            [
+              "Do you build in Arabic?",
+              "Yes. This site and my two biggest projects work in Arabic and English, laid out from right to left where they should be."
+            ],
+            [
+              "What are you studying?",
+              "Computer Science with Artificial Intelligence at the British University in Dubai. I finish in 2027."
+            ]
+          ]
+        }
+      },
+      "skillsHint": "Pick one up and throw it.",
+      "copied": "Copied",
+      "restyle": {
+        "open": "Restyle",
+        "title": "Make this site yours",
+        "colour": "Colour",
+        "colours": [
+          "Amber",
+          "Mint",
+          "Sky",
+          "Pink",
+          "Coral"
+        ],
+        "corners": "Corners",
+        "weight": "Headlines",
+        "dark": "Dark mode",
+        "motion": "Motion",
+        "reset": "Put it back"
       }
     },
     "ar": {
@@ -226,6 +357,137 @@
       "proof": {
         "title": "عميل واحد وثق بي في مشروعين",
         "body": "بنيت هاشتاغز ستوديو وديزاينرز بازل للعميل نفسه، والموقعان متاحان الآن على الإنترنت."
+      },
+      "tryIt": "هذه منتجات صغيرة تعمل فعلاً. جرّبها بنفسك.",
+      "demos": {
+        "site": {
+          "hint": "اسحب الحافة لتغيير حجم الموقع",
+          "grip": "عرض الموقع",
+          "phone": "جوال",
+          "tablet": "تابلت",
+          "laptop": "لابتوب",
+          "label": "متجر تجريبي"
+        },
+        "shop": {
+          "name": "بيت القهوة",
+          "links": [
+            "القهوة",
+            "التحضير",
+            "زورونا"
+          ],
+          "bag": "السلة",
+          "title": "قهوة حُمّصت هذا الصباح",
+          "body": "ثلاثة أنواع من محمصة صغيرة واحدة. اطلب قبل الظهر ويصلك طلبك اليوم.",
+          "cta": "شاهد الأنواع",
+          "add": "أضف",
+          "currency": "درهم",
+          "items": [
+            [
+              "اليمن",
+              "تمر وكاكاو",
+              62
+            ],
+            [
+              "إثيوبيا",
+              "خوخ وياسمين",
+              54
+            ],
+            [
+              "كولومبيا",
+              "كراميل وبرتقال",
+              48
+            ]
+          ]
+        },
+        "pay": {
+          "who": [
+            "العميل",
+            "محفوظ بأمان",
+            "المصمّم"
+          ],
+          "amount": "500 درهم",
+          "steps": [
+            "يحجز العميل مصمّماً مقابل 500 درهم.",
+            "المبلغ محفوظ، ويمكن للمصمّم أن يبدأ العمل.",
+            "انتهى العمل، فيستلم المصمّم أجره."
+          ],
+          "buttons": [
+            "ادفع 500 درهم",
+            "أكّد إنجاز العمل",
+            "ابدأ من جديد"
+          ]
+        },
+        "app": {
+          "title": "فرص قريبة منك",
+          "skip": "تخطَّ",
+          "save": "احفظ",
+          "saved": "المحفوظة",
+          "hint": "اسحب البطاقة أو استخدم الأزرار",
+          "cards": [
+            [
+              "جلسة تصوير",
+              "دبي مارينا",
+              "السبت، 9:00"
+            ],
+            [
+              "مضيف لفعالية",
+              "مدينة إكسبو",
+              "الأحد، 17:00"
+            ],
+            [
+              "تسجيل صوتي",
+              "القوز",
+              "الإثنين، 11:00"
+            ],
+            [
+              "إعلان تلفزيوني",
+              "أبوظبي",
+              "الخميس، 8:00"
+            ]
+          ]
+        },
+        "chat": {
+          "title": "اسأل عني",
+          "note": "كتبت هذه الإجابات بنفسي. المساعد الحقيقي يجيب من محتوى موقعك.",
+          "you": "أنت",
+          "qa": [
+            [
+              "هل أنت متاح للعمل؟",
+              "نعم. دوام كامل أو جزئي أو تدريب أو مشاريع حرة."
+            ],
+            [
+              "ما أصعب شيء بنيته؟",
+              "المطابقة اليومية في هاشتاغز ستوديو. في اختبار على 500 موهبة كانت تستغرق 91 ثانية، وصارت تستغرق 11."
+            ],
+            [
+              "هل تبني مواقع بالعربية؟",
+              "نعم. هذا الموقع وأكبر مشروعين لي يعملون بالعربية والإنجليزية، ومن اليمين إلى اليسار حيث يجب."
+            ],
+            [
+              "ماذا تدرس؟",
+              "علوم الحاسوب والذكاء الاصطناعي في الجامعة البريطانية في دبي، وأتخرج في 2027."
+            ]
+          ]
+        }
+      },
+      "skillsHint": "أمسك واحدة وارمها.",
+      "copied": "تم النسخ",
+      "restyle": {
+        "open": "غيّر الشكل",
+        "title": "اجعل الموقع على ذوقك",
+        "colour": "اللون",
+        "colours": [
+          "أصفر",
+          "نعناعي",
+          "سماوي",
+          "وردي",
+          "مرجاني"
+        ],
+        "corners": "الزوايا",
+        "weight": "سُمك العناوين",
+        "dark": "الوضع الداكن",
+        "motion": "الحركة",
+        "reset": "أعده كما كان"
       }
     }
   },

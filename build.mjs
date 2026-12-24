@@ -21,6 +21,62 @@ function size(name) {
 }
 
 // Everything the pages of one language share. `path` is the page's address inside that language.
+// Applies the visitor's saved look before the page is painted. app.js uses the same function.
+const LOOK = `function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--amber',s.accent):y.removeProperty('--amber');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=s.dark==null?'':s.dark?'dark':'light';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look'))||{})}catch(e){look({})}`;
+
+const ACCENTS = ['#ffc21a', '#7fe0ae', '#8fc9ff', '#ffa3c7', '#ff9478'];
+
+function restyle(t) {
+  const r = t.restyle;
+  return `<button class="restyle" type="button" popovertarget="look"><i aria-hidden="true"></i><span>${esc(r.open)}</span></button>
+<form id="look" popover aria-label="${esc(r.title)}">
+  <b>${esc(r.title)}</b>
+  <fieldset><legend>${esc(r.colour)}</legend>${ACCENTS.map((c, i) => `<label style="--c:${c}"><input type="radio" name="accent" value="${c}"${i ? '' : ' checked'}><span class="sr">${esc(r.colours[i])}</span></label>`).join('')}</fieldset>
+  <label>${esc(r.corners)}<input type="range" name="round" min="0" max="2.2" step="0.1" value="1"></label>
+  <label>${esc(r.weight)}<input type="range" name="weight" min="400" max="900" step="10" value="800"></label>
+  <label>${esc(r.dark)}<input type="checkbox" role="switch" name="dark"></label>
+  <label>${esc(r.motion)}<input type="checkbox" role="switch" name="motion" checked></label>
+  <button type="reset">${esc(r.reset)}</button>
+</form>`;
+}
+
+// The four working demos in "What I do".
+function shopDemo(m, lang) {
+  const shop = (l) => {
+    const s = d.text[l].demos.shop;
+    return `<div class="shop" lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"${l === lang ? '' : ' hidden'}>
+        <div class="shop-bar"><b>${esc(s.name)}</b>${s.links.map((x) => `<span>${esc(x)}</span>`).join('')}<em>${esc(s.bag)} <output>0</output></em><i></i></div>
+        <div class="shop-top"><div><strong>${esc(s.title)}</strong><p>${esc(s.body)}</p><u>${esc(s.cta)}</u></div><div class="sun"><i></i><i></i><i></i></div></div>
+        <div class="shop-items">${s.items.map(([n, b, price]) => `<div><i></i><b>${esc(n)}</b><small>${esc(b)}</small><span>${esc(l === 'ar' ? `${price} ${s.currency}` : `${s.currency} ${price}`)}</span><button type="button">${esc(s.add)}<span class="sr"> ${esc(n)}</span></button></div>`).join('')}</div>
+      </div>`;
+  };
+  return `<div class="stage" dir="ltr" data-squeeze data-names="${esc([m.site.phone, m.site.tablet, m.site.laptop].join('|'))}">
+      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span dir="auto">${esc(m.site.label)}</span><button type="button" data-flip aria-label="English / العربية">${lang === 'ar' ? 'EN' : 'ع'}</button></div><div class="view">${shop('en')}${shop('ar')}</div></div>
+      <div class="grip" role="slider" tabindex="0" aria-label="${esc(m.site.grip)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+    </div><p class="hint"><span>${esc(m.site.hint)}</span><output></output></p>`;
+}
+
+function payDemo(m) {
+  const p = m.pay;
+  return `<div class="pay" data-pay data-steps="${esc(p.steps.join('|'))}" data-buttons="${esc(p.buttons.join('|'))}" data-step="0">
+      <ol>${p.who.map((w) => `<li><i aria-hidden="true"></i>${esc(w)}</li>`).join('')}</ol><b aria-hidden="true">${esc(p.amount)}</b>
+      <p aria-live="polite">${esc(p.steps[0])}</p><button type="button" class="btn">${esc(p.buttons[0])}</button>
+    </div>`;
+}
+
+function appDemo(m) {
+  const a = m.app;
+  return `<div class="handset" data-deck><div class="screen"><div class="app-bar"><b>${esc(a.title)}</b><span>${esc(a.saved)} <output aria-live="polite">0</output></span></div>
+      <div class="deck">${a.cards.map(([n, place, when], i) => `<div class="job j${i}"><i aria-hidden="true"></i><b>${esc(n)}</b><span>${esc(place)}</span><span>${esc(when)}</span></div>`).join('')}</div>
+      <div class="app-act"><button type="button" data-go="-1">${esc(a.skip)}</button><button type="button" data-go="1">${esc(a.save)}</button></div></div></div><p class="hint">${esc(a.hint)}</p>`;
+}
+
+function chatDemo(m) {
+  const c = m.chat;
+  return `<div class="chat" data-chat><b>${esc(c.title)}</b><div class="log"></div><p class="sr" aria-live="polite"></p>
+      <div class="asks">${c.qa.map(([q, a]) => `<button type="button" data-a="${esc(a)}">${esc(q)}</button>`).join('')}</div><small>${esc(c.note)}</small></div>`;
+}
+
 function kit(lang, path) {
   const ar = lang === 'ar';
   const t = d.text[lang];
@@ -63,6 +119,8 @@ function layout(k, { title, description, share = 'share.png', person, body }) {
 <link rel="icon" href="${base}img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}fonts/kufam-${ar ? 'arabic' : 'latin'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}style.css">
+<script>${LOOK}</script>
+<script type="module" src="${base}app.js"></script>
 ${person ? `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">${esc(t.nav.skip)}</a>
@@ -75,12 +133,13 @@ ${body(`<nav class="wrap">
   </nav>`)}
 <footer id="contact">
   <div class="wrap">
-    <h2>${esc(t.contactHeading)}</h2>
+    <h2 data-kinetic>${esc(t.contactHeading)}</h2>
     <p>${esc(t.contactBody)}</p>
     <div class="actions"><a class="btn" href="${k.whatsapp}">${esc(t.whatsapp)}</a><a class="btn line" href="mailto:${c.email}">${esc(t.emailLabel)}</a></div>
-    <div class="foot"><span><bdi>${esc(c.email)}</bdi></span><span><bdi>${esc(c.phone)}</bdi></span><a href="${c.linkedin}">LinkedIn</a><a href="${c.github}">GitHub</a><a href="${base}${c.cv}">${esc(t.nav.cv)}</a><span>${esc(t.updated)} ${month(d.updated)}</span></div>
+    <div class="foot"><button type="button" data-copy="${esc(t.copied)}"><bdi>${esc(c.email)}</bdi></button><span><bdi>${esc(c.phone)}</bdi></span><a href="${c.linkedin}">LinkedIn</a><a href="${c.github}">GitHub</a><a href="${base}${c.cv}">${esc(t.nav.cv)}</a><span>${esc(t.updated)} ${month(d.updated)}</span></div>
   </div>
 </footer>
+${restyle(t)}
 </body>
 </html>
 `;
@@ -91,7 +150,7 @@ function homePage(lang) {
   const { t, base, img, month, c } = k;
 
   const work = shown.map((p) => `
-      <a class="card" href="projects/${p.id}/">${img(p.image, p[lang].alt)}<h4>${esc(p[lang].name)}</h4><p>${esc(p[lang].summary)}</p></a>`).join('');
+      <a class="card ${p.theme}" href="projects/${p.id}/"><span>${img(p.image, p[lang].alt)}</span><h4>${esc(p[lang].name)}</h4><p>${esc(p[lang].summary)}</p></a>`).join('');
 
   // A project without its own text here falls back to its GitHub description, in English.
   const tools = github.map((r) => {
@@ -113,7 +172,7 @@ function homePage(lang) {
   ${nav}
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>${esc(t.hero.heading).replace('\n', '<br>')}</h1>
+      <h1 data-kinetic>${esc(t.hero.heading).replace('\n', '<br>')}</h1>
       <p>${esc(t.hero.body)}</p>
       <div class="actions"><a class="btn" href="#contact">${esc(t.hero.primary)}</a><a class="btn line" href="${base}${c.cv}">${esc(t.nav.cv)}</a></div>
       <p class="status">${esc(t.hero.status)}</p>
@@ -125,7 +184,10 @@ function homePage(lang) {
 <section class="services" id="services" aria-labelledby="h-services">
   <div class="wrap">
     <h2 id="h-services">${esc(t.servicesHeading)}</h2>
-    <dl>${t.services.map(([n, b]) => `<div><dt>${esc(n)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <p class="try">${esc(t.tryIt)}</p>
+    <div class="demos">${[shopDemo, payDemo, appDemo, chatDemo].map((demo, i) => `
+      <article class="demo ${['d-site', 'd-pay', 'd-app', 'd-chat'][i]}"><div class="say"><h3>${esc(t.services[i][0])}</h3><p>${esc(t.services[i][1])}</p></div>${demo(t.demos, lang)}</article>`).join('')}
+    </div>
   </div>
 </section>
 <section class="process wrap" id="process" aria-labelledby="h-process">
@@ -136,7 +198,8 @@ function homePage(lang) {
   <div class="wrap">
     <h2 id="h-about">${esc(t.aboutHeading)}</h2>
     <dl class="years">${t.story.map(([y, b]) => `<div><dt>${esc(y)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <dl class="facts"><div><dt>${esc(t.skillsLabel)}</dt><dd><bdi>${esc(d.skills.join(', '))}</bdi></dd></div><div><dt>${esc(t.languagesLabel)}</dt><dd>${esc(t.languages)}</dd></div></dl>
+    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${d.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+    <p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p>
   </div>
 </section>
 <section class="work wrap" id="work" aria-labelledby="h-work">

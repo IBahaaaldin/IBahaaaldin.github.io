@@ -22,6 +22,10 @@ Add a review to `"quotes"` as `{"name", "role_en", "role_ar", "en", "ar"}`. It s
 
 Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for each project. The CV is `cv/Bahaa-Mohammed-CV.pdf`.
 
+## The interactive parts
+
+`app.js` holds the moving headline, the four demos, the skills you can throw and the restyle panel. It has no dependencies except Matter.js (`vendor/`, MIT), which loads only when the skills come into view. The demo words are under `"demos"` in `data/site.json`. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript.
+
 ## Fonts
 
 Kufam and Readex Pro, both under the SIL Open Font License (see `fonts/`).

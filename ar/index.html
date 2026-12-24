@@ -20,6 +20,8 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/kufam-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script>function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--amber',s.accent):y.removeProperty('--amber');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=s.dark==null?'':s.dark?'dark':'light';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look'))||{})}catch(e){look({})}</script>
+<script type="module" src="../app.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"بهاء محمد","jobTitle":"Full-Stack Developer","url":"https://ibahaaaldin.github.io/ar/","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://github.com/IBahaaaldin","https://linkedin.com/in/ibahaaaldin"]}</script>
 </head>
 <body>
@@ -34,7 +36,7 @@
   </nav>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>أنا بهاء.<br>أبني مواقع وتطبيقات.</h1>
+      <h1 data-kinetic>أنا بهاء.<br>أبني مواقع وتطبيقات.</h1>
       <p>أنا مطوّر مواقع وتطبيقات في دبي. آخذ الفكرة فأصمّمها وأبنيها وأنشرها على الإنترنت، ثم أتابعها ما دام الناس يستخدمونها.</p>
       <div class="actions"><a class="btn" href="#contact">اعمل معي</a><a class="btn line" href="../cv/Bahaa-Mohammed-CV.pdf">تحميل السيرة الذاتية</a></div>
       <p class="status">متاح لدوام كامل أو جزئي أو تدريب أو عمل حر</p>
@@ -46,7 +48,30 @@
 <section class="services" id="services" aria-labelledby="h-services">
   <div class="wrap">
     <h2 id="h-services">ماذا أفعل</h2>
-    <dl><div><dt>المواقع</dt><dd>مواقع سريعة للشركات بالعربية والإنجليزية أو بلغات أكثر، مع لوحة تحكم تديرها بنفسك.</dd></div><div><dt>المنصات</dt><dd>أسواق إلكترونية وأنظمة حجز فيها حسابات ودفع ومحادثة ولوحات تحكم.</dd></div><div><dt>تطبيقات الجوال</dt><dd>تطبيق واحد للآيفون والأندرويد متصل بموقعك.</dd></div><div><dt>مزايا الذكاء الاصطناعي</dt><dd>مساعد ذكي وترجمة تلقائية وفحص آلي، تضاف إلى منتجك الحالي.</dd></div></dl>
+    <p class="try">هذه منتجات صغيرة تعمل فعلاً. جرّبها بنفسك.</p>
+    <div class="demos">
+      <article class="demo d-site"><div class="say"><h3>المواقع</h3><p>مواقع سريعة للشركات بالعربية والإنجليزية أو بلغات أكثر، مع لوحة تحكم تديرها بنفسك.</p></div><div class="stage" dir="ltr" data-squeeze data-names="جوال|تابلت|لابتوب">
+      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span dir="auto">متجر تجريبي</span><button type="button" data-flip aria-label="English / العربية">EN</button></div><div class="view"><div class="shop" lang="en" dir="ltr" hidden>
+        <div class="shop-bar"><b>Qahwa House</b><span>Coffee</span><span>Brewing</span><span>Visit us</span><em>Bag <output>0</output></em><i></i></div>
+        <div class="shop-top"><div><strong>Coffee roasted this morning</strong><p>Three beans, one small roastery. Order before noon and it leaves today.</p><u>See the beans</u></div><div class="sun"><i></i><i></i><i></i></div></div>
+        <div class="shop-items"><div><i></i><b>Yemen</b><small>Dates and cocoa</small><span>AED 62</span><button type="button">Add<span class="sr"> Yemen</span></button></div><div><i></i><b>Ethiopia</b><small>Peach and jasmine</small><span>AED 54</span><button type="button">Add<span class="sr"> Ethiopia</span></button></div><div><i></i><b>Colombia</b><small>Caramel and orange</small><span>AED 48</span><button type="button">Add<span class="sr"> Colombia</span></button></div></div>
+      </div><div class="shop" lang="ar" dir="rtl">
+        <div class="shop-bar"><b>بيت القهوة</b><span>القهوة</span><span>التحضير</span><span>زورونا</span><em>السلة <output>0</output></em><i></i></div>
+        <div class="shop-top"><div><strong>قهوة حُمّصت هذا الصباح</strong><p>ثلاثة أنواع من محمصة صغيرة واحدة. اطلب قبل الظهر ويصلك طلبك اليوم.</p><u>شاهد الأنواع</u></div><div class="sun"><i></i><i></i><i></i></div></div>
+        <div class="shop-items"><div><i></i><b>اليمن</b><small>تمر وكاكاو</small><span>62 درهم</span><button type="button">أضف<span class="sr"> اليمن</span></button></div><div><i></i><b>إثيوبيا</b><small>خوخ وياسمين</small><span>54 درهم</span><button type="button">أضف<span class="sr"> إثيوبيا</span></button></div><div><i></i><b>كولومبيا</b><small>كراميل وبرتقال</small><span>48 درهم</span><button type="button">أضف<span class="sr"> كولومبيا</span></button></div></div>
+      </div></div></div>
+      <div class="grip" role="slider" tabindex="0" aria-label="عرض الموقع" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+    </div><p class="hint"><span>اسحب الحافة لتغيير حجم الموقع</span><output></output></p></article>
+      <article class="demo d-pay"><div class="say"><h3>المنصات</h3><p>أسواق إلكترونية وأنظمة حجز فيها حسابات ودفع ومحادثة ولوحات تحكم.</p></div><div class="pay" data-pay data-steps="يحجز العميل مصمّماً مقابل 500 درهم.|المبلغ محفوظ، ويمكن للمصمّم أن يبدأ العمل.|انتهى العمل، فيستلم المصمّم أجره." data-buttons="ادفع 500 درهم|أكّد إنجاز العمل|ابدأ من جديد" data-step="0">
+      <ol><li><i aria-hidden="true"></i>العميل</li><li><i aria-hidden="true"></i>محفوظ بأمان</li><li><i aria-hidden="true"></i>المصمّم</li></ol><b aria-hidden="true">500 درهم</b>
+      <p aria-live="polite">يحجز العميل مصمّماً مقابل 500 درهم.</p><button type="button" class="btn">ادفع 500 درهم</button>
+    </div></article>
+      <article class="demo d-app"><div class="say"><h3>تطبيقات الجوال</h3><p>تطبيق واحد للآيفون والأندرويد متصل بموقعك.</p></div><div class="handset" data-deck><div class="screen"><div class="app-bar"><b>فرص قريبة منك</b><span>المحفوظة <output aria-live="polite">0</output></span></div>
+      <div class="deck"><div class="job j0"><i aria-hidden="true"></i><b>جلسة تصوير</b><span>دبي مارينا</span><span>السبت، 9:00</span></div><div class="job j1"><i aria-hidden="true"></i><b>مضيف لفعالية</b><span>مدينة إكسبو</span><span>الأحد، 17:00</span></div><div class="job j2"><i aria-hidden="true"></i><b>تسجيل صوتي</b><span>القوز</span><span>الإثنين، 11:00</span></div><div class="job j3"><i aria-hidden="true"></i><b>إعلان تلفزيوني</b><span>أبوظبي</span><span>الخميس، 8:00</span></div></div>
+      <div class="app-act"><button type="button" data-go="-1">تخطَّ</button><button type="button" data-go="1">احفظ</button></div></div></div><p class="hint">اسحب البطاقة أو استخدم الأزرار</p></article>
+      <article class="demo d-chat"><div class="say"><h3>مزايا الذكاء الاصطناعي</h3><p>مساعد ذكي وترجمة تلقائية وفحص آلي، تضاف إلى منتجك الحالي.</p></div><div class="chat" data-chat><b>اسأل عني</b><div class="log"></div><p class="sr" aria-live="polite"></p>
+      <div class="asks"><button type="button" data-a="نعم. دوام كامل أو جزئي أو تدريب أو مشاريع حرة.">هل أنت متاح للعمل؟</button><button type="button" data-a="المطابقة اليومية في هاشتاغز ستوديو. في اختبار على 500 موهبة كانت تستغرق 91 ثانية، وصارت تستغرق 11.">ما أصعب شيء بنيته؟</button><button type="button" data-a="نعم. هذا الموقع وأكبر مشروعين لي يعملون بالعربية والإنجليزية، ومن اليمين إلى اليسار حيث يجب.">هل تبني مواقع بالعربية؟</button><button type="button" data-a="علوم الحاسوب والذكاء الاصطناعي في الجامعة البريطانية في دبي، وأتخرج في 2027.">ماذا تدرس؟</button></div><small>كتبت هذه الإجابات بنفسي. المساعد الحقيقي يجيب من محتوى موقعك.</small></div></article>
+    </div>
   </div>
 </section>
 <section class="process wrap" id="process" aria-labelledby="h-process">
@@ -57,16 +82,17 @@
   <div class="wrap">
     <h2 id="h-about">قصتي</h2>
     <dl class="years"><div><dt>2023</dt><dd>بدأت دراسة علوم الحاسوب (الذكاء الاصطناعي) في الجامعة البريطانية في دبي. وفي السنة نفسها بدأت العمل الحر وتولّيت موقع شركة ديلوكس لزيوت التشحيم وأعمالها التقنية.</dd></div><div><dt>2026</dt><dd>بنيت هاشتاغز ستوديو وحدي، وهي منصة كاستينغ في الإمارات سجّل فيها أكثر من 950 مستخدماً حتى نوفمبر.</dd></div><div><dt>2027</dt><dd>أنهي دراستي بمعدّل 3.7 من 4. مشروع تخرجي Reloq.ai يساعد الناس على اختيار مكان السكن في الإمارات.</dd></div></dl>
-    <dl class="facts"><div><dt>ما أستخدمه</dt><dd><bdi>JavaScript, TypeScript, Python, Java, SQL, PHP, React, Next.js, Node.js, React Native, MySQL, PostgreSQL, Stripe, Claude API, Claude Code</bdi></dd></div><div><dt>اللغات</dt><dd>العربية (اللغة الأم)، الإنجليزية (بطلاقة)</dd></div></dl>
+    <div class="skills"><h3>ما أستخدمه</h3><p>أمسك واحدة وارمها.</p><ul data-throw="../vendor/matter.min.js" dir="ltr"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>SQL</li><li>PHP</li><li>React</li><li>Next.js</li><li>Node.js</li><li>React Native</li><li>MySQL</li><li>PostgreSQL</li><li>Stripe</li><li>Claude API</li><li>Claude Code</li></ul></div>
+    <p class="speaks"><b>اللغات</b> العربية (اللغة الأم)، الإنجليزية (بطلاقة)</p>
   </div>
 </section>
 <section class="work wrap" id="work" aria-labelledby="h-work">
   <h2 id="h-work">بعض مشاريعي</h2>
   <h3>لعملاء وشركات</h3>
   <div class="cards">
-      <a class="card" href="projects/hashtags/"><img src="../img/hashtags.webp" width="1280" height="800" alt="الصفحة الرئيسية لموقع هاشتاغز ستوديو" loading="lazy"><h4>هاشتاغز ستوديو</h4><p>منصة كاستينغ تنشر فيها الشركات الوظائف وتحجز المواهب وتدفع. أنا المطوّر الوحيد.</p></a>
-      <a class="card" href="projects/designers-puzzle/"><img src="../img/designers-puzzle.webp" width="1280" height="800" alt="الصفحة الرئيسية لموقع ديزاينرز بازل" loading="lazy"><h4>ديزاينرز بازل</h4><p>سوق للمنازل والديكور. يتسوّق فيه العملاء ويحجزون مصممين موثّقين ويحصلون على عروض أسعار واضحة.</p></a>
-      <a class="card" href="projects/deluxe/"><img src="../img/deluxe.webp" width="1280" height="800" alt="الصفحة الرئيسية لموقع ديلوكس مع عبوة زيت محرك" loading="lazy"><h4>ديلوكس لزيوت التشحيم</h4><p>موقع منتجات يحدّثه فريق الشركة من دون كتابة أي كود.</p></a>
+      <a class="card dark" href="projects/hashtags/"><span><img src="../img/hashtags.webp" width="1280" height="800" alt="الصفحة الرئيسية لموقع هاشتاغز ستوديو" loading="lazy"></span><h4>هاشتاغز ستوديو</h4><p>منصة كاستينغ تنشر فيها الشركات الوظائف وتحجز المواهب وتدفع. أنا المطوّر الوحيد.</p></a>
+      <a class="card cream" href="projects/designers-puzzle/"><span><img src="../img/designers-puzzle.webp" width="1280" height="800" alt="الصفحة الرئيسية لموقع ديزاينرز بازل" loading="lazy"></span><h4>ديزاينرز بازل</h4><p>سوق للمنازل والديكور. يتسوّق فيه العملاء ويحجزون مصممين موثّقين ويحصلون على عروض أسعار واضحة.</p></a>
+      <a class="card red" href="projects/deluxe/"><span><img src="../img/deluxe.webp" width="1280" height="800" alt="الصفحة الرئيسية لموقع ديلوكس مع عبوة زيت محرك" loading="lazy"></span><h4>ديلوكس لزيوت التشحيم</h4><p>موقع منتجات يحدّثه فريق الشركة من دون كتابة أي كود.</p></a>
   </div>
   <h3>أدواتي الخاصة</h3>
   <ul class="tools">
@@ -83,11 +109,21 @@
 </main>
 <footer id="contact">
   <div class="wrap">
-    <h2>عندك مشروع أو وظيفة؟</h2>
+    <h2 data-kinetic>عندك مشروع أو وظيفة؟</h2>
     <p>أرسل لي رسالة وأخبرني بما تحتاجه.</p>
     <div class="actions"><a class="btn" href="https://wa.me/971543214323?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%B1%D8%A3%D9%8A%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20">راسلني على واتساب</a><a class="btn line" href="mailto:Bahaam.coding@gmail.com">أرسل بريداً إلكترونياً</a></div>
-    <div class="foot"><span><bdi>Bahaam.coding@gmail.com</bdi></span><span><bdi>+971 54 321 4323</bdi></span><a href="https://linkedin.com/in/ibahaaaldin">LinkedIn</a><a href="https://github.com/IBahaaaldin">GitHub</a><a href="../cv/Bahaa-Mohammed-CV.pdf">تحميل السيرة الذاتية</a><span>آخر تحديث ديسمبر 2026</span></div>
+    <div class="foot"><button type="button" data-copy="تم النسخ"><bdi>Bahaam.coding@gmail.com</bdi></button><span><bdi>+971 54 321 4323</bdi></span><a href="https://linkedin.com/in/ibahaaaldin">LinkedIn</a><a href="https://github.com/IBahaaaldin">GitHub</a><a href="../cv/Bahaa-Mohammed-CV.pdf">تحميل السيرة الذاتية</a><span>آخر تحديث ديسمبر 2026</span></div>
   </div>
 </footer>
+<button class="restyle" type="button" popovertarget="look"><i aria-hidden="true"></i><span>غيّر الشكل</span></button>
+<form id="look" popover aria-label="اجعل الموقع على ذوقك">
+  <b>اجعل الموقع على ذوقك</b>
+  <fieldset><legend>اللون</legend><label style="--c:#ffc21a"><input type="radio" name="accent" value="#ffc21a" checked><span class="sr">أصفر</span></label><label style="--c:#7fe0ae"><input type="radio" name="accent" value="#7fe0ae"><span class="sr">نعناعي</span></label><label style="--c:#8fc9ff"><input type="radio" name="accent" value="#8fc9ff"><span class="sr">سماوي</span></label><label style="--c:#ffa3c7"><input type="radio" name="accent" value="#ffa3c7"><span class="sr">وردي</span></label><label style="--c:#ff9478"><input type="radio" name="accent" value="#ff9478"><span class="sr">مرجاني</span></label></fieldset>
+  <label>الزوايا<input type="range" name="round" min="0" max="2.2" step="0.1" value="1"></label>
+  <label>سُمك العناوين<input type="range" name="weight" min="400" max="900" step="10" value="800"></label>
+  <label>الوضع الداكن<input type="checkbox" role="switch" name="dark"></label>
+  <label>الحركة<input type="checkbox" role="switch" name="motion" checked></label>
+  <button type="reset">أعده كما كان</button>
+</form>
 </body>
 </html>

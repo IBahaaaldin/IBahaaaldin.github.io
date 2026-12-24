@@ -20,6 +20,8 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/kufam-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--amber',s.accent):y.removeProperty('--amber');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=s.dark==null?'':s.dark?'dark':'light';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look'))||{})}catch(e){look({})}</script>
+<script type="module" src="app.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bahaa Mohammed","jobTitle":"Full-Stack Developer","url":"https://ibahaaaldin.github.io/","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://github.com/IBahaaaldin","https://linkedin.com/in/ibahaaaldin"]}</script>
 </head>
 <body>
@@ -34,7 +36,7 @@
   </nav>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>I'm Bahaa.<br>I build websites and apps.</h1>
+      <h1 data-kinetic>I'm Bahaa.<br>I build websites and apps.</h1>
       <p>I'm a full-stack developer in Dubai. I take an idea, design it, build it and put it online. Then I look after it while people use it.</p>
       <div class="actions"><a class="btn" href="#contact">Work with me</a><a class="btn line" href="cv/Bahaa-Mohammed-CV.pdf">Download CV</a></div>
       <p class="status">Open to full-time, part-time, internship and freelance work</p>
@@ -46,7 +48,30 @@
 <section class="services" id="services" aria-labelledby="h-services">
   <div class="wrap">
     <h2 id="h-services">What I do</h2>
-    <dl><div><dt>Websites</dt><dd>Fast company sites in English, Arabic or more languages, with an admin panel you can use yourself.</dd></div><div><dt>Platforms</dt><dd>Marketplaces and booking systems with accounts, payments, chat and dashboards.</dd></div><div><dt>Mobile apps</dt><dd>One app for iPhone and Android, connected to your website.</dd></div><div><dt>AI features</dt><dd>Assistants, automatic translation and checks, added to a product you already have.</dd></div></dl>
+    <p class="try">These are small working products. Go ahead and use them.</p>
+    <div class="demos">
+      <article class="demo d-site"><div class="say"><h3>Websites</h3><p>Fast company sites in English, Arabic or more languages, with an admin panel you can use yourself.</p></div><div class="stage" dir="ltr" data-squeeze data-names="Phone|Tablet|Laptop">
+      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span dir="auto">Demo shop</span><button type="button" data-flip aria-label="English / العربية">ع</button></div><div class="view"><div class="shop" lang="en" dir="ltr">
+        <div class="shop-bar"><b>Qahwa House</b><span>Coffee</span><span>Brewing</span><span>Visit us</span><em>Bag <output>0</output></em><i></i></div>
+        <div class="shop-top"><div><strong>Coffee roasted this morning</strong><p>Three beans, one small roastery. Order before noon and it leaves today.</p><u>See the beans</u></div><div class="sun"><i></i><i></i><i></i></div></div>
+        <div class="shop-items"><div><i></i><b>Yemen</b><small>Dates and cocoa</small><span>AED 62</span><button type="button">Add<span class="sr"> Yemen</span></button></div><div><i></i><b>Ethiopia</b><small>Peach and jasmine</small><span>AED 54</span><button type="button">Add<span class="sr"> Ethiopia</span></button></div><div><i></i><b>Colombia</b><small>Caramel and orange</small><span>AED 48</span><button type="button">Add<span class="sr"> Colombia</span></button></div></div>
+      </div><div class="shop" lang="ar" dir="rtl" hidden>
+        <div class="shop-bar"><b>بيت القهوة</b><span>القهوة</span><span>التحضير</span><span>زورونا</span><em>السلة <output>0</output></em><i></i></div>
+        <div class="shop-top"><div><strong>قهوة حُمّصت هذا الصباح</strong><p>ثلاثة أنواع من محمصة صغيرة واحدة. اطلب قبل الظهر ويصلك طلبك اليوم.</p><u>شاهد الأنواع</u></div><div class="sun"><i></i><i></i><i></i></div></div>
+        <div class="shop-items"><div><i></i><b>اليمن</b><small>تمر وكاكاو</small><span>62 درهم</span><button type="button">أضف<span class="sr"> اليمن</span></button></div><div><i></i><b>إثيوبيا</b><small>خوخ وياسمين</small><span>54 درهم</span><button type="button">أضف<span class="sr"> إثيوبيا</span></button></div><div><i></i><b>كولومبيا</b><small>كراميل وبرتقال</small><span>48 درهم</span><button type="button">أضف<span class="sr"> كولومبيا</span></button></div></div>
+      </div></div></div>
+      <div class="grip" role="slider" tabindex="0" aria-label="Website width" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+    </div><p class="hint"><span>Drag the edge to change its size</span><output></output></p></article>
+      <article class="demo d-pay"><div class="say"><h3>Platforms</h3><p>Marketplaces and booking systems with accounts, payments, chat and dashboards.</p></div><div class="pay" data-pay data-steps="The customer books a designer for AED 500.|The money is held. The designer can start work.|The job is done, so the designer gets paid." data-buttons="Pay AED 500|Confirm the job is done|Start again" data-step="0">
+      <ol><li><i aria-hidden="true"></i>Customer</li><li><i aria-hidden="true"></i>Held safely</li><li><i aria-hidden="true"></i>Designer</li></ol><b aria-hidden="true">AED 500</b>
+      <p aria-live="polite">The customer books a designer for AED 500.</p><button type="button" class="btn">Pay AED 500</button>
+    </div></article>
+      <article class="demo d-app"><div class="say"><h3>Mobile apps</h3><p>One app for iPhone and Android, connected to your website.</p></div><div class="handset" data-deck><div class="screen"><div class="app-bar"><b>Jobs near you</b><span>Saved <output aria-live="polite">0</output></span></div>
+      <div class="deck"><div class="job j0"><i aria-hidden="true"></i><b>Photo shoot</b><span>Dubai Marina</span><span>Saturday, 9:00</span></div><div class="job j1"><i aria-hidden="true"></i><b>Host for an event</b><span>Expo City</span><span>Sunday, 17:00</span></div><div class="job j2"><i aria-hidden="true"></i><b>Voice recording</b><span>Al Quoz</span><span>Monday, 11:00</span></div><div class="job j3"><i aria-hidden="true"></i><b>TV advert</b><span>Abu Dhabi</span><span>Thursday, 8:00</span></div></div>
+      <div class="app-act"><button type="button" data-go="-1">Skip</button><button type="button" data-go="1">Save</button></div></div></div><p class="hint">Swipe a card, or use the buttons</p></article>
+      <article class="demo d-chat"><div class="say"><h3>AI features</h3><p>Assistants, automatic translation and checks, added to a product you already have.</p></div><div class="chat" data-chat><b>Ask about me</b><div class="log"></div><p class="sr" aria-live="polite"></p>
+      <div class="asks"><button type="button" data-a="Yes. Full-time, part-time, internships and freelance projects.">Are you open to work?</button><button type="button" data-a="The daily matching in Hashtags Studio. In a test with 500 talents it took 91 seconds, and I got it down to 11.">What was hard to build?</button><button type="button" data-a="Yes. This site and my two biggest projects work in Arabic and English, laid out from right to left where they should be.">Do you build in Arabic?</button><button type="button" data-a="Computer Science with Artificial Intelligence at the British University in Dubai. I finish in 2027.">What are you studying?</button></div><small>I wrote these answers myself. A real assistant would answer from your own content.</small></div></article>
+    </div>
   </div>
 </section>
 <section class="process wrap" id="process" aria-labelledby="h-process">
@@ -57,16 +82,17 @@
   <div class="wrap">
     <h2 id="h-about">My story</h2>
     <dl class="years"><div><dt>2023</dt><dd>I started studying Computer Science (Artificial Intelligence) at the British University in Dubai. The same year I took on freelance work and began looking after the website and IT at Deluxe Lubricants.</dd></div><div><dt>2026</dt><dd>I built Hashtags Studio on my own. It's a casting platform for the UAE with more than 950 registered users as of November.</dd></div><div><dt>2027</dt><dd>I finish my degree. My GPA is 3.7 out of 4, and my final project, Reloq.ai, helps people choose where to live in the UAE.</dd></div></dl>
-    <dl class="facts"><div><dt>What I use</dt><dd><bdi>JavaScript, TypeScript, Python, Java, SQL, PHP, React, Next.js, Node.js, React Native, MySQL, PostgreSQL, Stripe, Claude API, Claude Code</bdi></dd></div><div><dt>Languages</dt><dd>Arabic (native), English (fluent)</dd></div></dl>
+    <div class="skills"><h3>What I use</h3><p>Pick one up and throw it.</p><ul data-throw="vendor/matter.min.js" dir="ltr"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>SQL</li><li>PHP</li><li>React</li><li>Next.js</li><li>Node.js</li><li>React Native</li><li>MySQL</li><li>PostgreSQL</li><li>Stripe</li><li>Claude API</li><li>Claude Code</li></ul></div>
+    <p class="speaks"><b>Languages</b> Arabic (native), English (fluent)</p>
   </div>
 </section>
 <section class="work wrap" id="work" aria-labelledby="h-work">
   <h2 id="h-work">Some of my projects</h2>
   <h3>For clients and companies</h3>
   <div class="cards">
-      <a class="card" href="projects/hashtags/"><img src="img/hashtags.webp" width="1280" height="800" alt="Hashtags Studios home page: One platform. Every skill." loading="lazy"><h4>Hashtags Studio</h4><p>A casting platform where companies post jobs, book talent and pay. I'm the only developer.</p></a>
-      <a class="card" href="projects/designers-puzzle/"><img src="img/designers-puzzle.webp" width="1280" height="800" alt="Designers Puzzle home page" loading="lazy"><h4>Designers Puzzle</h4><p>A home and interiors marketplace. Customers shop, book verified designers and get clear quotes.</p></a>
-      <a class="card" href="projects/deluxe/"><img src="img/deluxe.webp" width="1280" height="800" alt="Deluxe Lubricants home page with an engine oil bottle" loading="lazy"><h4>Deluxe Lubricants</h4><p>A product website the company's team can update without touching code.</p></a>
+      <a class="card dark" href="projects/hashtags/"><span><img src="img/hashtags.webp" width="1280" height="800" alt="Hashtags Studios home page: One platform. Every skill." loading="lazy"></span><h4>Hashtags Studio</h4><p>A casting platform where companies post jobs, book talent and pay. I'm the only developer.</p></a>
+      <a class="card cream" href="projects/designers-puzzle/"><span><img src="img/designers-puzzle.webp" width="1280" height="800" alt="Designers Puzzle home page" loading="lazy"></span><h4>Designers Puzzle</h4><p>A home and interiors marketplace. Customers shop, book verified designers and get clear quotes.</p></a>
+      <a class="card red" href="projects/deluxe/"><span><img src="img/deluxe.webp" width="1280" height="800" alt="Deluxe Lubricants home page with an engine oil bottle" loading="lazy"></span><h4>Deluxe Lubricants</h4><p>A product website the company's team can update without touching code.</p></a>
   </div>
   <h3>My own tools</h3>
   <ul class="tools">
@@ -83,11 +109,21 @@
 </main>
 <footer id="contact">
   <div class="wrap">
-    <h2>Have a project or a job in mind?</h2>
+    <h2 data-kinetic>Have a project or a job in mind?</h2>
     <p>Send me a message and tell me what you need.</p>
     <div class="actions"><a class="btn" href="https://wa.me/971543214323?text=Hi%20Bahaa%2C%20I%20saw%20your%20portfolio%20and%20I'd%20like%20to%20talk%20about%20">Message me on WhatsApp</a><a class="btn line" href="mailto:Bahaam.coding@gmail.com">Send an email</a></div>
-    <div class="foot"><span><bdi>Bahaam.coding@gmail.com</bdi></span><span><bdi>+971 54 321 4323</bdi></span><a href="https://linkedin.com/in/ibahaaaldin">LinkedIn</a><a href="https://github.com/IBahaaaldin">GitHub</a><a href="cv/Bahaa-Mohammed-CV.pdf">Download CV</a><span>Updated December 2026</span></div>
+    <div class="foot"><button type="button" data-copy="Copied"><bdi>Bahaam.coding@gmail.com</bdi></button><span><bdi>+971 54 321 4323</bdi></span><a href="https://linkedin.com/in/ibahaaaldin">LinkedIn</a><a href="https://github.com/IBahaaaldin">GitHub</a><a href="cv/Bahaa-Mohammed-CV.pdf">Download CV</a><span>Updated December 2026</span></div>
   </div>
 </footer>
+<button class="restyle" type="button" popovertarget="look"><i aria-hidden="true"></i><span>Restyle</span></button>
+<form id="look" popover aria-label="Make this site yours">
+  <b>Make this site yours</b>
+  <fieldset><legend>Colour</legend><label style="--c:#ffc21a"><input type="radio" name="accent" value="#ffc21a" checked><span class="sr">Amber</span></label><label style="--c:#7fe0ae"><input type="radio" name="accent" value="#7fe0ae"><span class="sr">Mint</span></label><label style="--c:#8fc9ff"><input type="radio" name="accent" value="#8fc9ff"><span class="sr">Sky</span></label><label style="--c:#ffa3c7"><input type="radio" name="accent" value="#ffa3c7"><span class="sr">Pink</span></label><label style="--c:#ff9478"><input type="radio" name="accent" value="#ff9478"><span class="sr">Coral</span></label></fieldset>
+  <label>Corners<input type="range" name="round" min="0" max="2.2" step="0.1" value="1"></label>
+  <label>Headlines<input type="range" name="weight" min="400" max="900" step="10" value="800"></label>
+  <label>Dark mode<input type="checkbox" role="switch" name="dark"></label>
+  <label>Motion<input type="checkbox" role="switch" name="motion" checked></label>
+  <button type="reset">Put it back</button>
+</form>
 </body>
 </html>
