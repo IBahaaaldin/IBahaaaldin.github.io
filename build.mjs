@@ -6,6 +6,7 @@ const root = new URL('./', import.meta.url);
 const d = JSON.parse(readFileSync(new URL('data/site.json', root), 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const github = JSON.parse(readFileSync(new URL('data/github.json', root), 'utf8'));
+const languages = JSON.parse(readFileSync(new URL('data/languages.json', root), 'utf8'));
 const shown = d.projects.filter((p) => p.show);
 
 // Width and height from a WebP header, so images never shift the page.
@@ -22,9 +23,9 @@ function size(name) {
 
 // Everything the pages of one language share. `path` is the page's address inside that language.
 // Applies the visitor's saved look before the page is painted. app.js uses the same function.
-const LOOK = `function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--amber',s.accent):y.removeProperty('--amber');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=s.dark==null?'':s.dark?'dark':'light';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look'))||{})}catch(e){look({})}`;
+const LOOK = `function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--accent',s.accent):y.removeProperty('--accent');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=s.dark?'dark':'light';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look2'))||{})}catch(e){look({})}`;
 
-const ACCENTS = ['#ffc21a', '#7fe0ae', '#8fc9ff', '#ffa3c7', '#ff9478'];
+const ACCENTS = ['#ff7d5c', '#ffc21a', '#7fe0ae', '#8fc9ff', '#ffa3c7'];
 
 function restyle(t) {
   const r = t.restyle;
@@ -32,7 +33,7 @@ function restyle(t) {
 <form id="look" popover aria-label="${esc(r.title)}">
   <b>${esc(r.title)}</b>
   <fieldset><legend>${esc(r.colour)}</legend>${ACCENTS.map((c, i) => `<label style="--c:${c}"><input type="radio" name="accent" value="${c}"${i ? '' : ' checked'}><span class="sr">${esc(r.colours[i])}</span></label>`).join('')}</fieldset>
-  <label>${esc(r.corners)}<input type="range" name="round" min="0" max="2.2" step="0.1" value="1"></label>
+  <label>${esc(r.corners)}<input type="range" name="round" min="0" max="2.2" step="0.1" value="1.3"></label>
   <label>${esc(r.weight)}<input type="range" name="weight" min="400" max="900" step="10" value="800"></label>
   <label>${esc(r.dark)}<input type="checkbox" role="switch" name="dark"></label>
   <label>${esc(r.motion)}<input type="checkbox" role="switch" name="motion" checked></label>
@@ -40,42 +41,39 @@ function restyle(t) {
 </form>`;
 }
 
-// The four working demos in "What I do".
-function shopDemo(m, lang) {
-  const shop = (l) => {
-    const s = d.text[l].demos.shop;
-    return `<div class="shop" lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"${l === lang ? '' : ' hidden'}>
-        <div class="shop-bar"><b>${esc(s.name)}</b>${s.links.map((x) => `<span>${esc(x)}</span>`).join('')}<em>${esc(s.bag)} <output>0</output></em><i></i></div>
-        <div class="shop-top"><div><strong>${esc(s.title)}</strong><p>${esc(s.body)}</p><u>${esc(s.cta)}</u></div><div class="sun"><i></i><i></i><i></i></div></div>
-        <div class="shop-items">${s.items.map(([n, b, price]) => `<div><i></i><b>${esc(n)}</b><small>${esc(b)}</small><span>${esc(l === 'ar' ? `${price} ${s.currency}` : `${s.currency} ${price}`)}</span><button type="button">${esc(s.add)}<span class="sr"> ${esc(n)}</span></button></div>`).join('')}</div>
-      </div>`;
-  };
-  return `<div class="stage" dir="ltr" data-squeeze data-names="${esc([m.site.phone, m.site.tablet, m.site.laptop].join('|'))}">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span dir="auto">${esc(m.site.label)}</span><button type="button" data-flip aria-label="English / العربية">${lang === 'ar' ? 'EN' : 'ع'}</button></div><div class="view">${shop('en')}${shop('ar')}</div></div>
-      <div class="grip" role="slider" tabindex="0" aria-label="${esc(m.site.grip)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
-    </div><p class="hint"><span>${esc(m.site.hint)}</span><output></output></p>`;
+// "What I do": real work in four tabs.
+function siteShow(k) {
+  const { img, t, lang } = k;
+  const alt = (l) => `Designers Puzzle (${new Intl.DisplayNames([lang], { type: 'language' }).of(l)})`;
+  return `<div class="browser split" dir="ltr" data-split>${img('designers-puzzle-ar', alt('ar'), '')}${img('designers-puzzle', alt('en'), 'class="over"')}
+        <div class="grip" role="slider" tabindex="0" aria-label="${esc(t.shows.grip)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>`;
 }
 
-function payDemo(m) {
-  const p = m.pay;
-  return `<div class="pay" data-pay data-steps="${esc(p.steps.join('|'))}" data-buttons="${esc(p.buttons.join('|'))}" data-step="0">
-      <ol>${p.who.map((w) => `<li><i aria-hidden="true"></i>${esc(w)}</li>`).join('')}</ol><b aria-hidden="true">${esc(p.amount)}</b>
-      <p aria-live="polite">${esc(p.steps[0])}</p><button type="button" class="btn">${esc(p.buttons[0])}</button>
-    </div>`;
+function platformShow({ base, t }) {
+  return `<div class="browser"><video data-play muted loop playsinline preload="none" poster="${base}img/hashtags.webp" width="1120" height="700" aria-label="${esc(t.shows.platform)}"><source src="${base}img/hashtags.mp4" type="video/mp4"></video></div>`;
 }
 
-function appDemo(m) {
-  const a = m.app;
-  return `<div class="handset" data-deck><div class="screen"><div class="app-bar"><b>${esc(a.title)}</b><span>${esc(a.saved)} <output aria-live="polite">0</output></span></div>
-      <div class="deck">${a.cards.map(([n, place, when], i) => `<div class="job j${i}"><i aria-hidden="true"></i><b>${esc(n)}</b><span>${esc(place)}</span><span>${esc(when)}</span></div>`).join('')}</div>
-      <div class="app-act"><button type="button" data-go="-1">${esc(a.skip)}</button><button type="button" data-go="1">${esc(a.save)}</button></div></div></div><p class="hint">${esc(a.hint)}</p>`;
+const SCREENS = ['app-welcome', 'app-event', 'app-casting', 'app-contract', 'app-dark', 'app-bookings'];
+function appShow({ img, t }) {
+  return `<ul class="phones" dir="ltr" tabindex="0" aria-label="${esc(t.shows.app)}" data-strip>${SCREENS.map((s, i) => `<li>${img(s, t.shows.screens[i], 'loading="lazy" draggable="false"')}</li>`).join('')}</ul>`;
 }
 
-function chatDemo(m) {
-  const c = m.chat;
-  return `<div class="chat" data-chat><b>${esc(c.title)}</b><div class="log"></div><p class="sr" aria-live="polite"></p>
-      <div class="asks">${c.qa.map(([q, a]) => `<button type="button" data-a="${esc(a)}">${esc(q)}</button>`).join('')}</div><small>${esc(c.note)}</small></div>`;
+function aiShow({ lang, t }) {
+  const name = (l) => new Intl.DisplayNames([lang], { type: 'language' }).of(l);
+  const rtl = ['ar', 'fa', 'he', 'ps', 'ur'];
+  const first = languages.find(([l]) => l === lang);
+  return `<div class="tongues" data-tongues><p lang="${lang}" dir="${rtl.includes(lang) ? 'rtl' : 'ltr'}"><b>${esc(first[1])}</b> <b>${esc(first[2])}</b></p>
+        <div role="group" aria-label="${esc(t.shows.pick)}" dir="ltr">${languages.map(([l, a, z]) => `<button type="button" title="${esc(name(l))}" aria-label="${esc(name(l))}" aria-pressed="${l === lang}" data-l="${l}" data-d="${rtl.includes(l) ? 'rtl' : 'ltr'}" data-a="${esc(a)}" data-z="${esc(z)}">${l.slice(0, 2)}</button>`).join('')}</div></div>`;
 }
+
+// The character's eyes, drawn over the picture so they can follow the pointer.
+const EYES = `<svg class="eyes" viewBox="500 350 340 100" aria-hidden="true"><defs>
+  <radialGradient id="iris"><stop offset=".5" stop-color="#6b4c12"/><stop offset=".8" stop-color="#8d6c1f"/><stop offset=".93" stop-color="#7a5a18"/><stop offset="1" stop-color="#2c1a0c"/></radialGradient>
+  <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1d12" stop-opacity=".75"/><stop offset=".3" stop-color="#4a1d12" stop-opacity="0"/></linearGradient>
+  <path id="eye-l" d="M527.6 408.5C531 397 548 383.6 571 383.4C591 383.2 604 394 607.4 410C607 418 592 423 566 423.2C543 423 529 417 527.6 408.5Z"/>
+  <path id="eye-r" d="M703 402C706 388 720 375.4 740 375.2C762 375 780 386 784 397.6C780 408 760 415.4 737 415.6C716 415.4 704 412 703 402Z"/>
+  <clipPath id="clip-l"><use href="#eye-l"/></clipPath><clipPath id="clip-r"><use href="#eye-r"/></clipPath></defs>
+  ${[['l', 576, 404], ['r', 736.7, 396.3]].map(([s, x, y]) => `<g clip-path="url(#clip-${s})"><use href="#eye-${s}" fill="${s === 'l' ? '#cfc6c6' : '#ddd5d3'}"/><g class="ball"><circle cx="${x}" cy="${y}" r="21.3" fill="url(#iris)"/><circle cx="${x}" cy="${y}" r="11.8" fill="#0b0806"/><circle cx="${x + 10}" cy="${y - 9}" r="2.7" fill="#fff"/></g><use href="#eye-${s}" fill="url(#lid)"/><use class="lid" href="#eye-${s}" fill="${s === 'l' ? '#b5745b' : '#d58c6c'}"/></g>`).join('')}</svg>`;
 
 function kit(lang, path) {
   const ar = lang === 'ar';
@@ -104,7 +102,7 @@ function layout(k, { title, description, share = 'share.png', person, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#ffc21a">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${self}">
 <link rel="alternate" hreflang="en" href="${d.url}${path}">
 <link rel="alternate" hreflang="ar" href="${d.url}ar/${path}">
@@ -131,7 +129,7 @@ ${body(`<nav class="wrap">
     </div>
     <a class="lang" href="${other || './'}" lang="${ar ? 'en' : 'ar'}" hreflang="${ar ? 'en' : 'ar'}">${esc(t.nav.other)}</a>
   </nav>`)}
-<footer id="contact">
+<footer id="contact" class="view">
   <div class="wrap">
     <h2 data-kinetic>${esc(t.contactHeading)}</h2>
     <p>${esc(t.contactBody)}</p>
@@ -147,17 +145,20 @@ ${restyle(t)}
 
 function homePage(lang) {
   const k = kit(lang, '');
-  const { t, base, img, month, c } = k;
+  const { t, base, img, c } = k;
 
   const work = shown.map((p) => `
-      <a class="card ${p.theme}" href="projects/${p.id}/"><span>${img(p.image, p[lang].alt)}</span><h4>${esc(p[lang].name)}</h4><p>${esc(p[lang].summary)}</p></a>`).join('');
+      <a class="tile ${p.theme}" href="projects/${p.id}/">${img(`logos/${p.logo}`, '')}<span><b>${esc(p[lang].name)}</b> ${esc(p[lang].summary)}</span></a>`).join('');
 
   // A project without its own text here falls back to its GitHub description, in English.
   const tools = github.map((r) => {
     const own = d.github.text[r.repo];
     const text = own?.[lang] ? esc(own[lang]) : `<span lang="en" dir="ltr">${esc(own?.en ?? r.description)}</span>`;
+    const name = own?.name ?? r.repo.replace(/[-_]+/g, ' ').trim();
+    const file = ['webp', 'svg'].map((x) => `img/icons/${r.repo}.${x}`).find((f) => existsSync(new URL(f, root)));
+    const icon = file ? `<img src="${base}${file}" width="256" height="256" alt="" loading="lazy">` : `<i aria-hidden="true">${esc(name[0].toUpperCase())}</i>`;
     return `
-      <li><a href="${r.url}"><bdi>${esc(own?.name ?? r.repo.replace(/[-_]+/g, ' ').trim())}</bdi></a><p>${text}</p><time datetime="${r.pushed}">${month(r.pushed)}</time></li>`;
+      <li><a href="${r.url}">${icon}<bdi>${esc(name)}</bdi></a><p>${text}</p></li>`;
   }).join('');
 
   const quotes = d.quotes.map((q) => `
@@ -168,7 +169,7 @@ function homePage(lang) {
     address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' }, sameAs: [c.github, c.linkedin],
   };
 
-  return layout(k, { title: t.title, description: t.description, person, body: (nav) => `<header class="hero">
+  return layout(k, { title: t.title, description: t.description, person, body: (nav) => `<header class="hero view">
   ${nav}
   <div class="wrap hero-grid">
     <div class="hero-text">
@@ -177,42 +178,43 @@ function homePage(lang) {
       <div class="actions"><a class="btn" href="#contact">${esc(t.hero.primary)}</a><a class="btn line" href="${base}${c.cv}">${esc(t.nav.cv)}</a></div>
       <p class="status">${esc(t.hero.status)}</p>
     </div>
-    <div class="portrait"><span aria-hidden="true" lang="ar">بهاء</span>${img('bahaa', t.name, 'fetchpriority="high"')}</div>
+    <div class="portrait"><span aria-hidden="true" lang="ar">بهاء</span><div class="me">${img('character', t.name, 'fetchpriority="high"')}${EYES}</div></div>
   </div>
 </header>
 <main id="main">
-<section class="services" id="services" aria-labelledby="h-services">
-  <div class="wrap">
-    <h2 id="h-services">${esc(t.servicesHeading)}</h2>
-    <p class="try">${esc(t.tryIt)}</p>
-    <div class="demos">${[shopDemo, payDemo, appDemo, chatDemo].map((demo, i) => `
-      <article class="demo ${['d-site', 'd-pay', 'd-app', 'd-chat'][i]}"><div class="say"><h3>${esc(t.services[i][0])}</h3><p>${esc(t.services[i][1])}</p></div>${demo(t.demos, lang)}</article>`).join('')}
+<section class="services view" id="services" aria-labelledby="h-services">
+  <div class="wrap show">
+    <div class="show-head"><h2 id="h-services">${esc(t.servicesHeading)}</h2><p>${esc(t.tryIt)}</p></div>
+    <div class="tabs" role="tablist" aria-labelledby="h-services">${t.services.map(([n], i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div>
+    <div class="panels">${[siteShow, platformShow, appShow, aiShow].map((show, i) => `
+      <div class="panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"><h3>${esc(t.services[i][0])}</h3><p class="say">${esc(t.services[i][1])}</p>${show(k)}<p class="hint">${esc([t.shows.site, t.shows.platform, t.shows.app, t.shows.ai][i])}</p></div>`).join('')}
     </div>
   </div>
 </section>
-<section class="process wrap" id="process" aria-labelledby="h-process">
+<section class="process view" id="process" aria-labelledby="h-process">
+  <div class="wrap">
   <h2 id="h-process">${esc(t.processHeading)}</h2>
   <ol>${t.process.map(([n, b]) => `<li><h3>${esc(n)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
+  </div>
 </section>
-<section class="story" id="about" aria-labelledby="h-about">
+<section class="story view" id="about" aria-labelledby="h-about">
   <div class="wrap">
     <h2 id="h-about">${esc(t.aboutHeading)}</h2>
     <dl class="years">${t.story.map(([y, b]) => `<div><dt>${esc(y)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${d.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
-    <p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p>
+    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${d.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
   </div>
 </section>
-<section class="work wrap" id="work" aria-labelledby="h-work">
-  <h2 id="h-work">${esc(t.workHeading)}</h2>
-  <h3>${esc(t.clientsLabel)}</h3>
-  <div class="cards">${work}
+<section class="work view" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="work-head"><h2 id="h-work">${esc(t.workHeading)}</h2><p>${esc(t.proof.body)}</p></div>
+    <div class="tiles">${work}
+    </div>
+    <div class="work-head"><h3>${esc(t.githubLabel)}</h3><p>${esc(t.githubNote)} <a href="${c.github}">${esc(t.allGithub)}</a></p></div>
+    <ul class="tools">${tools}
+    </ul>
   </div>
-  <h3>${esc(t.githubLabel)}</h3>
-  <ul class="tools">${tools}
-  </ul>
-  <p class="note">${esc(t.githubNote)} <a href="${c.github}">${esc(t.allGithub)}</a></p>
 </section>
-<section class="quotes"><div class="wrap"><h2>${esc(t.proof.title)}</h2><p>${esc(t.proof.body)}</p>${quotes}</div></section>
+${quotes && `<section class="quotes"><div class="wrap">${quotes}</div></section>`}
 </main>` });
 }
 

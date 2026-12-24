@@ -102,165 +102,124 @@ function kinetic(h) {
   once(h, () => pulse(root.dir === 'rtl' ? width : 0, 0));
 }
 
-/* The portrait: the name and the photo move at different depths. */
+/* The character: its eyes follow the pointer, and it blinks. */
 function portrait(box) {
-  const hero = box.closest('header');
-  const move = (x, y) => { box.style.setProperty('--x', x.toFixed(3)); box.style.setProperty('--y', y.toFixed(3)); };
-  hero.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'mouse' && moving()) move(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
-  });
-  hero.addEventListener('pointerleave', () => move(0, 0));
+  const eyes = $('.eyes', box);
+  let raf = 0;
+  addEventListener('pointermove', (e) => {
+    if (!moving() || raf || scrollY > innerHeight) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = eyes.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      const far = Math.hypot(x, y) || 1, pull = Math.min(1, far / 260);
+      box.style.setProperty('--ex', (x / far * pull).toFixed(3));
+      box.style.setProperty('--ey', (y / far * pull).toFixed(3));
+      if (e.pointerType !== 'mouse') return;
+      box.style.setProperty('--x', (e.clientX / innerWidth * 2 - 1).toFixed(3));
+      box.style.setProperty('--y', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+    });
+  }, { passive: true });
+  const blink = () => { if (moving()) { eyes.classList.add('shut'); setTimeout(() => eyes.classList.remove('shut'), 130); } };
+  box.addEventListener('click', blink);
+  setInterval(() => { if (!document.hidden && scrollY < innerHeight) blink(); }, 4200);
 }
 
-/* Demo 1: a shop you can squeeze from laptop to phone. */
-function squeeze(stage) {
-  const frame = $('.frame', stage), view = $('.view', stage), grip = $('.grip', stage);
-  const label = $('output', stage.nextElementSibling), names = stage.dataset.names.split('|');
-  const small = stage.clientWidth < 560;
-  let at = 1, touched = false;
-
-  function set(v) {
-    at = clamp(v, 0, 1);
-    const room = stage.clientWidth - 22;
-    const least = Math.min(340, room * 0.82);
-    const shown = least + (room - least) * at;
-    const real = 340 + (Math.max(room, 1000) - 340) * at;
-    const k = shown / real;
-    frame.style.width = `${shown}px`;
-    view.style.cssText = `width:${real}px;transform:scale(${k})`;
-    const tall = Math.min(stage.clientHeight, view.offsetHeight * k + 40);
-    frame.style.height = `${tall}px`;
-    grip.style.cssText = `left:${shown}px;height:${tall}px`;
-    const text = `${names[real < 560 ? 0 : real < 860 ? 1 : 2]} ${Math.round(real)}px`;
-    label.textContent = text;
-    grip.setAttribute('aria-valuenow', Math.round(at * 100));
-    grip.setAttribute('aria-valuetext', text);
+/* What I do: tabs with real work inside. */
+function tabs(list) {
+  const buttons = $$('[role=tab]', list), panels = buttons.map((b) => $(`#${b.getAttribute('aria-controls')}`));
+  function pick(i, focus) {
+    const swap = () => buttons.forEach((b, n) => {
+      b.setAttribute('aria-selected', n === i);
+      b.tabIndex = n === i ? 0 : -1;
+      panels[n].hidden = n !== i;
+    });
+    swap();
+    if (moving()) panels[i].animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (focus) buttons[i].focus();
   }
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => pick(i));
+    b.addEventListener('keydown', (e) => {
+      const flip = root.dir === 'rtl' ? -1 : 1;
+      const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: flip, ArrowLeft: -flip }[e.key];
+      const to = e.key === 'Home' ? 0 : e.key === 'End' ? 3 : step && (i + step + buttons.length) % buttons.length;
+      if (to !== undefined) { e.preventDefault(); pick(to, true); }
+    });
+  });
+  panels.forEach((p, n) => { p.hidden = n !== 0; });
+  panels[0].parentElement.dataset.on = '';
+}
 
-  grip.addEventListener('pointerdown', (e) => {
+/* 1: two versions of one page, and a line to drag between them. */
+function split(box) {
+  const grip = $('.grip', box);
+  let at = 50, touched = false;
+  const set = (v) => {
+    at = clamp(v, 0, 100);
+    box.style.setProperty('--at', `${at}%`);
+    grip.setAttribute('aria-valuenow', Math.round(at));
+  };
+  box.addEventListener('pointerdown', (e) => {
     touched = true;
-    grip.setPointerCapture(e.pointerId);
-    const from = e.clientX, was = at;
-    const room = stage.clientWidth - 22;
-    const drag = (m) => set(was + (m.clientX - from) / (room - Math.min(340, room * 0.82)));
-    grip.addEventListener('pointermove', drag);
-    grip.addEventListener('lostpointercapture', () => grip.removeEventListener('pointermove', drag), { once: true });
+    box.setPointerCapture(e.pointerId);
+    const drag = (m) => { const r = box.getBoundingClientRect(); set((m.clientX - r.left) / r.width * 100); };
+    drag(e);
+    box.addEventListener('pointermove', drag);
+    box.addEventListener('lostpointercapture', () => box.removeEventListener('pointermove', drag), { once: true });
   });
   grip.addEventListener('keydown', (e) => {
-    const step = { ArrowLeft: -0.08, ArrowDown: -0.08, ArrowRight: 0.08, ArrowUp: 0.08, Home: -1, End: 1 }[e.key];
+    const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, Home: -100, End: 100 }[e.key];
     if (step) { e.preventDefault(); touched = true; set(at + step); }
   });
-  $('[data-flip]', stage).addEventListener('click', (e) => {
-    const shops = $$('.shop', stage);
-    shops.forEach((s) => { s.hidden = !s.hidden; });
-    set(at);
-    e.currentTarget.textContent = shops[0].hidden ? 'EN' : 'ع';
-  });
-  $$('.shop', stage).forEach((shop) => shop.addEventListener('click', (e) => {
-    const item = e.target.closest('.shop-items button');
-    if (!item) return;
-    const count = $('output', shop);
-    count.textContent = +count.textContent + 1;
-    if (moving()) {
-      item.parentElement.querySelector('i').animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-6deg)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1.5,.5,1)' });
-      count.parentElement.animate([{ transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 350 });
-    }
-  }));
-
-  set(small ? 0 : 1);
-  new ResizeObserver(() => set(at)).observe(stage);
-  once(stage, async () => {
-    if (!moving()) return;
+  once(box, async () => {
     const go = (a, b, ms) => tween(ms, (k) => set(a + (b - a) * k), () => !touched);
-    await wait(500);
-    const [a, b] = small ? [0, 1] : [1, 0];
-    if (await go(a, b, 1900) && await tween(700, () => {}, () => !touched)) go(b, a, 1700);
+    if (moving() && await go(50, 88, 900) && await go(88, 14, 1500)) go(14, 50, 1000);
   }, 0.6);
 }
 
-/* Demo 2: money that is held until the job is done. */
-function pay(box) {
-  const steps = box.dataset.steps.split('|'), buttons = box.dataset.buttons.split('|');
-  $('button', box).addEventListener('click', (e) => {
-    const n = (+box.dataset.step + 1) % 3;
-    box.dataset.step = n;
-    $('p', box).textContent = steps[n];
-    e.currentTarget.textContent = buttons[n];
-  });
-}
-
-/* Demo 3: cards you can throw. */
-function deck(phone) {
-  const pile = $('.deck', phone), count = $('output', phone);
-  let busy = false;
-  const top = () => pile.firstElementChild;
-
-  async function send(way, card = top(), x = 0) {
-    if (busy) return;
-    busy = true;
-    if (way > 0) count.textContent = +count.textContent + 1;
-    if (moving()) {
-      await card.animate([{ transform: `translateX(${x}px) rotate(${x / 18}deg)` }, { transform: `translateX(${way * 130}%) rotate(${way * 24}deg)`, opacity: 0 }], { duration: 320, easing: 'ease-out' }).finished;
-    }
-    card.style.transform = '';
-    pile.append(card);
-    busy = false;
-  }
-
-  pile.addEventListener('pointerdown', (e) => {
-    const card = e.target.closest('.job');
-    if (busy || card !== top()) return;
-    card.setPointerCapture(e.pointerId);
-    card.classList.add('held');
-    let x = 0, last = e.clientX, speed = 0;
-    const drag = (m) => {
-      speed = speed * 0.6 + (m.clientX - last) * 0.4;
-      last = m.clientX;
-      x = m.clientX - e.clientX;
-      card.style.transform = `translateX(${x}px) rotate(${x / 18}deg)`;
-    };
-    card.addEventListener('pointermove', drag);
-    card.addEventListener('lostpointercapture', () => {
-      card.removeEventListener('pointermove', drag);
-      card.classList.remove('held');
-      if (Math.abs(x) > 80 || (Math.abs(speed) > 7 && x * speed > 0)) send(Math.sign(x), card, x);
-      else card.style.transform = '';
+/* 3: phones you can swipe, or drag with a mouse. */
+function strip(list) {
+  const centre = () => { list.scrollLeft = list.children[1].offsetLeft - (list.clientWidth - list.children[1].offsetWidth) / 2; };
+  new ResizeObserver(centre).observe(list);
+  list.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const from = e.clientX, was = list.scrollLeft;
+    list.setPointerCapture(e.pointerId);
+    list.classList.add('held');
+    const drag = (m) => { list.scrollLeft = was - (m.clientX - from) * 1.4; };
+    list.addEventListener('pointermove', drag);
+    list.addEventListener('lostpointercapture', () => {
+      list.removeEventListener('pointermove', drag);
+      const mid = list.scrollLeft + list.clientWidth / 2;
+      const near = [...list.children].reduce((a, b) => (Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) ? b : a));
+      list.scrollTo({ left: near.offsetLeft - (list.clientWidth - near.offsetWidth) / 2, behavior: moving() ? 'smooth' : 'auto' });
+      setTimeout(() => list.classList.remove('held'), 450);
     }, { once: true });
   });
-  $$('[data-go]', phone).forEach((b) => b.addEventListener('click', () => send(+b.dataset.go)));
 }
 
-/* Demo 4: questions with answers that type themselves. */
-function chat(box) {
-  const log = $('.log', box);
-  let turn = 0;
-  const bubble = (who, text = '') => {
-    const p = document.createElement('p');
-    p.className = who;
-    p.textContent = text;
-    log.append(p);
-    log.scrollTop = log.scrollHeight;
-    return p;
-  };
-  async function ask(button) {
-    const mine = ++turn;
-    $$('button', box).forEach((b) => b.setAttribute('aria-pressed', b === button));
-    log.replaceChildren();
-    bubble('q', button.textContent);
-    $('.sr', box).textContent = button.dataset.a;
-    const words = button.dataset.a.split(' ');
-    if (moving()) await wait(350);
-    if (mine !== turn) return;
-    const reply = bubble('a', moving() ? '' : button.dataset.a);
-    if (!moving()) return;
-    for (const w of words) {
-      reply.append(`${w} `);
-      await wait(45 + w.length * 6);
-      if (mine !== turn) return;
-    }
+/* 4: one headline, 75 languages. */
+function tongues(box) {
+  const line = $('p', box), buttons = $$('button', box);
+  let mine = false, seen = false;
+  function say(b) {
+    buttons.forEach((o) => o.setAttribute('aria-pressed', o === b));
+    line.lang = b.dataset.l;
+    line.dir = b.dataset.d;
+    $$('b', line).forEach((el, i) => {
+      el.textContent = i ? b.dataset.z : b.dataset.a;
+      if (moving()) el.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 70, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
   }
-  $$('button', box).forEach((b) => b.addEventListener('click', () => ask(b)));
-  once(box, () => { if (!turn) ask($('button', box)); $('.sr', box).textContent = ''; }, 0.6);
+  buttons.forEach((b) => b.addEventListener('click', () => { mine = true; say(b); }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.5 }).observe(box);
+  // Changes by itself until someone picks a language.
+  setInterval(() => {
+    if (mine || !seen || !moving() || document.hidden) return;
+    const now = buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+    say(buttons[(now + 7) % buttons.length]);
+  }, 1700);
 }
 
 /* Skills: pieces with weight that can be picked up and thrown. */
@@ -336,19 +295,18 @@ async function skills(list) {
 /* The panel that restyles the whole site. */
 function restyle(form) {
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem('look')) || {}; } catch { /* private mode */ }
+  try { saved = JSON.parse(localStorage.getItem('look2')) || {}; } catch { /* private mode */ }
   const f = form.elements;
   function fill() {
     f.accent.value = saved.accent ?? f.accent[0].value;
-    f.round.value = saved.round ?? 1;
+    f.round.value = saved.round ?? 1.3;
     f.weight.value = saved.weight ?? 800;
-    f.dark.checked = saved.dark ?? matchMedia('(prefers-color-scheme:dark)').matches;
+    f.dark.checked = saved.dark ?? false;
     f.motion.checked = moving();
   }
   function apply() {
     window.look(saved);
-    $('meta[name=theme-color]').content = saved.accent ?? f.accent[0].value;
-    try { localStorage.setItem('look', JSON.stringify(saved)); } catch { /* private mode */ }
+    try { localStorage.setItem('look2', JSON.stringify(saved)); } catch { /* private mode */ }
     document.dispatchEvent(new Event('look'));
   }
   // A new colour spreads out from the place that was clicked.
@@ -388,17 +346,14 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   await wait(1400);
   b.replaceChildren(...was);
 }));
-// The picture on a card grows into the picture on its project page.
-$$('.card').forEach((c) => c.addEventListener('click', () => { $('img', c).style.viewTransitionName = 'picture'; }));
-addEventListener('pageshow', () => $$('.card img').forEach((i) => { i.style.viewTransitionName = ''; }));
-$$('.case-picture video').forEach((v) => new IntersectionObserver(([e]) => {
+$$('.case-picture video, [data-play]').forEach((v) => new IntersectionObserver(([e]) => {
   if (e.isIntersecting && moving()) v.play().catch(() => {}); else v.pause();
 }, { threshold: 0.2 }).observe(v));
 
-$$('[data-squeeze]').forEach(squeeze);
-$$('[data-pay]').forEach(pay);
-$$('[data-deck]').forEach(deck);
-$$('[data-chat]').forEach(chat);
+$$('[role=tablist]').forEach(tabs);
+$$('[data-split]').forEach(split);
+$$('[data-strip]').forEach(strip);
+$$('[data-tongues]').forEach(tongues);
 $$('.portrait').forEach(portrait);
 $$('[data-throw]').forEach((l) => once(l, (el) => skills(el).catch(() => {}), 0.2));
 restyle($('#look'));

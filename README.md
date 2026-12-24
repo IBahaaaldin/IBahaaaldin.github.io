@@ -24,7 +24,9 @@ Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for e
 
 ## The interactive parts
 
-`app.js` holds the moving headline, the four demos, the skills you can throw and the restyle panel. It has no dependencies except Matter.js (`vendor/`, MIT), which loads only when the skills come into view. The demo words are under `"demos"` in `data/site.json`. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript.
+`app.js` holds the moving headline, the character's eyes, the four tabs in "What I do", the skills you can throw and the restyle panel. Its only library is Matter.js (`vendor/`, MIT), which loads when the skills come into view. The four tabs show real work: two versions of a real page, a film, app screens from `img/app-*.webp`, and the headline in `data/languages.json`. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript.
+
+Every section fills one screen on a laptop. Client logos are in `img/logos/`. A tool's icon goes in `img/icons/` under its repository name (`.webp` or `.svg`). A new tool without one gets its first letter.
 
 ## Fonts
 
