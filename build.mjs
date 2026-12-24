@@ -38,7 +38,7 @@ const skill = (name) => {
 
 // Everything the pages of one language share. `path` is the page's address inside that language.
 // Applies the visitor's saved look before the page is painted. app.js uses the same function.
-const LOOK = `function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--accent',s.accent):y.removeProperty('--accent');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=s.dark?'dark':'light';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look2'))||{})}catch(e){look({})}`;
+const LOOK = `function look(s){var r=document.documentElement,y=r.style;r.classList.add('js');s.accent?y.setProperty('--accent',s.accent):y.removeProperty('--accent');s.round!=null?y.setProperty('--r',s.round):y.removeProperty('--r');s.weight?y.setProperty('--w',s.weight):y.removeProperty('--w');y.colorScheme=r.dataset.theme=s.dark?'dark':'light';document.querySelector('meta[name=theme-color]').content=s.dark?'#15140f':'#ffffff';r.dataset.motion=(s.motion==null?!matchMedia('(prefers-reduced-motion:reduce)').matches:s.motion)?'on':'off'}try{look(JSON.parse(localStorage.getItem('look2'))||{})}catch(e){look({})}`;
 
 const ACCENTS = ['#ff7d5c', '#ffc21a', '#7fe0ae', '#8fc9ff', '#ffa3c7'];
 
@@ -50,21 +50,45 @@ function restyle(t) {
   <fieldset><legend>${esc(r.colour)}</legend>${ACCENTS.map((c, i) => `<label style="--c:${c}"><input type="radio" name="accent" value="${c}"${i ? '' : ' checked'}><span class="sr">${esc(r.colours[i])}</span></label>`).join('')}</fieldset>
   <label>${esc(r.corners)}<input type="range" name="round" min="0" max="2.2" step="0.1" value="1.3"></label>
   <label>${esc(r.weight)}<input type="range" name="weight" min="400" max="900" step="10" value="800"></label>
-  <label>${esc(r.dark)}<input type="checkbox" role="switch" name="dark"></label>
   <label>${esc(r.motion)}<input type="checkbox" role="switch" name="motion" checked></label>
   <button type="reset">${esc(r.reset)}</button>
 </form>`;
 }
 
-// "What I do": a small shop that works. app.js puts the 3D lamp in it.
+// "What I do": four samples made with one lamp. First, a shop. app.js puts the 3D lamp in it.
 const LAMPS = ['#c8492c', '#e4d3b2', '#56653a', '#1c1c20'];
-function shop({ img, t }) {
+function shop({ img, t, ar }) {
   const s = t.shop;
-  return `<div class="shop" data-shop>${img('lamp', '')}<canvas tabindex="0" role="img" aria-label="${esc(s.lamp)}"></canvas>
+  return `<div class="shop" dir="${ar ? 'rtl' : 'ltr'}" data-shop>${img('lamp', '')}<canvas tabindex="0" role="img" aria-label="${esc(s.lamp)}"></canvas>
         <p class="shop-bar"><b>${esc(s.name)}</b><span class="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm3.500 3V6.500a3.500 3.500 0 0 1 7 0V11"/></svg><span class="sr">${esc(s.bag)}</span><output>0</output></span></p>
         <div class="shop-text"><p class="shop-title">${esc(s.title)}</p><p>${esc(s.body)}</p>
           <div class="shop-pick"><fieldset><legend class="sr">${esc(s.colour)}</legend>${LAMPS.map((c, i) => `<label style="--c:${c}"><input type="radio" name="lamp" value="${i}"${i ? '' : ' checked'}><span class="sr">${esc(s.colours[i])}</span></label>`).join('')}</fieldset><label class="light">${esc(s.light)}<input type="checkbox" role="switch"></label></div>
           <div class="shop-buy"><button type="button" data-added="${esc(s.added)}">${esc(s.add)}</button><b>${esc(s.price)}</b></div></div></div>`;
+}
+
+// Second, a marketplace: several shops, one basket, one payment.
+const PRICES = [420, 360, 510, 290];
+function market({ img, t }) {
+  const m = t.market;
+  const price = (n) => esc(m.currency.replace('{n}', n));
+  return `<div class="market" data-market="${esc(m.currency)}"><p class="market-bar"><b>${esc(m.name)}</b></p>
+        <div class="stalls">${PRICES.map((n, i) => `<button type="button" aria-pressed="${i % 2 === 1}" data-price="${n}" data-shop-name="${esc(m.shops[i])}">${img(`lamp-${i}`, '')}${img(`lamp-${i}-on`, '')}<span><b>${esc(m.names[i])}</b> <small>${esc(m.shops[i])}</small> <em>${price(n)}</em></span></button>`).join('')}</div>
+        <div class="basket" aria-live="polite"><p>${[m.lamps, m.from, m.total].map((n) => `<span>${esc(n)} <b></b></span>`).join(' ')}</p><p hidden>${esc(m.done)}</p><button type="button" data-paid="${esc(m.paid)}">${esc(m.pay)}</button></div></div>`;
+}
+
+// Third, one app on two phones. Moving either slider moves both.
+function phones({ img, t }) {
+  const a = t.app;
+  return `<div class="phones" data-phones>${['iPhone', 'Android'].map((name) => `<figure class="${name}"><div>${img('lamp-0', '')}${img('lamp-0-on', '')}<p><b>${esc(a.name)}</b><output data-off="${esc(a.off)}">85%</output></p><input type="range" min="0" max="100" value="85" aria-label="${esc(a.slider)}, ${name}"></div><figcaption>${name}</figcaption></figure>`).join('')}</div>`;
+}
+
+// Fourth, the same shop in seven languages.
+function tongues({ img, t, lang }) {
+  const own = (code, name) => { const s = d.text[code].shop; return [code, name, s.title, s.body, s.add, s.price]; };
+  const all = [own('en', 'English'), own('ar', 'العربية'), ...d.tongues];
+  const now = all.find(([code]) => code === lang);
+  return `<div class="tongues" data-tongues><div class="shop" lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" aria-live="polite">${img('lamp-night', '')}<p class="shop-bar"><b>${esc(t.shop.name)}</b></p><div class="shop-text"><p class="shop-title">${esc(now[2])}</p><p>${esc(now[3])}</p><div class="shop-buy"><span>${esc(now[4])}</span><b>${esc(now[5])}</b></div></div></div>
+        <div class="langs" role="group" aria-label="${esc(t.tongues)}">${all.map(([code, name, ...text]) => `<button type="button" lang="${code}" aria-pressed="${code === lang}" data-text="${esc(JSON.stringify(text))}">${esc(name)}</button>`).join('')}</div></div>`;
 }
 
 // The character's eyes, drawn over the picture so they can follow the pointer.
@@ -123,13 +147,15 @@ function layout(k, { title, description, share = 'share.png', person, body }) {
 ${person ? `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">${esc(t.nav.skip)}</a>
-${body(`<nav class="wrap">
-    <a class="logo" href="${path ? home : '#main'}">${esc(t.name)}</a>
+<div class="bar"><nav class="wrap">
+    <a class="logo" href="${path ? home : '#top'}">${esc(t.name)}</a>
     <div class="links">
       ${['services', 'process', 'about', 'work'].map((key) => `<a href="${section}#${key}">${esc(t.nav[key])}</a>`).join('')}<a href="#contact">${esc(t.nav.contact)}</a>
     </div>
     <a class="lang" href="${other || './'}" lang="${ar ? 'en' : 'ar'}" hreflang="${ar ? 'en' : 'ar'}">${esc(t.nav.other)}</a>
-  </nav>`)}
+    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="${esc(t.nav.dark)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/></svg></button>
+  </nav></div>
+${body}
 <footer id="contact" class="view">
   <div class="wrap">
     <h2 data-kinetic>${esc(t.contactHeading)}</h2>
@@ -170,8 +196,7 @@ function homePage(lang) {
     address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' }, sameAs: [c.github, c.linkedin],
   };
 
-  return layout(k, { title: t.title, description: t.description, person, body: (nav) => `<header class="hero view">
-  ${nav}
+  return layout(k, { title: t.title, description: t.description, person, body: `<header class="hero view" id="top">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1 data-kinetic>${esc(t.hero.heading).replace('\n', '<br>')}</h1>
@@ -185,8 +210,11 @@ function homePage(lang) {
 <main id="main">
 <section class="services view" id="services" aria-labelledby="h-services">
   <div class="wrap show">
-    <div class="offer"><h2 id="h-services">${esc(t.servicesHeading)}</h2><ul>${t.services.map(([n, s]) => `<li><h3>${esc(n)}</h3><p>${esc(s)}</p></li>`).join('')}</ul></div>
-    <div class="sample">${shop(k)}<p>${esc(t.shop.hint)}</p></div>
+    <div class="show-head"><h2 id="h-services">${esc(t.servicesHeading)}</h2><p>${esc(t.tryIt)}</p></div>
+    <div class="tabs" role="tablist" aria-labelledby="h-services" aria-orientation="vertical">${t.services.map(([n], i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div>
+    <div class="panels">${[shop, market, phones, tongues].map((sample, i) => `
+      <div class="panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"><h3>${esc(t.services[i][0])}</h3>${sample(k)}<p class="say">${esc(t.services[i][1])}</p></div>`).join('')}
+    </div>
   </div>
 </section>
 <section class="process view" id="process" aria-labelledby="h-process">
@@ -229,8 +257,7 @@ function projectPage(lang, p, next) {
   const picture = p.video
     ? `<video controls muted loop playsinline preload="none" poster="${base}img/${p.image}.webp" width="1120" height="700" aria-label="${esc(w.video)}"><source src="${base}img/${p.video}.mp4" type="video/mp4"></video>`
     : img(p.image, x.alt, 'fetchpriority="high"');
-  return layout(k, { title: `${x.name} | ${t.name}`, description: x.summary, share: `share-${p.id}.jpg`, body: (nav) => `<header class="case ${p.theme}">
-  ${nav}
+  return layout(k, { title: `${x.name} | ${t.name}`, description: x.summary, share: `share-${p.id}.jpg`, body: `<header class="case ${p.theme}">
   <div class="wrap case-top">
     <div>
       <h1>${esc(x.name)}</h1>

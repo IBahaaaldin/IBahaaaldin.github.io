@@ -75,7 +75,7 @@ function kinetic(h) {
   const run = () => { if (!running && moving()) { running = true; requestAnimationFrame(frame); } };
   const pulse = (x, y) => { ring = { x, y, start: performance.now() }; run(); };
 
-  const area = h.closest('header, footer');
+  const area = h.closest('.hero, .case, footer');
   area.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { point = { x: e.clientX, y: e.clientY }; run(); } });
   area.addEventListener('pointerleave', () => { point = null; });
   area.addEventListener('click', (e) => {
@@ -112,7 +112,32 @@ function portrait(box) {
   setInterval(() => { if (!document.hidden && scrollY < innerHeight) blink(); }, 4200);
 }
 
-/* What I do: a shop with a lamp in 3D. */
+/* What I do: tabs with a working sample inside each. */
+function tabs(list) {
+  const buttons = $$('[role=tab]', list), panels = buttons.map((b) => $(`#${b.getAttribute('aria-controls')}`));
+  function pick(i, focus) {
+    buttons.forEach((b, n) => {
+      b.setAttribute('aria-selected', n === i);
+      b.tabIndex = n === i ? 0 : -1;
+      panels[n].hidden = n !== i;
+    });
+    if (moving()) panels[i].animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (focus) buttons[i].focus();
+  }
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => pick(i));
+    b.addEventListener('keydown', (e) => {
+      const flip = root.dir === 'rtl' ? -1 : 1;
+      const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: flip, ArrowLeft: -flip }[e.key];
+      const to = e.key === 'Home' ? 0 : e.key === 'End' ? 3 : step && (i + step + buttons.length) % buttons.length;
+      if (to !== undefined) { e.preventDefault(); pick(to, true); }
+    });
+  });
+  panels.forEach((p, n) => { p.hidden = n !== 0; });
+  panels[0].parentElement.dataset.on = '';
+}
+
+/* 1: a shop with a lamp in 3D. */
 async function shop(box) {
   const canvas = $('canvas', box), light = $('.light input', box), buy = $('.shop-buy button', box), bag = $('output', box), bagIcon = $('.bag', box);
   let lamp = null;
@@ -145,6 +170,52 @@ async function shop(box) {
     const by = { ArrowLeft: -0.35, ArrowRight: 0.35 }[e.key];
     if (by) { e.preventDefault(); lamp.turn(by); }
   });
+}
+
+/* 2: a marketplace. A chosen lamp lights up and joins the basket. */
+function market(box) {
+  const cards = $$('.stalls button', box), pay = $('.basket button', box), [sum, done] = $$('.basket p', box), [lamps, shops, total] = $$('b', sum);
+  const label = pay.textContent;
+  function count(paid) {
+    const mine = cards.filter((c) => c.getAttribute('aria-pressed') === 'true');
+    lamps.textContent = mine.length;
+    shops.textContent = new Set(mine.map((c) => c.dataset.shopName)).size;
+    total.textContent = box.dataset.market.replace('{n}', mine.reduce((n, c) => n + +c.dataset.price, 0).toLocaleString('en'));
+    sum.hidden = paid;
+    done.hidden = !paid;
+    pay.textContent = paid ? pay.dataset.paid : label;
+    pay.disabled = paid || !mine.length;
+  }
+  cards.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); count(false); }));
+  pay.addEventListener('click', () => count(true));
+  count(false);
+}
+
+/* 3: one app on two phones that stay in step. */
+function phones(box) {
+  const sliders = $$('input', box), outs = $$('output', box);
+  function set(v) {
+    sliders.forEach((s) => { s.value = v; });
+    outs.forEach((o) => { o.textContent = v ? `${v}%` : o.dataset.off; });
+    box.style.setProperty('--lit', v / 100);
+    box.classList.toggle('dim', v > 52);
+  }
+  sliders.forEach((s) => s.addEventListener('input', () => set(+s.value)));
+  set(+sliders[0].defaultValue);
+}
+
+/* 4: the same shop in other languages. */
+function tongues(box) {
+  const page = $('.shop', box), parts = $$('.shop-title, .shop-title + p, .shop-buy > *', box), buttons = $$('.langs button', box);
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    page.lang = b.lang;
+    page.dir = b.lang === 'ar' ? 'rtl' : 'ltr';
+    JSON.parse(b.dataset.text).forEach((text, i) => {
+      parts[i].textContent = text;
+      if (moving()) parts[i].animate([{ opacity: 0, translate: '0 .8rem' }, { opacity: 1, translate: '0' }], { duration: 380, delay: i * 45, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    buttons.forEach((o) => o.setAttribute('aria-pressed', o === b));
+  }));
 }
 
 /* Skills: pieces with weight that can be picked up and thrown. */
@@ -217,8 +288,8 @@ async function skills(list) {
   document.addEventListener('look', () => { if (moving()) { build(); run(); } else { list.classList.remove('loose'); items.forEach((el) => { el.style.transform = ''; }); } });
 }
 
-/* The panel that restyles the whole site. */
-function restyle(form) {
+/* The panel that restyles the whole site, and the light and dark switch in the header. */
+function restyle(form, theme) {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('look2')) || {}; } catch { /* private mode */ }
   const f = form.elements;
@@ -226,7 +297,7 @@ function restyle(form) {
     f.accent.value = saved.accent ?? f.accent[0].value;
     f.round.value = saved.round ?? 1.3;
     f.weight.value = saved.weight ?? 800;
-    f.dark.checked = saved.dark ?? false;
+    theme.setAttribute('aria-checked', Boolean(saved.dark));
     f.motion.checked = moving();
   }
   function apply() {
@@ -245,9 +316,10 @@ function restyle(form) {
   }
   form.addEventListener('input', ({ target: i }) => {
     saved[i.name] = i.type === 'checkbox' ? i.checked : i.type === 'range' ? +i.value : i.value;
-    if (i.name === 'accent' || i.name === 'dark') spread(i.closest('label')); else apply();
+    if (i.name === 'accent') spread(i.closest('label')); else apply();
   });
-  form.addEventListener('reset', (e) => { e.preventDefault(); saved = {}; spread(e.target); fill(); });
+  form.addEventListener('reset', (e) => { e.preventDefault(); saved = saved.dark ? { dark: true } : {}; spread(e.target); fill(); });
+  theme.addEventListener('click', () => { saved.dark = !saved.dark; spread(theme); fill(); });
   form.addEventListener('submit', (e) => e.preventDefault());
   fill();
 }
@@ -278,6 +350,14 @@ $$('.case-picture video').forEach((v) => new IntersectionObserver(([e]) => {
 $$('[data-shop]').forEach((b) => once(b, shop, 0.15));
 $$('.portrait').forEach(portrait);
 $$('[data-throw]').forEach((l) => once(l, (el) => skills(el).catch(() => {}), 0.2));
-restyle($('#look'));
+$$('[role=tablist]').forEach(tabs);
+$$('[data-market]').forEach(market);
+$$('[data-phones]').forEach(phones);
+$$('[data-tongues]').forEach(tongues);
+restyle($('#look'), $('.theme'));
+// The header marks the section on screen.
+const links = new Map($$('.links a').map((a) => [a.hash.slice(1), a]));
+const spy = new IntersectionObserver((entries) => entries.forEach((e) => { const a = links.get(e.target.id); if (e.isIntersecting) a?.setAttribute('aria-current', 'true'); else a?.removeAttribute('aria-current'); }), { rootMargin: '-50% 0px -49% 0px' });
+if ($('.hero')) $$('.view[id]').forEach((v) => spy.observe(v));
 addEventListener('scroll', () => $('.restyle').classList.toggle('small', scrollY > 300), { passive: true });
 document.fonts.ready.then(() => $$('[data-kinetic]').forEach(kinetic));

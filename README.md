@@ -24,9 +24,9 @@ Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for e
 
 ## The interactive parts
 
-`app.js` holds the moving headline, the character's eyes, the lamp shop in "What I do", the skills you can throw and the restyle panel. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript.
+`app.js` holds the moving headline, the character's eyes, the four samples in "What I do", the skills you can throw, the restyle panel and the light and dark switch in the header. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript. The site is light until a visitor chooses dark; their choice is remembered.
 
-The lamp shop is a sample made for this site, not client work, and its caption says so.
+The four samples use one lamp: a shop in 3D, a marketplace with one basket, an app on two phones, and the shop in seven languages. They were made for this site, not for clients, and the text above them says they are samples.
 
 Two libraries, both MIT and both in `vendor/`, load only when needed: Matter.js for the skills, and Three.js for the lamp. The lamp's source is `src/lamp.js`; its first line says how to rebuild `vendor/lamp.js`.
 
