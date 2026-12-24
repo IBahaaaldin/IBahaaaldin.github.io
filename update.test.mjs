@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { kind, pick, skillsIn } from './update.mjs';
 
 const settings = { user: 'me', show: 2, hide: ['hero-*', 'Me'], text: { known: { en: 'Known' } } };
@@ -27,4 +28,10 @@ test('accepts only real png and svg icons of a sensible size', () => {
   assert.equal(kind(Buffer.from('<?xml version="1.0"?>\n<svg xmlns="x"/>')), 'svg');
   assert.equal(kind(Buffer.from('<html><svg/></html>')), null);
   assert.equal(kind(Buffer.concat([png, Buffer.alloc(400_001)])), null);
+});
+
+test('the drawing network has a word for everything it knows, in both languages', async () => {
+  const { names } = await import('./vendor/doodles.js');
+  const { text } = JSON.parse(await readFile(new URL('data/site.json', import.meta.url)));
+  for (const lang of ['en', 'ar']) assert.equal(new Set(text[lang].doodle.things).size, names.length);
 });

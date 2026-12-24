@@ -252,75 +252,125 @@ function hall(box) {
   show();
 }
 
-/* 3: a sky app on two phones that stay in step. The sun's height is worked out for Dubai today. */
-const SKIES = [
-  [-18, '#050a1b', '#0a1430', '#16264a', '#050a18'], [-9, '#0f2047', '#2a4273', '#8c6a72', '#0c1a35'], [-3, '#1f4279', '#6f86a8', '#f59a62', '#1c3454'],
-  [3, '#2a5f9e', '#8fb0c6', '#ffc27e', '#27506f'], [14, '#2469b3', '#6fb0e0', '#d5e8ee', '#1d5a86'], [50, '#1a61b4', '#4b9cdd', '#b5dbf1', '#13578c'],
+/* 3: a food ordering app. Three phones show the menu, the dish and the bag, and they share one state. */
+const DISHES = [ // picture, price, minutes, calories, colour, and the menu tabs it is in
+  ['poke', 48, 25, 620, '#ff9f80', [0, 1]], ['grill', 56, 30, 740, '#f3c552', [0, 2]], ['pasta', 52, 25, 810, '#f4694a', [0, 2]], ['acai', 38, 15, 430, '#c388c9', [0, 1, 3]],
+  ['falafel', 36, 20, 560, '#a99bf0', [1]], ['curry', 54, 30, 680, '#9ccb6b', [1, 2]], ['pizza', 45, 20, 890, '#ffb45c', [2]], ['kunafa', 32, 15, 510, '#7fd0b4', [3]],
 ];
-function sky(box) {
-  const t = JSON.parse(box.dataset.sky), sliders = $$('input', box);
-  const rad = Math.PI / 180, now = new Date(Date.now() + 4 * 36e5);
-  const day = (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 0)) / 864e5;
-  function height(min) {
-    const g = 2 * Math.PI / 365 * (day - 1 + (min / 60 - 16) / 24);
-    const late = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-    const lean = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-    const turn = ((min + late + 4 * 55.27 - 240) / 4 - 180) * rad, lat = 25.2 * rad;
-    return Math.asin(Math.sin(lat) * Math.sin(lean) + Math.cos(lat) * Math.cos(lean) * Math.cos(turn)) / rad;
+const ICON = {
+  bag: '<path d="M5 8h14l1 13H4L5 8Zm3.5 3V6.500a3.5 3.5 0 0 1 7 0V11"/>', back: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
+  heart: '<path d="M12 20S4 15 4 9.300A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.300C20 15 12 20 12 20Z"/>', plus: '<path d="M12 5.500v13M5.5 12h13"/>', minus: '<path d="M5.5 12h13"/>', pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Zm0-8.500a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>',
+};
+const icon = (n) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const ROUTE = 'M34 206V150Q34 142 42 142H92Q100 142 100 134V92Q100 84 108 84H152Q160 84 160 76V44';
+function food(box) {
+  const t = JSON.parse(box.dataset.food), row = $('.phones', box), phones = $$('.phone', box), [menu, dish, bag] = $$('.screen', box);
+  const money = (n) => t.currency.replace('{n}', n), price = (d, size) => DISHES[d][1] + (size ? 12 : 0), photo = (d) => `<img src="${t.img}dish-${DISHES[d][0]}.webp" width="480" height="480" alt="">`;
+  const items = new Map([['0-0', 1], ['4-0', 2], ['3-1', 1]]), liked = new Set([2]);
+  let cat = 0, now = 2, size = 0, count = 1, ride = 0;
+  const pieces = () => [...items.values()].reduce((a, b) => a + b, 0), sum = () => [...items].reduce((a, [k, n]) => a + n * price(...k.split('-').map(Number)), 0);
+  const badge = () => `<button type="button" class="round" data-do="go" data-to="2" aria-label="${t.bag}, ${pieces()}">${icon('bag')}<b class="count">${pieces()}</b></button>`;
+  const stepper = (n, key) => `<span class="step"><button type="button" data-do="less" data-key="${key}" aria-label="${t.less}">${icon('minus')}</button><output>${n}</output><button type="button" data-do="more" data-key="${key}" aria-label="${t.more}">${icon('plus')}</button></span>`;
+
+  // On a small screen one phone is in the middle, and this brings another one there. On a wide one it nudges the phone.
+  function go(i, quiet) {
+    row.style.setProperty('--at', i);
+    phones.forEach((p, n) => p.classList.toggle('on', n === i));
+    if (!quiet && moving()) phones[i].animate([{ scale: 1 }, { scale: 1.025 }, { scale: 1 }], { duration: 320, easing: 'ease-out' });
   }
-  const heights = Array.from({ length: 1440 }, (_, m) => height(m)), top = Math.max(...heights);
-  const up = heights.findIndex((h) => h > -0.833), down = heights.lastIndexOf(heights.filter((h) => h > -0.833).at(-1));
-  const clock = (m) => new Intl.DateTimeFormat(t.lang, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(new Date(m * 6e4));
-  // Where the sun is drawn: across by time, up by height, with the sea's edge at 72%.
-  const y = (m) => 72 - (heights[m] > 0 ? 30 * heights[m] / top : 5 * Math.max(-1, heights[m] / 6));
-  const line = Array.from({ length: 97 }, (_, i) => Math.min(1439, i * 15)).map((m, i) => `${i ? 'L' : 'M'}${(m / 14.39).toFixed(2)} ${y(m).toFixed(2)}`).join('');
-  const mix = (a, b, k) => `rgb(${[1, 3, 5].map((i) => { const p = parseInt(a.slice(i, i + 2), 16); return Math.round(p + (parseInt(b.slice(i, i + 2), 16) - p) * k); })})`;
-  function set(m) {
-    const h = heights[m], n = clamp(SKIES.findIndex((s) => s[0] > h), 0, 5) || (h > 14 ? 5 : 1), a = SKIES[n - 1], b = SKIES[n], k = clamp((h - a[0]) / (b[0] - a[0]), 0, 1);
-    ['--a', '--b', '--c', '--s'].forEach((name, i) => box.style.setProperty(name, mix(a[i + 1], b[i + 1], k)));
-    box.style.setProperty('--x', m / 1439);
-    box.style.setProperty('--y', `${y(m)}%`);
-    box.style.setProperty('--night', clamp((-h - 4) / 10, 0, 1));
-    box.style.setProperty('--low', clamp(1 - Math.abs(h - 2) / 16, 0, 1));
-    box.style.setProperty('--sun', mix('#ff9a4a', '#fffbe6', clamp(h / 18, 0, 1)));
-    const name = h > 8 ? t.day : h > -0.833 ? t.golden : h > -14 ? (m < 720 ? t.dawn : t.dusk) : t.night;
-    $$('.clock', box).forEach((c) => { c.children[1].textContent = clock(m); c.children[2].textContent = name; });
-    sliders.forEach((s) => { s.value = m; s.setAttribute('aria-valuetext', `${clock(m)}, ${name}`); });
+  function drawMenu() {
+    const list = DISHES.map((_, i) => i).filter((i) => DISHES[i][5].includes(cat));
+    menu.innerHTML = `<div class="top"><p>${icon('pin')}<span>${t.to}<b>${t.place}</b></span></p>${badge()}</div><p class="big">${t.title}</p>
+      <div class="chips">${t.cats.map((c, i) => `<button type="button" data-do="cat" data-n="${i}" aria-pressed="${i === cat}">${c}</button>`).join('')}</div>
+      <div class="cards${list.length < 3 ? ' few' : ''}">${list.map((i) => `<div class="card${i === now ? ' on' : ''}" style="--c:${DISHES[i][4]}"><button type="button" data-do="pick" data-n="${i}">${photo(i)}<b>${t.dishes[i][0]}</b></button><p>${money(DISHES[i][1])}</p><button type="button" class="plus" data-do="quick" data-n="${i}" aria-label="${t.add}: ${t.dishes[i][0]}">${icon('plus')}</button></div>`).join('')}</div>`;
   }
-  $$('path', box).forEach((p) => p.setAttribute('d', line));
-  $$('.times', box).forEach((p) => { const [a, b] = $$('b', p); a.textContent = clock(up); b.textContent = clock(down); });
-  let from = down - 26, run = 0;
-  function glide(to) {
-    const start = performance.now(), begin = from, id = ++run;
-    if (!moving()) { set(from = to); return; }
-    const step = (time) => {
-      if (id !== run) return;
-      const k = clamp((time - start) / 1100, 0, 1);
-      set(from = Math.round(begin + (to - begin) * (1 - (1 - k) ** 3)));
-      if (k < 1) requestAnimationFrame(step);
+  function drawDish() {
+    const [, , min, kcal, c] = DISHES[now];
+    dish.style.setProperty('--c', c);
+    dish.innerHTML = `<div class="plate"><div class="top"><button type="button" class="round" data-do="go" data-to="0" aria-label="${t.back}">${icon('back')}</button><button type="button" class="round heart" data-do="like" aria-pressed="${liked.has(now)}" aria-label="${t.save}">${icon('heart')}</button></div>${photo(now)}</div>
+      <div class="sheet"><p class="big">${t.dishes[now][0]}</p><p class="facts"><span>${t.min.replace('{n}', min)}</span><span>${t.kcal.replace('{n}', kcal)}</span></p><p class="about">${t.dishes[now][1]}</p>
+      <div class="sizes" role="group" aria-label="${t.size}">${t.sizes.map((s, i) => `<button type="button" data-do="size" data-n="${i}" aria-pressed="${i === size}">${s}</button>`).join('')}</div>
+      <div class="buy">${stepper(count, '')}<button type="button" class="main" data-do="add"><span>${t.add}</span><b>${money(count * price(now, size))}</b></button></div></div>`;
+  }
+  function drawBag() {
+    ride++;
+    bag.innerHTML = `<div class="top"><button type="button" class="round" data-do="go" data-to="0" aria-label="${t.back}">${icon('back')}</button><p class="title">${t.bag}</p><span class="round"></span></div>
+      <ul class="lines">${[...items].map(([k, n]) => { const [i, s] = k.split('-').map(Number); return `<li style="--c:${DISHES[i][4]}">${photo(i)}<div><b>${t.dishes[i][0]}</b><span>${s ? `${t.sizes[1]}, ` : ''}${money(price(i, s) * n)}</span></div>${stepper(n, k)}</li>`; }).join('') || `<li class="none">${t.empty}</li>`}</ul>
+      <dl><div><dt>${t.delivery}</dt><dd>${money(items.size ? 8 : 0)}</dd></div><div><dt>${t.total}</dt><dd>${money(items.size ? sum() + 8 : 0)}</dd></div></dl><button type="button" class="main" data-do="order"${items.size ? '' : ' disabled'}>${t.order}</button>`;
+  }
+  function track() {
+    bag.innerHTML = `<div class="map"><svg viewBox="0 0 200 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${t.map}"><path class="water" d="M200 120C176 126 168 146 142 152S116 186 92 190 74 214 70 230H200Z"/><path class="park" d="M8 10H78V66H8ZM116 100H146V124H116Z"/><path class="road" d="M0 142H92M34 0V230M100 0V150M0 84H200M160 0V118M34 28H200M130 28V84"/><path class="route" d="${ROUTE}"/><path class="done" d="${ROUTE}"/><circle class="home" cx="160" cy="44" r="9"/><g class="rider"><circle r="11"/><path d="M-5 3.500h9.500L6-3.500H3M-5 3.500V-1h5"/><circle class="wheel" cx="-4" cy="4.5" r="1.8"/><circle class="wheel" cx="5" cy="4.5" r="1.8"/></g></svg></div>
+      <div class="sheet"><p class="soft"></p><p class="big" aria-live="polite"></p><ol class="stages">${t.steps.map((s) => `<li>${s}</li>`).join('')}</ol><button type="button" class="main" data-do="again">${t.again}</button></div>`;
+    const id = ++ride, path = $('.route', bag), done = $('.done', bag), rider = $('.rider', bag), long = path.getTotalLength(), [soft, big] = $$('.sheet p', bag), stages = $$('.stages li', bag), start = performance.now();
+    let said = -1;
+    const frame = (time) => {
+      if (id !== ride) return;
+      const s = moving() ? Math.max(0, time - start) / 1000 : 99, k = clamp((s - 1.6) / 11, 0, 1), at = path.getPointAtLength(k * long), left = Math.ceil(22 * (1 - k)), stage = k === 0 ? 0 : k < 1 ? 1 : 2;
+      rider.setAttribute('transform', `translate(${at.x} ${at.y})`);
+      done.style.strokeDasharray = `${k * long} ${long}`;
+      if (left !== said) { said = left; soft.textContent = stage < 2 ? t.arrives : t.steps[2]; big.textContent = stage < 2 ? t.min.replace('{n}', left) : t.enjoy; }
+      stages.forEach((l, i) => l.classList.toggle('on', i <= stage));
+      if (k < 1) requestAnimationFrame(frame);
     };
-    requestAnimationFrame(step);
+    requestAnimationFrame(frame);
   }
-  sliders.forEach((s) => s.addEventListener('input', () => { run++; set(from = +s.value); }));
-  $$('button', box).forEach((b) => b.addEventListener('click', () => { const n = new Date(Date.now() + 4 * 36e5); glide(n.getUTCHours() * 60 + n.getUTCMinutes()); }));
-  set(from);
+  function put(key, n) {
+    items.set(key, Math.min(9, (items.get(key) || 0) + n));
+    drawBag();
+    const spin = $(`[data-key="${key}"]`, bag)?.closest('li');
+    if (spin && moving()) spin.animate([{ background: 'color-mix(in srgb,var(--c) 45%,#fff)' }, {}], 700);
+    spin?.scrollIntoView?.({ block: 'nearest', container: 'nearest' });
+    $$('.count', box).forEach((c) => { c.textContent = pieces(); if (moving()) c.animate([{ scale: 1.6 }, { scale: 1 }], { duration: 350, easing: 'cubic-bezier(.3,1.45,.45,1)' }); });
+  }
+  const acts = {
+    go: (b) => go(+b.dataset.to),
+    cat: (b) => { cat = +b.dataset.n; drawMenu(); },
+    pick: (b) => {
+      now = +b.dataset.n; size = 0; count = 1;
+      drawMenu(); drawDish(); go(1);
+      if (moving()) $('.plate img', dish).animate([{ transform: 'rotate(-50deg) scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.3,1.3,.45,1)' });
+    },
+    quick: (b) => put(`${b.dataset.n}-0`, 1),
+    like: () => { liked[liked.has(now) ? 'delete' : 'add'](now); drawDish(); },
+    size: (b) => { size = +b.dataset.n; drawDish(); },
+    add: () => { put(`${now}-${size}`, count); count = 1; drawDish(); go(2); },
+    more: (b) => step(b.dataset.key, 1),
+    less: (b) => step(b.dataset.key, -1),
+    order: () => { track(); go(2, true); },
+    again: () => { items.clear(); drawBag(); drawMenu(); go(0); },
+  };
+  function step(key, by) {
+    if (!key) { count = clamp(count + by, 1, 9); drawDish(); return; }
+    const n = Math.min(9, items.get(key) + by);
+    if (n) items.set(key, n); else items.delete(key);
+    drawBag(); drawMenu();
+  }
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), phone = e.target.closest('.phone');
+    if (phone && row.classList.contains('one') && !phone.classList.contains('on')) { go(phones.indexOf(phone)); return; }
+    if (!b) return;
+    const same = ['do', 'n', 'key'].filter((k) => b.dataset[k] !== undefined).map((k) => `[data-${k}="${b.dataset[k]}"]`).join('');
+    acts[b.dataset.do](b);
+    // The screen was drawn again, so give the keyboard its place back.
+    if (!b.isConnected) ($(same, phone) || $('button', phone))?.focus({ preventScroll: true });
+  });
+  box.addEventListener('focusin', (e) => { const i = phones.indexOf(e.target.closest('.phone')); if (i >= 0 && row.classList.contains('one') && e.target.matches(':focus-visible')) go(i, true); });
+  new ResizeObserver(() => row.classList.toggle('one', getComputedStyle(row).getPropertyValue('--one').trim() === '1')).observe(box);
+  drawMenu(); drawDish(); drawBag(); go(0, true);
 }
 
-/* 4: a neural network that reads a drawn number, on the visitor's own device. */
-const STROKES = [
-  ['M52 20C28 20 24 80 50 81C78 82 78 20 52 20'], ['M40 32L54 20L53 82'], ['M30 36C32 14 70 16 66 40C63 56 40 66 28 80C42 78 58 80 74 79'], ['M32 24C48 14 70 22 62 38C58 46 48 48 44 48C66 46 74 62 62 74C52 84 36 82 28 74'],
-  ['M36 20C34 34 32 44 28 54L74 53', 'M60 24C60 46 58 66 57 84'], ['M68 21L38 22L35 46C56 38 74 48 68 66C63 82 42 84 30 75'], ['M62 18C42 28 30 50 33 68C37 86 66 84 67 66C67 50 44 48 34 64'], ['M28 24C44 25 58 24 72 22C62 42 52 62 46 84'],
-  ['M64 28C52 14 32 24 38 38C44 50 66 54 65 70C63 86 34 86 35 69C36 54 62 48 65 32'], ['M64 32C56 16 34 22 34 38C35 54 60 52 65 34C66 52 62 70 54 84'],
-];
-async function reader(box) {
-  const t = JSON.parse(box.dataset.reader), pad = $('.pad', box), canvas = $('canvas', box), ink = canvas.getContext('2d'), [big, sure] = $('.guess p', box).children, bars = $$('li', box), [draw, clear] = $$('button', box);
-  const { hidden, scale, weights } = await import('./vendor/digits.js');
+/* 4: a neural network that names a drawing, on the visitor's own device. */
+async function doodle(box) {
+  const t = JSON.parse(box.dataset.doodle), pad = $('.pad', box), canvas = $('canvas', box), ink = canvas.getContext('2d'), [big, sure] = $('.guess p', box).children, bars = $$('li', box), [draw, clear] = $$('button', box);
+  const { names, sizes, scale, weights, samples } = await import('./vendor/doodles.js');
   const bytes = Int8Array.from(atob(weights), (c) => c.charCodeAt(0));
-  let read = 0;
-  const [w1, b1, w2, b2] = [784 * hidden, hidden, hidden * 10, 10].map((n, i) => Float32Array.from(bytes.subarray(read, read += n), (v) => v * scale[i]));
+  let read = 0, last = 1;
+  const take = (n, i) => Float32Array.from(bytes.subarray(read, read += n), (v) => v * scale[i]);
+  const layers = sizes.map((s, i) => { const w = take(9 * last * s, 2 * i), b = take(s, 2 * i + 1); last = s; return [w, b, s]; });
+  const w = take(9 * last * names.length, 6), b = take(names.length, 7);
   let lines = [], run = 0;
 
-  // The network was taught with digits 20 pixels tall, centred by weight in a 28 pixel square.
+  // The network was taught with whole drawings, fitted and centred in a 28 pixel square.
   const small = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   small.canvas.width = small.canvas.height = 28;
   function trace(c, k, dx, dy, width) {
@@ -333,54 +383,71 @@ async function reader(box) {
       c.stroke();
     }
   }
+  // One layer: every 3 by 3 patch times the weights, then the strongest of each 2 by 2.
+  function layer(a, side, from, [w, b, to]) {
+    const half = side >> 1, out = new Float32Array(half * half * to), sum = new Float32Array(to);
+    for (let y = 0; y < half * 2; y++) for (let x = 0; x < half * 2; x++) {
+      sum.set(b);
+      for (let i = 0; i < 9; i++) {
+        const v = y + (i / 3 | 0) - 1, u = x + i % 3 - 1;
+        if (v < 0 || u < 0 || v >= side || u >= side) continue;
+        for (let f = 0; f < from; f++) {
+          const p = a[(v * side + u) * from + f];
+          if (p) for (let o = 0, at = (i * from + f) * to; o < to; o++) sum[o] += p * w[at + o];
+        }
+      }
+      const at = ((y >> 1) * half + (x >> 1)) * to;
+      for (let o = 0; o < to; o++) if (sum[o] > out[at + o]) out[at + o] = sum[o];
+    }
+    return out;
+  }
   function think() {
     const all = lines.flat(), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const k = 18 / Math.max(x1 - x0, y1 - y0, 0.12);
-    const shot = (dx, dy) => {
-      small.clearRect(0, 0, 28, 28);
-      trace(small, k, dx, dy, 2.3);
-      const px = small.getImageData(0, 0, 28, 28).data;
-      return Float32Array.from({ length: 784 }, (_, i) => px[i * 4 + 3] / 255);
-    };
-    let dx = 14 - k * (x0 + x1) / 2, dy = 14 - k * (y0 + y1) / 2, img = shot(dx, dy), mass = 0, mx = 0, my = 0;
-    img.forEach((v, i) => { mass += v; mx += v * (i % 28); my += v * Math.floor(i / 28); });
-    img = shot(dx + 13.5 - mx / mass, dy + 13.5 - my / mass);
-    const mid = b1.slice(), out = b2.slice();
-    for (let i = 0; i < 784; i++) if (img[i]) for (let j = 0; j < hidden; j++) mid[j] += img[i] * w1[i * hidden + j];
-    for (let j = 0; j < hidden; j++) if (mid[j] > 0) for (let o = 0; o < 10; o++) out[o] += mid[j] * w2[j * 10 + o];
-    const most = Math.max(...out), e = out.map((v) => Math.exp(v - most)), sum = e.reduce((p, q) => p + q);
-    return [...e].map((v) => v / sum);
+    const k = 23.5 / Math.max(x1 - x0, y1 - y0, 0.12);
+    small.clearRect(0, 0, 28, 28);
+    trace(small, k, 14 - k * (x0 + x1) / 2, 14 - k * (y0 + y1) / 2, 1.5);
+    const px = small.getImageData(0, 0, 28, 28).data;
+    let a = Float32Array.from({ length: 784 }, (_, i) => px[i * 4 + 3] / 255), side = 28, from = 1;
+    for (const l of layers) { a = layer(a, side, from, l); side >>= 1; from = l[2]; }
+    const out = b.slice();
+    a.forEach((v, i) => { if (v) for (let o = 0; o < out.length; o++) out[o] += v * w[i * out.length + o]; });
+    const most = Math.max(...out), e = out.map((v) => Math.exp((v - most) * 1.3)), total = e.reduce((p, q) => p + q);
+    return [...e].map((v) => v / total);
   }
-  function show() {
-    const size = canvas.width / canvas.height;
+  function paint() {
     ink.clearRect(0, 0, canvas.width, canvas.height);
     ink.strokeStyle = '#15140f';
-    trace(ink, canvas.height, 0, 0, canvas.height * 0.075);
-    const p = lines.length && size ? think() : Array(10).fill(0), best = p.indexOf(Math.max(...p)), good = p[best] > 0.5;
-    bars.forEach((b, i) => { b.style.setProperty('--p', p[i].toFixed(3)); b.classList.toggle('best', good && i === best); });
-    big.textContent = good ? best : '?';
-    sure.textContent = good ? t.sure.replace('{n}', Math.min(99, Math.round(p[best] * 100))) : t.unsure;
+    trace(ink, canvas.height, 0, 0, canvas.height * 0.022);
+  }
+  function show() {
+    paint();
+    const p = lines.length && canvas.height ? think() : [], best = p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]), good = best[0]?.[0] > 0.45, scribble = good && best[0][1] === names.length - 1;
+    big.textContent = good ? t.things[best[0][1]] : '?';
+    sure.textContent = !best.length ? t.start : !good ? t.unsure : scribble ? t.scribble : t.sure.replace('{n}', Math.min(99, Math.round(best[0][0] * 100)));
+    bars.forEach((b, i) => { b.firstChild.textContent = best.length ? t.things[best[i][1]] : ''; b.style.setProperty('--p', (best[i]?.[0] || 0).toFixed(3)); });
   }
   const wipe = () => { run++; lines = []; show(); };
-  let next = 3;
+  let next = 0;
   async function demo() {
     wipe();
-    const id = run, shift = (canvas.width / canvas.height - 1) / 2;
-    for (const d of STROKES[next]) {
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', d);
-      const long = path.getTotalLength(), l = [];
+    const id = run, shape = samples[next], wide = canvas.width / canvas.height;
+    next = (next + 1) % samples.length;
+    const xs = shape.flatMap((l) => l.filter((_, i) => i % 2 === 0)), ys = shape.flatMap((l) => l.filter((_, i) => i % 2)), w = Math.max(...xs), h = Math.max(...ys), k = Math.min(0.72 * wide / w, 0.72 / h);
+    let drawn = 0;
+    for (const flat of shape) {
+      const l = [];
       lines.push(l);
-      for (let s = 0; s <= long; s += 1.5) {
-        const p = path.getPointAtLength(s);
-        l.push([p.x / 100 + shift, p.y / 100]);
-        if (moving() && l.length % 3 === 0) { show(); await new Promise(requestAnimationFrame); }
-        if (id !== run) return;
+      for (let i = 0; i < flat.length; i += 2) {
+        const to = [(flat[i] - w / 2) * k + wide / 2, (flat[i + 1] - h / 2) * k + 0.47], from = l.at(-1) || to, far = Math.hypot(to[0] - from[0], to[1] - from[1]), parts = Math.max(1, Math.ceil(far / 0.03));
+        for (let q = 1; q <= parts; q++) {
+          l.push([from[0] + (to[0] - from[0]) * q / parts, from[1] + (to[1] - from[1]) * q / parts]);
+          if (moving() && ++drawn % 2 === 0) { if (drawn % 12 === 0) show(); else paint(); await new Promise(requestAnimationFrame); }
+          if (id !== run) return;
+        }
       }
     }
     show();
-    next = (next + 7) % 10;
   }
   const where = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.height, (e.clientY - r.top) / r.height]; };
   let pen = null, shown = false, late = 0;
@@ -541,8 +608,8 @@ $$('.portrait').forEach(portrait);
 $$('[data-throw]').forEach((l) => once(l, (el) => skills(el).catch(() => {}), 0.2));
 $$('[role=tablist]').forEach(tabs);
 $$('[data-hall]').forEach(hall);
-$$('[data-sky]').forEach(sky);
-$$('[data-reader]').forEach((b) => once(b, (el) => reader(el).catch(() => el.classList.add('flat')), 0.2));
+$$('[data-food]').forEach(food);
+$$('[data-doodle]').forEach((b) => once(b, (el) => doodle(el).catch(() => el.classList.add('flat')), 0.2));
 restyle($('#look'), $('.theme'));
 // The header marks the section in the middle of the screen, and only that one. My own tools counts as Projects.
 const links = $$('.links a'), views = $('.hero') ? links.map((a) => $(a.hash)) : [];

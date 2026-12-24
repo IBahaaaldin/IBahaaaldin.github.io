@@ -73,17 +73,17 @@ function hall({ t }) {
         <div class="ticket"><p class="ticket-top"><b>${esc(h.name)}</b><strong>${esc(h.title)}</strong>${esc(h.when)}</p><div class="chosen" aria-live="polite"></div><p class="ticket-sum"><span>${esc(h.total)}</span><b></b></p><button type="button">${esc(h.pay)}</button></div></div>`;
 }
 
-// Third, one app on two phones. The sun is where it really is over Dubai at the chosen time.
-function sky({ t, ar }) {
-  const s = t.sky;
-  return `<div class="skies" data-sky="${esc(JSON.stringify({ ...s, lang: ar ? 'ar-AE-u-nu-latn' : 'en-US' }))}">${['iPhone', 'Android'].map((name) => `<figure class="${name}"><div class="phone"><i class="stars"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><i class="sun"></i><i class="sea"></i><i class="ring"></i><p class="clock"><span>${esc(s.city)}</span><b></b><span></span></p><p class="times" dir="ltr"><span>${esc(s.rise)}<b></b></span><span>${esc(s.set)}<b></b></span></p><input type="range" dir="ltr" min="0" max="1439" value="0" aria-label="${esc(s.slider)}, ${name}"><button type="button">${esc(s.now)}</button></div><figcaption>${name}</figcaption></figure>`).join('')}</div>`;
+// Third, a food ordering app. Three phones show its three screens, and all three are one app. app.js fills them.
+function food({ t, base, ar }) {
+  const f = t.food;
+  return `<div class="food" data-food="${esc(JSON.stringify({ ...f, img: `${base}img/`, rtl: ar }))}"><div class="phones">${f.screens.map((name, i) => `<div class="phone" role="group" aria-label="${esc(name)}"><p class="phone-top" dir="ltr" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12"><path d="M1 11V8M5 11V6M9 11V4M13 11V1"/><rect x="21.5" y="1.5" width="20" height="9" rx="2.5"/><path d="M24.5 6h11M44.5 5v2"/></svg></p><div class="screen screen-${i}"></div></div>`).join('')}</div></div>`;
 }
 
-// Fourth, a neural network that reads a drawn number. src/digits.py trains it.
-function reader({ t }) {
-  const r = t.reader;
-  return `<div class="reader" data-reader="${esc(JSON.stringify(r))}"><div class="pad"><canvas role="img" aria-label="${esc(r.pad)}"></canvas><p>${esc(r.hint)}</p></div>
-        <div class="guess"><p aria-live="polite"><b></b><span>${esc(r.unsure)}</span></p><ol dir="ltr" aria-hidden="true">${[...Array(10).keys()].map((n) => `<li><i></i>${n}</li>`).join('')}</ol><p class="note">${esc(r.note)}</p><div><button type="button">${esc(r.draw)}</button><button type="button">${esc(r.clear)}</button></div></div></div>`;
+// Fourth, a neural network that names a drawing. src/doodles.py trains it.
+function doodle({ t }) {
+  const r = t.doodle;
+  return `<div class="reader" data-doodle="${esc(JSON.stringify(r))}"><div class="pad"><canvas role="img" aria-label="${esc(r.pad)}"></canvas><p>${esc(r.hint)}</p></div>
+        <div class="guess"><p aria-live="polite"><b>?</b><span>${esc(r.start)}</span></p><ol aria-hidden="true">${'<li><span></span><i></i></li>'.repeat(5)}</ol><p class="note">${esc(r.note)}</p><div><button type="button">${esc(r.draw)}</button><button type="button">${esc(r.clear)}</button></div></div></div>`;
 }
 
 // The character's eyes, drawn over the picture so they can follow the pointer.
@@ -207,7 +207,7 @@ function homePage(lang) {
   <div class="wrap show">
     <div class="show-head"><h2 id="h-services">${esc(t.servicesHeading)}</h2><p>${esc(t.tryIt)}</p></div>
     <div class="tabs" role="tablist" aria-labelledby="h-services" aria-orientation="vertical">${t.services.map(([n], i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div>
-    <div class="panels">${[shop, hall, sky, reader].map((sample, i) => `
+    <div class="panels">${[shop, hall, food, doodle].map((sample, i) => `
       <div class="panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"><h3>${esc(t.services[i][0])}</h3>${sample(k)}<p class="say">${esc(t.services[i][1])}</p></div>`).join('')}
     </div>
   </div>

@@ -26,9 +26,11 @@ Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for e
 
 `app.js` holds the moving headline, the character's eyes, the four samples in "What I do", the skills you can throw, the restyle panel and the light and dark switch in the header. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript. The site is light until a visitor chooses dark; their choice is remembered.
 
-The four samples are different products: a lamp shop in 3D, a hall where you choose seats and pay, a Dubai sky app on two phones, and a neural network that reads a number you draw. They were made for this site, not for clients, and the text above them says they are samples. Nothing is really sold or booked.
+The four samples are different products: a lamp shop in 3D, a hall where you choose seats and pay, a food ordering app on three phones, and a neural network that names what you draw. They were made for this site, not for clients, and the text above them says they are samples. Nothing is really sold or booked.
 
-The sky app works out the sun's height for Dubai on today's date. The network was trained on the MNIST digits by `src/digits.py`, which writes `vendor/digits.js`; it runs in the browser and sends nothing anywhere.
+The three phones share one state: choose a dish on the first, set it on the second, order it on the third. On a small screen one phone is in the middle and the others wait at its sides. The dish photos (`img/dish-*.webp`) were made with an image generator.
+
+`src/doodles.py` trains the network on Google's [Quick, Draw!](https://github.com/googlecreativelab/quickdraw-dataset) drawings (CC BY 4.0) and writes `vendor/doodles.js`. It knows 44 things and a scribble, and got 87.4% of 22,500 drawings it had not seen right. It runs in the browser and sends nothing anywhere. The words it says are `doodle.things` in `data/site.json`, in the same order as `NAMES` in `src/doodles.py`.
 
 Two libraries, both MIT and both in `vendor/`, load only when needed: Matter.js for the skills, and Three.js for the lamp. The lamp's source is `src/lamp.js`; its first line says how to rebuild `vendor/lamp.js`.
 
