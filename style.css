@@ -77,6 +77,8 @@ section{scroll-margin-top:1rem}
 .note{margin-top:1.25rem}
 
 .quotes{background:var(--ink);color:#fff;padding-block:5rem}
+.quotes h2{max-width:20ch;font-size:clamp(2rem,5vw,3.6rem)}
+.quotes p{margin-top:1.25rem;font-size:1.2rem;max-width:36rem}
 .quotes figure{margin-top:2.5rem;max-width:52rem}
 .quotes blockquote{font:600 clamp(1.5rem,3vw,2.3rem)/1.35 var(--display)}
 .quotes figcaption{margin-top:1rem;color:var(--amber)}

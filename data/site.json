@@ -97,7 +97,6 @@
       "githubNote": "This list updates itself from my GitHub.",
       "allGithub": "See everything on GitHub",
       "whatsappText": "Hi Bahaa, I saw your portfolio and I'd like to talk about ",
-      "quotesHeading": "What clients say",
       "project": {
         "role": "My role",
         "year": "Year",
@@ -114,6 +113,10 @@
         "title": "This page doesn't exist",
         "body": "The link may be old. Everything is on the home page.",
         "button": "Go to the home page"
+      },
+      "proof": {
+        "title": "One client trusted me with two projects",
+        "body": "I built Hashtags Studio and Designers Puzzle for the same client. Both are online today."
       }
     },
     "ar": {
@@ -203,7 +206,6 @@
       "githubNote": "تتحدّث هذه القائمة تلقائياً من حسابي على GitHub.",
       "allGithub": "شاهد كل شيء على GitHub",
       "whatsappText": "مرحباً بهاء، رأيت موقعك وأود التحدث عن ",
-      "quotesHeading": "ماذا يقول العملاء",
       "project": {
         "role": "دوري",
         "year": "السنة",
@@ -220,6 +222,10 @@
         "title": "هذه الصفحة غير موجودة",
         "body": "ربما الرابط قديم. ستجد كل شيء في الصفحة الرئيسية.",
         "button": "إلى الصفحة الرئيسية"
+      },
+      "proof": {
+        "title": "عميل واحد وثق بي في مشروعين",
+        "body": "بنيت هاشتاغز ستوديو وديزاينرز بازل للعميل نفسه، والموقعان متاحان الآن على الإنترنت."
       }
     }
   },

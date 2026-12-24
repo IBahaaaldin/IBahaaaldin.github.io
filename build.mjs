@@ -149,7 +149,7 @@ function homePage(lang) {
   </ul>
   <p class="note">${esc(t.githubNote)} <a href="${c.github}">${esc(t.allGithub)}</a></p>
 </section>
-${quotes ? `<section class="quotes"><div class="wrap"><h2>${esc(t.quotesHeading)}</h2>${quotes}</div></section>` : ''}
+<section class="quotes"><div class="wrap"><h2>${esc(t.proof.title)}</h2><p>${esc(t.proof.body)}</p>${quotes}</div></section>
 </main>` });
 }
 
