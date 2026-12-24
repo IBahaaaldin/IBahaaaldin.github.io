@@ -12,7 +12,7 @@ To change what shows, edit `"github"` in `data/site.json`: `hide` leaves reposit
 
 1. Edit `data/site.json`. All the words are there, in both languages.
 2. Run `node build.mjs`. It needs Node and nothing else.
-3. Commit. Pushing to `main` publishes the site. The empty `.nojekyll` file stops GitHub from also trying its older Jekyll build.
+3. Commit. Pushing to `main` publishes the site. GitHub may also run its older Jekyll build, which fails but doesn't affect the site. To stop it, open the repository's Settings, then Pages, and set Source to "GitHub Actions".
 
 ## Client projects and reviews
 

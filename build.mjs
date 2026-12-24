@@ -144,11 +144,12 @@ ${person ? `<script type="application/ld+json">${JSON.stringify(person).replace(
 <a class="skip" href="#main">${esc(t.nav.skip)}</a>
 <div class="bar"><nav class="wrap">
     <a class="logo" href="${path ? home : '#top'}">${esc(t.name)}</a>
-    <div class="links">
-      ${['services', 'process', 'about', 'work'].map((key) => `<a href="${section}#${key}">${esc(t.nav[key])}</a>`).join('')}<a href="#contact">${esc(t.nav.contact)}</a>
+    <div class="links" id="menu">
+      ${['services', 'process', 'about', 'work'].map((key) => `<a href="${section}#${key}">${esc(t.nav[key])}</a>`).join('')}<a href="#contact">${esc(t.nav.contact)}</a><button class="menu-look" type="button" popovertarget="look"><i aria-hidden="true"></i>${esc(t.restyle.open)}</button>
     </div>
     <a class="lang" href="${other || './'}" lang="${ar ? 'en' : 'ar'}" hreflang="${ar ? 'en' : 'ar'}">${esc(t.nav.other)}</a>
     <button class="theme" type="button" role="switch" aria-checked="false" aria-label="${esc(t.nav.dark)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/></svg></button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="${esc(t.nav.menu)}"><i aria-hidden="true"></i></button>
   </nav></div>
 ${body}
 <footer id="contact" class="view">

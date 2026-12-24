@@ -23,7 +23,8 @@
         "cv": "Download CV",
         "other": "العربية",
         "skip": "Skip to content",
-        "dark": "Dark mode"
+        "dark": "Dark mode",
+        "menu": "Menu"
       },
       "hero": {
         "heading": "I'm Bahaa.\nI build websites and apps.",
@@ -324,7 +325,8 @@
         "cv": "تحميل السيرة الذاتية",
         "other": "English",
         "skip": "انتقل إلى المحتوى",
-        "dark": "الوضع الداكن"
+        "dark": "الوضع الداكن",
+        "menu": "القائمة"
       },
       "hero": {
         "heading": "أنا بهاء.\nأبني مواقع وتطبيقات.",

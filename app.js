@@ -178,7 +178,7 @@ function hall(box) {
   const NS = 'http://www.w3.org/2000/svg';
   const add = (tag, attrs, to = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); to.append(e); return e; };
   const money = (n) => t.currency.replace('{n}', n.toLocaleString('en'));
-  const narrow = matchMedia('(max-width:860px)').matches;
+  const narrow = matchMedia('(max-width:620px)').matches;
   const [rows, first, gap, pitch, r, half] = narrow ? [5, 140, 38, 38, 14, 0.86] : [11, 140, 31, 28, 10.6, 0.6];
   const at = (radius, a) => [(300 + radius * Math.sin(a)).toFixed(1), (radius * Math.cos(a) - 48).toFixed(1)];
   const deep = first + gap * (rows - 1), wide = deep * Math.sin(half) + r + 8;
@@ -425,6 +425,7 @@ async function doodle(box) {
     const p = lines.length && canvas.height ? think() : [], best = p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]), good = best[0]?.[0] > 0.45, scribble = good && best[0][1] === names.length - 1;
     big.textContent = good ? t.things[best[0][1]] : '?';
     sure.textContent = !best.length ? t.start : !good ? t.unsure : scribble ? t.scribble : t.sure.replace('{n}', Math.min(99, Math.round(best[0][0] * 100)));
+    box.classList.toggle('idle', !best.length);
     bars.forEach((b, i) => { b.firstChild.textContent = best.length ? t.things[best[i][1]] : ''; b.style.setProperty('--p', (best[i]?.[0] || 0).toFixed(3)); });
   }
   const wipe = () => { run++; lines = []; show(); };
@@ -433,13 +434,13 @@ async function doodle(box) {
     wipe();
     const id = run, shape = samples[next], wide = canvas.width / canvas.height;
     next = (next + 1) % samples.length;
-    const xs = shape.flatMap((l) => l.filter((_, i) => i % 2 === 0)), ys = shape.flatMap((l) => l.filter((_, i) => i % 2)), w = Math.max(...xs), h = Math.max(...ys), k = Math.min(0.72 * wide / w, 0.72 / h);
+    const xs = shape.flatMap((l) => l.filter((_, i) => i % 2 === 0)), ys = shape.flatMap((l) => l.filter((_, i) => i % 2)), w = Math.max(...xs), h = Math.max(...ys), k = Math.min(0.72 * wide / w, 0.66 / h);
     let drawn = 0;
     for (const flat of shape) {
       const l = [];
       lines.push(l);
       for (let i = 0; i < flat.length; i += 2) {
-        const to = [(flat[i] - w / 2) * k + wide / 2, (flat[i + 1] - h / 2) * k + 0.47], from = l.at(-1) || to, far = Math.hypot(to[0] - from[0], to[1] - from[1]), parts = Math.max(1, Math.ceil(far / 0.03));
+        const to = [(flat[i] - w / 2) * k + wide / 2, (flat[i + 1] - h / 2) * k + 0.43], from = l.at(-1) || to, far = Math.hypot(to[0] - from[0], to[1] - from[1]), parts = Math.max(1, Math.ceil(far / 0.03));
         for (let q = 1; q <= parts; q++) {
           l.push([from[0] + (to[0] - from[0]) * q / parts, from[1] + (to[1] - from[1]) * q / parts]);
           if (moving() && ++drawn % 2 === 0) { if (drawn % 12 === 0) show(); else paint(); await new Promise(requestAnimationFrame); }
@@ -580,13 +581,24 @@ function restyle(form, theme) {
   fill();
 }
 
+/* The menu on phones and tablets. */
+function menu(button, bar) {
+  const open = (on) => { bar.classList.toggle('open', on); button.setAttribute('aria-expanded', on); };
+  button.addEventListener('click', () => open(!bar.classList.contains('open')));
+  $$('.links :is(a,button)', bar).forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('pointerdown', (e) => { if (!bar.contains(e.target)) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); button.focus(); } });
+}
+menu($('.menu'), $('.bar'));
+
 /* Small things. */
 document.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || !moving() || !mouse.matches) return;
   const b = e.target.closest?.('.btn');
   if (!b) return;
-  const r = b.getBoundingClientRect();
-  b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.12}px ${(e.clientY - r.top - r.height / 2) * 0.2}px`;
+  // At most 8px, so a wide button can't slide off the edge of a phone.
+  const r = b.getBoundingClientRect(), pull = (v) => clamp(v, -8, 8);
+  b.style.translate = `${pull((e.clientX - r.left - r.width / 2) * 0.12)}px ${pull((e.clientY - r.top - r.height / 2) * 0.2)}px`;
   b.addEventListener('pointerleave', () => { b.style.translate = ''; }, { once: true });
 });
 $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
@@ -616,9 +628,15 @@ const links = $$('.links a'), views = $('.hero') ? links.map((a) => $(a.hash)) :
 function mark() {
   const here = views.filter((v) => v.getBoundingClientRect().top <= innerHeight / 2).at(-1)?.id;
   links.forEach((a) => { if (a.hash === `#${here}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  const on = links.find((a) => a.hash === `#${here}`);
+  if (!on) return;
+  on.parentNode.style.setProperty('--at', `${on.offsetLeft}px`);
+  on.parentNode.style.setProperty('--wide', `${on.offsetWidth}px`);
 }
 let due = 0;
 addEventListener('scroll', () => { cancelAnimationFrame(due); due = requestAnimationFrame(mark); }, { passive: true });
 mark();
+addEventListener('resize', mark);
+document.fonts.ready.then(mark);
 addEventListener('scroll', () => $('.restyle').classList.toggle('small', scrollY > 300), { passive: true });
 document.fonts.ready.then(() => $$('[data-kinetic]').forEach(kinetic));
