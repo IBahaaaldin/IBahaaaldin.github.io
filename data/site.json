@@ -118,7 +118,7 @@
         "title": "One client trusted me with two projects",
         "body": "I built Hashtags Studio and Designers Puzzle for the same client. Both are online today."
       },
-      "tryIt": "This is my real work. Try it.",
+      "tryIt": "I made these. Try them.",
       "skillsHint": "Pick one up and throw it.",
       "copied": "Copied",
       "restyle": {
@@ -139,20 +139,70 @@
         "reset": "Put it back"
       },
       "shows": {
-        "site": "Designers Puzzle, in English and Arabic. Drag the line.",
-        "grip": "How much of the English page is showing",
-        "platform": "A short walk through Hashtags Studio.",
-        "app": "The Hashtags Studio app, still being built. Swipe through it.",
+        "site": "A sample lamp shop. Turn the lamp, change its colour, switch it on.",
+        "platform": "A sample padel club. Press a free hour to book it, or drag a booking.",
+        "app": "The same club's app. Book a court here and it appears in Platforms.",
         "ai": "The Hashtags Studio headline in all 75 languages. Pick one.",
         "pick": "Choose a language",
-        "screens": [
-          "Welcome screen",
-          "An event and its tickets",
-          "A casting and what it pays",
-          "Contracts to sign",
-          "A casting in dark mode",
-          "Offers from clients"
-        ]
+        "shop": {
+          "name": "Qamar",
+          "bag": "Bag",
+          "title": "A lamp for late nights",
+          "body": "Powder-coated steel with a brass neck.",
+          "price": "AED 420",
+          "add": "Add to bag",
+          "added": "In your bag",
+          "light": "Light",
+          "colour": "Colour",
+          "colours": [
+            "Terracotta",
+            "Sand",
+            "Olive",
+            "Black"
+          ],
+          "lamp": "A desk lamp in 3D. Use the arrow keys to turn it."
+        },
+        "club": {
+          "name": "Rally",
+          "today": "Tonight",
+          "bookings": "Bookings",
+          "income": "Income",
+          "full": "Full",
+          "court": "Court",
+          "paid": "Paid",
+          "unpaid": "Not paid",
+          "pay": "Mark as paid",
+          "cancel": "Cancel booking",
+          "tip": "Pick a booking to see it here.",
+          "book": "Book",
+          "at": "at",
+          "guest": "Walk-in",
+          "you": "You",
+          "fromApp": "Booked in the app",
+          "people": [
+            "Omar",
+            "Sara",
+            "Khalid",
+            "Layla",
+            "Yousef",
+            "Maya",
+            "Nora",
+            "Hamad"
+          ],
+          "money": "AED #"
+        },
+        "phone": {
+          "title": "Padel tonight",
+          "pickCourt": "Court",
+          "pickTime": "Time",
+          "book": "Book for AED 200",
+          "booking": "Booking",
+          "done": "See you at",
+          "see": "See it in Platforms",
+          "again": "Book another",
+          "taken": "taken",
+          "full": "Court full tonight"
+        }
       }
     },
     "ar": {
@@ -263,7 +313,7 @@
         "title": "عميل واحد وثق بي في مشروعين",
         "body": "بنيت هاشتاغز ستوديو وديزاينرز بازل للعميل نفسه، والموقعان متاحان الآن على الإنترنت."
       },
-      "tryIt": "هذا من عملي الحقيقي. جرّبه بنفسك.",
+      "tryIt": "هذه من تصميمي. جرّبها بنفسك.",
       "skillsHint": "أمسك واحدة وارمها.",
       "copied": "تم النسخ",
       "restyle": {
@@ -284,20 +334,70 @@
         "reset": "أعده كما كان"
       },
       "shows": {
-        "site": "ديزاينرز بازل بالعربية والإنجليزية. اسحب الخط.",
-        "grip": "كم يظهر من الصفحة الإنجليزية",
-        "platform": "جولة قصيرة في هاشتاغز ستوديو.",
-        "app": "تطبيق هاشتاغز ستوديو، وما زلت أبنيه. اسحب لترى الشاشات.",
+        "site": "متجر مصابيح تجريبي. أدر المصباح وغيّر لونه وأضئه.",
+        "platform": "نادي بادل تجريبي. اضغط ساعة فارغة لحجزها أو اسحب حجزًا لنقله.",
+        "app": "تطبيق النادي نفسه. احجز ملعبًا هنا وسيظهر في المنصات.",
         "ai": "عنوان هاشتاغز ستوديو بلغاته الـ75. اختر لغة.",
         "pick": "اختر لغة",
-        "screens": [
-          "شاشة الترحيب",
-          "فعالية وتذاكرها",
-          "فرصة كاستينغ وأجرها",
-          "عقود للتوقيع",
-          "فرصة في الوضع الداكن",
-          "عروض من العملاء"
-        ]
+        "shop": {
+          "name": "قمر",
+          "bag": "السلة",
+          "title": "مصباح لليالي الطويلة",
+          "body": "فولاذ مطلي وعنق من النحاس.",
+          "price": "420 درهمًا",
+          "add": "أضف إلى السلة",
+          "added": "في سلتك",
+          "light": "الإضاءة",
+          "colour": "اللون",
+          "colours": [
+            "طيني",
+            "رملي",
+            "زيتوني",
+            "أسود"
+          ],
+          "lamp": "مصباح مكتب ثلاثي الأبعاد. استخدم الأسهم لتديره."
+        },
+        "club": {
+          "name": "رالي",
+          "today": "الليلة",
+          "bookings": "الحجوزات",
+          "income": "الدخل",
+          "full": "الإشغال",
+          "court": "ملعب",
+          "paid": "مدفوع",
+          "unpaid": "لم يُدفع",
+          "pay": "تأكيد الدفع",
+          "cancel": "إلغاء الحجز",
+          "tip": "اختر حجزًا لترى تفاصيله هنا.",
+          "book": "احجز",
+          "at": "الساعة",
+          "guest": "زائر",
+          "you": "أنت",
+          "fromApp": "حجز من التطبيق",
+          "people": [
+            "عمر",
+            "سارة",
+            "خالد",
+            "ليلى",
+            "يوسف",
+            "مايا",
+            "نورة",
+            "حمد"
+          ],
+          "money": "# درهم"
+        },
+        "phone": {
+          "title": "بادل الليلة",
+          "pickCourt": "الملعب",
+          "pickTime": "الوقت",
+          "book": "احجز مقابل 200 درهم",
+          "booking": "جارٍ الحجز",
+          "done": "نراك الساعة",
+          "see": "شاهده في المنصات",
+          "again": "احجز مرة أخرى",
+          "taken": "محجوز",
+          "full": "الملعب محجوز بالكامل الليلة"
+        }
       }
     }
   },

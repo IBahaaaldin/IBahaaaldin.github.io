@@ -7,6 +7,7 @@ const d = JSON.parse(readFileSync(new URL('data/site.json', root), 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const github = JSON.parse(readFileSync(new URL('data/github.json', root), 'utf8'));
 const languages = JSON.parse(readFileSync(new URL('data/languages.json', root), 'utf8'));
+const logos = JSON.parse(readFileSync(new URL('data/skill-icons.json', root), 'utf8'));
 const shown = d.projects.filter((p) => p.show);
 
 // Width and height from a WebP header, so images never shift the page.
@@ -20,6 +21,12 @@ function size(name) {
   const n = b.readUInt32LE(21);
   return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1];
 }
+
+// A skill's logo: a path, or a path and its own viewBox. A skill without one shows its name only.
+const logo = (s) => {
+  const [path, box = '0 0 24 24'] = [logos[s]].flat();
+  return path ? `<svg viewBox="${box}" aria-hidden="true"><path d="${path}"/></svg>` : '';
+};
 
 // Everything the pages of one language share. `path` is the page's address inside that language.
 // Applies the visitor's saved look before the page is painted. app.js uses the same function.
@@ -41,21 +48,29 @@ function restyle(t) {
 </form>`;
 }
 
-// "What I do": real work in four tabs.
-function siteShow(k) {
-  const { img, t, lang } = k;
-  const alt = (l) => `Designers Puzzle (${new Intl.DisplayNames([lang], { type: 'language' }).of(l)})`;
-  return `<div class="browser split" dir="ltr" data-split>${img('designers-puzzle-ar', alt('ar'), '')}${img('designers-puzzle', alt('en'), 'class="over"')}
-        <div class="grip" role="slider" tabindex="0" aria-label="${esc(t.shows.grip)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>`;
+// "What I do": four working samples in tabs. app.js brings them to life.
+const LAMPS = ['#c8492c', '#e4d3b2', '#56653a', '#1c1c20'];
+function siteShow({ img, t }) {
+  const s = t.shows.shop;
+  return `<div class="browser shop" data-shop>${img('lamp', '')}<canvas tabindex="0" role="img" aria-label="${esc(s.lamp)}"></canvas>
+        <p class="shop-bar"><b>${esc(s.name)}</b><span>${esc(s.bag)} <output>0</output></span></p>
+        <div class="shop-text"><p class="shop-title">${esc(s.title)}</p><p>${esc(s.body)}</p>
+          <div class="shop-pick"><fieldset><legend class="sr">${esc(s.colour)}</legend>${LAMPS.map((c, i) => `<label style="--c:${c}"><input type="radio" name="lamp" value="${i}"${i ? '' : ' checked'}><span class="sr">${esc(s.colours[i])}</span></label>`).join('')}</fieldset><label class="light">${esc(s.light)}<input type="checkbox" role="switch"></label></div>
+          <div class="shop-buy"><button type="button" data-added="${esc(s.added)}">${esc(s.add)}</button><b>${esc(s.price)}</b></div></div></div>`;
 }
 
-function platformShow({ base, t }) {
-  return `<div class="browser"><video data-play muted loop playsinline preload="none" poster="${base}img/hashtags.webp" width="1120" height="700" aria-label="${esc(t.shows.platform)}"><source src="${base}img/hashtags.mp4" type="video/mp4"></video></div>`;
+function platformShow({ t }) {
+  const c = t.shows.club;
+  return `<div class="browser club" data-club="${esc(JSON.stringify(c))}">
+        <div class="club-bar"><p><b>${esc(c.name)}</b> ${esc(c.today)}</p><dl>${['bookings', 'income', 'full'].map((s) => `<div><dt>${esc(c[s])}</dt><dd data-stat="${s}"></dd></div>`).join('')}</dl></div>
+        <div class="board-box"><div class="board"></div></div>
+        <div class="club-info" aria-live="polite"></div></div>`;
 }
 
-const SCREENS = ['app-welcome', 'app-event', 'app-casting', 'app-contract', 'app-dark', 'app-bookings'];
 function appShow({ img, t }) {
-  return `<ul class="phones" dir="ltr" tabindex="0" aria-label="${esc(t.shows.app)}" data-strip>${SCREENS.map((s, i) => `<li>${img(s, t.shows.screens[i], 'loading="lazy" draggable="false"')}</li>`).join('')}</ul>`;
+  const p = t.shows.phone;
+  return `<div class="browser court" data-phone="${esc(JSON.stringify(p))}">${img('court', '')}<p class="court-name" aria-hidden="true">${esc(t.shows.club.name)}</p>
+        <div class="phone-box"><div class="phone-top">${img('court', '')}<b>${esc(p.title)}</b></div><div class="phone-page"></div></div></div>`;
 }
 
 function aiShow({ lang, t }) {
@@ -148,7 +163,7 @@ function homePage(lang) {
   const { t, base, img, c } = k;
 
   const work = shown.map((p) => `
-      <a class="tile ${p.theme}" href="projects/${p.id}/">${img(`logos/${p.logo}`, '')}<span><b>${esc(p[lang].name)}</b> ${esc(p[lang].summary)}</span></a>`).join('');
+      <a class="tile ${p.theme}" href="projects/${p.id}/">${img(`logos/${p.logo}`, '')}<div><b>${esc(p[lang].name)}</b><p><span>${esc(p[lang].summary)}</span></p></div></a>`).join('');
 
   // A project without its own text here falls back to its GitHub description, in English.
   const tools = github.map((r) => {
@@ -201,7 +216,7 @@ function homePage(lang) {
   <div class="wrap">
     <h2 id="h-about">${esc(t.aboutHeading)}</h2>
     <dl class="years">${t.story.map(([y, b]) => `<div><dt>${esc(y)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${d.skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${d.skills.map((s) => `<li>${logo(s)}${esc(s)}</li>`).join('')}</ul></div>
   </div>
 </section>
 <section class="work view" id="work" aria-labelledby="h-work">
@@ -209,7 +224,11 @@ function homePage(lang) {
     <div class="work-head"><h2 id="h-work">${esc(t.workHeading)}</h2><p>${esc(t.proof.body)}</p></div>
     <div class="tiles">${work}
     </div>
-    <div class="work-head"><h3>${esc(t.githubLabel)}</h3><p>${esc(t.githubNote)} <a href="${c.github}">${esc(t.allGithub)}</a></p></div>
+  </div>
+</section>
+<section class="own view" id="tools" aria-labelledby="h-tools">
+  <div class="wrap own-grid">
+    <div class="own-head"><h2 id="h-tools">${esc(t.githubLabel)}</h2><p>${esc(t.githubNote)}</p><a href="${c.github}">${esc(t.allGithub)}</a></div>
     <ul class="tools">${tools}
     </ul>
   </div>
