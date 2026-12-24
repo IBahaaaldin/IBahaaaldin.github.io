@@ -2,17 +2,19 @@
 
 The source of [ibahaaaldin.github.io](https://ibahaaaldin.github.io), in English and Arabic.
 
-## How to update it
+## Projects update themselves
 
-Everything on the site comes from one file: `data/site.json`.
+Every day a GitHub Action looks at my public repositories, puts the most recently updated ones on the site and publishes it. A new repository appears once it has a description. Private repositories, forks and archived ones are never shown.
 
-1. Edit `data/site.json`. Set `"show": false` to hide a project.
+To change what shows, edit `"github"` in `data/site.json`: `hide` leaves repositories out, `text` sets a better name and description in both languages, and `show` is how many to list.
+
+## Changing anything else
+
+1. Edit `data/site.json`. All the words are there, in both languages.
 2. Run `node build.mjs`. It needs Node and nothing else.
-3. Commit the changes. Pushing to `main` publishes the site.
+3. Commit. Pushing to `main` publishes the site.
 
-Project images go in `img/` as WebP files. The CV is `cv/Bahaa-Mohammed-CV.pdf`.
-
-A project is shown only if a client paid for it, real people use it, or it is my university capstone.
+Images go in `img/` as WebP files. The CV is `cv/Bahaa-Mohammed-CV.pdf`.
 
 ## Fonts
 

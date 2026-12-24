@@ -13,134 +13,294 @@
     "en": {
       "name": "Bahaa Mohammed",
       "title": "Bahaa Mohammed | Full-Stack Developer in Dubai",
-      "description": "Full-stack developer in Dubai. I design, build and launch websites, platforms, mobile apps and AI features.",
-      "nav": { "work": "Work", "services": "Services", "about": "About", "contact": "Contact", "cv": "Download CV", "other": "العربية", "skip": "Skip to content" },
+      "description": "Bahaa Mohammed is a full-stack developer in Dubai who designs, builds and looks after websites, platforms and mobile apps.",
+      "nav": {
+        "services": "What I do",
+        "process": "How I work",
+        "about": "My story",
+        "work": "Projects",
+        "contact": "Contact",
+        "cv": "Download CV",
+        "other": "العربية",
+        "skip": "Skip to content"
+      },
       "hero": {
-        "heading": "I build the whole product.",
-        "body": "I'm Bahaa, a full-stack developer in Dubai. I design, build and launch websites, platforms and mobile apps, and I use AI tools every day to do it.",
-        "primary": "See my work",
+        "heading": "I'm Bahaa.\nI build websites and apps.",
+        "body": "I'm a full-stack developer in Dubai. I take an idea, design it, build it and put it online. Then I look after it while people use it.",
+        "primary": "Work with me",
         "status": "Open to full-time, part-time, internship and freelance work"
       },
-      "workHeading": "Work people use",
-      "visit": "Visit",
-      "studyHeading": "What I'm building now",
-      "servicesHeading": "What I can build for you",
+      "workHeading": "Some of my projects",
+      "servicesHeading": "What I do",
       "services": [
-        ["Websites", "Fast company sites in English, Arabic or more languages, with an admin panel you can use yourself."],
-        ["Platforms", "Marketplaces and booking systems with accounts, payments, chat and dashboards."],
-        ["Mobile apps", "One app for iPhone and Android, connected to your website."],
-        ["AI features", "Assistants, automatic translation and checks, added to a product you already have."]
+        [
+          "Websites",
+          "Fast company sites in English, Arabic or more languages, with an admin panel you can use yourself."
+        ],
+        [
+          "Platforms",
+          "Marketplaces and booking systems with accounts, payments, chat and dashboards."
+        ],
+        [
+          "Mobile apps",
+          "One app for iPhone and Android, connected to your website."
+        ],
+        [
+          "AI features",
+          "Assistants, automatic translation and checks, added to a product you already have."
+        ]
       ],
-      "aboutHeading": "About me",
-      "about": [
-        "I study Computer Science (Artificial Intelligence) at the British University in Dubai and finish in 2027. My GPA is 3.7 out of 4.",
-        "I started freelancing in 2023. I like taking an idea from the first sketch to a product people can open and use."
-      ],
-      "skillsLabel": "Built with",
+      "aboutHeading": "My story",
+      "skillsLabel": "What I use",
       "languagesLabel": "Languages",
       "languages": "Arabic (native), English (fluent)",
       "contactHeading": "Have a project or a job in mind?",
       "contactBody": "Send me a message and tell me what you need.",
       "whatsapp": "Message me on WhatsApp",
       "emailLabel": "Send an email",
-      "updated": "Updated"
+      "updated": "Updated",
+      "processHeading": "How I work",
+      "process": [
+        [
+          "We talk",
+          "Tell me what you need in plain words. I ask questions until it's clear."
+        ],
+        [
+          "I design it",
+          "You see how it will look and tell me what to change."
+        ],
+        [
+          "I build it",
+          "I use AI tools to move faster, and I check the result on phone and desktop."
+        ],
+        [
+          "I stay",
+          "After launch I fix problems and add what you need next."
+        ]
+      ],
+      "story": [
+        [
+          "2023",
+          "I started studying Computer Science (Artificial Intelligence) at the British University in Dubai. The same year I took on freelance work and began looking after the website and IT at Deluxe Lubricants."
+        ],
+        [
+          "2026",
+          "I built Hashtags Studio on my own. It's a casting platform for the UAE with more than 950 registered users as of November."
+        ],
+        [
+          "2027",
+          "I finish my degree. My GPA is 3.7 out of 4, and my final project, Reloq.ai, helps people choose where to live in the UAE."
+        ]
+      ],
+      "clientsLabel": "For clients and companies",
+      "githubLabel": "My own tools",
+      "githubNote": "This list updates itself from my GitHub.",
+      "allGithub": "See everything on GitHub"
     },
     "ar": {
       "name": "بهاء محمد",
       "title": "بهاء محمد | مطوّر مواقع وتطبيقات في دبي",
-      "description": "مطوّر مواقع وتطبيقات في دبي. أصمّم وأبني وأطلق المواقع والمنصات وتطبيقات الجوال ومزايا الذكاء الاصطناعي.",
-      "nav": { "work": "أعمالي", "services": "خدماتي", "about": "عنّي", "contact": "تواصل", "cv": "تحميل السيرة الذاتية", "other": "English", "skip": "انتقل إلى المحتوى" },
+      "description": "بهاء محمد مطوّر مواقع وتطبيقات في دبي، يصمّم ويبني ويتابع المواقع والمنصات وتطبيقات الجوال.",
+      "nav": {
+        "services": "ماذا أفعل",
+        "process": "كيف أعمل",
+        "about": "قصتي",
+        "work": "مشاريعي",
+        "contact": "تواصل",
+        "cv": "تحميل السيرة الذاتية",
+        "other": "English",
+        "skip": "انتقل إلى المحتوى"
+      },
       "hero": {
-        "heading": "أبني المنتج كاملاً.",
-        "body": "أنا بهاء، مطوّر مواقع وتطبيقات في دبي. أصمّم وأبني وأطلق المواقع والمنصات وتطبيقات الجوال، وأستخدم أدوات الذكاء الاصطناعي في عملي كل يوم.",
-        "primary": "شاهد أعمالي",
+        "heading": "أنا بهاء.\nأبني مواقع وتطبيقات.",
+        "body": "أنا مطوّر مواقع وتطبيقات في دبي. آخذ الفكرة فأصمّمها وأبنيها وأنشرها على الإنترنت، ثم أتابعها ما دام الناس يستخدمونها.",
+        "primary": "اعمل معي",
         "status": "متاح لدوام كامل أو جزئي أو تدريب أو عمل حر"
       },
-      "workHeading": "أعمال يستخدمها الناس",
-      "visit": "زيارة",
-      "studyHeading": "ما أعمل عليه الآن",
-      "servicesHeading": "ماذا يمكنني أن أبني لك",
+      "workHeading": "بعض مشاريعي",
+      "servicesHeading": "ماذا أفعل",
       "services": [
-        ["المواقع", "مواقع سريعة للشركات بالعربية والإنجليزية أو بلغات أكثر، مع لوحة تحكم تديرها بنفسك."],
-        ["المنصات", "أسواق إلكترونية وأنظمة حجز فيها حسابات ودفع ومحادثة ولوحات تحكم."],
-        ["تطبيقات الجوال", "تطبيق واحد للآيفون والأندرويد متصل بموقعك."],
-        ["مزايا الذكاء الاصطناعي", "مساعد ذكي وترجمة تلقائية وفحص آلي، تضاف إلى منتجك الحالي."]
+        [
+          "المواقع",
+          "مواقع سريعة للشركات بالعربية والإنجليزية أو بلغات أكثر، مع لوحة تحكم تديرها بنفسك."
+        ],
+        [
+          "المنصات",
+          "أسواق إلكترونية وأنظمة حجز فيها حسابات ودفع ومحادثة ولوحات تحكم."
+        ],
+        [
+          "تطبيقات الجوال",
+          "تطبيق واحد للآيفون والأندرويد متصل بموقعك."
+        ],
+        [
+          "مزايا الذكاء الاصطناعي",
+          "مساعد ذكي وترجمة تلقائية وفحص آلي، تضاف إلى منتجك الحالي."
+        ]
       ],
-      "aboutHeading": "عنّي",
-      "about": [
-        "أدرس علوم الحاسوب (الذكاء الاصطناعي) في الجامعة البريطانية في دبي وأنهي دراستي في 2027. معدّلي 3.7 من 4.",
-        "بدأت العمل الحر في 2023. أحب أن آخذ الفكرة من أول رسمة حتى تصبح منتجاً يفتحه الناس ويستخدمونه."
-      ],
-      "skillsLabel": "الأدوات",
+      "aboutHeading": "قصتي",
+      "skillsLabel": "ما أستخدمه",
       "languagesLabel": "اللغات",
       "languages": "العربية (اللغة الأم)، الإنجليزية (بطلاقة)",
       "contactHeading": "عندك مشروع أو وظيفة؟",
       "contactBody": "أرسل لي رسالة وأخبرني بما تحتاجه.",
       "whatsapp": "راسلني على واتساب",
       "emailLabel": "أرسل بريداً إلكترونياً",
-      "updated": "آخر تحديث"
+      "updated": "آخر تحديث",
+      "processHeading": "كيف أعمل",
+      "process": [
+        [
+          "نتحدث",
+          "أخبرني بما تحتاجه بكلمات بسيطة، وأسألك حتى تتضح الفكرة."
+        ],
+        [
+          "أصمّم",
+          "ترى شكل المشروع وتخبرني بما تريد تغييره."
+        ],
+        [
+          "أبني",
+          "أستخدم أدوات الذكاء الاصطناعي لأنجز أسرع، وأفحص النتيجة على الجوال والكمبيوتر."
+        ],
+        [
+          "أبقى معك",
+          "بعد الإطلاق أصلح المشاكل وأضيف ما تحتاجه لاحقاً."
+        ]
+      ],
+      "story": [
+        [
+          "2023",
+          "بدأت دراسة علوم الحاسوب (الذكاء الاصطناعي) في الجامعة البريطانية في دبي. وفي السنة نفسها بدأت العمل الحر وتولّيت موقع شركة ديلوكس لزيوت التشحيم وأعمالها التقنية."
+        ],
+        [
+          "2026",
+          "بنيت هاشتاغز ستوديو وحدي، وهي منصة كاستينغ في الإمارات سجّل فيها أكثر من 950 مستخدماً حتى نوفمبر."
+        ],
+        [
+          "2027",
+          "أنهي دراستي بمعدّل 3.7 من 4. مشروع تخرجي Reloq.ai يساعد الناس على اختيار مكان السكن في الإمارات."
+        ]
+      ],
+      "clientsLabel": "لعملاء وشركات",
+      "githubLabel": "أدواتي الخاصة",
+      "githubNote": "تتحدّث هذه القائمة تلقائياً من حسابي على GitHub.",
+      "allGithub": "شاهد كل شيء على GitHub"
     }
   },
-  "skills": ["JavaScript", "TypeScript", "Python", "Java", "SQL", "PHP", "React", "Next.js", "Node.js", "React Native", "MySQL", "PostgreSQL", "Stripe", "Claude API", "Claude Code"],
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "Java",
+    "SQL",
+    "PHP",
+    "React",
+    "Next.js",
+    "Node.js",
+    "React Native",
+    "MySQL",
+    "PostgreSQL",
+    "Stripe",
+    "Claude API",
+    "Claude Code"
+  ],
   "projects": [
     {
-      "id": "hashtags", "show": true, "reason": "paid, live users", "kind": "work", "theme": "hashtags",
-      "url": "https://hashtagsstudios.com", "images": ["app-casting", "app-company"], "shape": "phones",
-      "stack": "Next.js, TypeScript, MySQL, Stripe, React Native",
+      "id": "hashtags",
+      "show": true,
+      "reason": "paid, live users",
+      "url": "https://hashtagsstudios.com",
+      "image": "app-casting",
       "en": {
         "name": "Hashtags Studio",
-        "summary": "A casting platform for the UAE. Companies post jobs, book talent, sign contracts and pay in one place. I'm the only developer.",
-        "facts": [["950+", "registered users, November 2026"], ["75", "languages, including Arabic"]],
-        "points": ["Card payments held safely until the job is done", "ID checks, live chat and a full admin panel", "An AI assistant and automatic translation", "iPhone and Android app in progress"],
-        "alt": ["Hashtags Studio app showing a casting with pay, dates and location", "Hashtags Studio app showing a company page"]
+        "summary": "A casting platform where companies post jobs, book talent and pay. I'm the only developer.",
+        "alt": "Hashtags Studio app showing a casting with pay, dates and location"
       },
       "ar": {
         "name": "هاشتاغز ستوديو",
-        "summary": "منصة كاستينغ في الإمارات. تنشر الشركات الوظائف وتحجز المواهب وتوقّع العقود وتدفع في مكان واحد. أنا المطوّر الوحيد.",
-        "facts": [["+950", "مستخدم مسجّل، نوفمبر 2026"], ["75", "لغة، منها العربية"]],
-        "points": ["دفع بالبطاقة يُحفظ بأمان حتى انتهاء العمل", "تحقق من الهوية ومحادثة مباشرة ولوحة إدارة كاملة", "مساعد ذكي وترجمة تلقائية", "تطبيق آيفون وأندرويد قيد التطوير"],
-        "alt": ["تطبيق هاشتاغز ستوديو يعرض فرصة كاستينغ مع الأجر والتواريخ والموقع", "تطبيق هاشتاغز ستوديو يعرض صفحة شركة"]
+        "summary": "منصة كاستينغ تنشر فيها الشركات الوظائف وتحجز المواهب وتدفع. أنا المطوّر الوحيد.",
+        "alt": "تطبيق هاشتاغز ستوديو يعرض فرصة كاستينغ مع الأجر والتواريخ والموقع"
       }
     },
     {
-      "id": "designers-puzzle", "show": true, "reason": "paid, live", "kind": "work", "theme": "puzzle",
-      "url": "https://designerspuzzle.com", "images": ["designers-puzzle"], "shape": "wide",
-      "stack": "Node.js, Express, PostgreSQL, Stripe",
+      "id": "designers-puzzle",
+      "show": true,
+      "reason": "paid, live",
+      "url": "https://designerspuzzle.com",
+      "image": "designers-puzzle",
       "en": {
         "name": "Designers Puzzle",
-        "summary": "A marketplace for design services, built for the same client. Customers book designers, agree on a quote and pay through the site.",
-        "facts": [], "points": ["Bookings, quotes and reviews", "Payments held until the work is done", "Live chat and separate dashboards"],
-        "alt": ["Designers Puzzle home page"]
+        "summary": "A marketplace where customers book designers, agree on a quote and pay.",
+        "alt": "Designers Puzzle home page"
       },
       "ar": {
         "name": "ديزاينرز بازل",
-        "summary": "سوق لخدمات التصميم بنيته للعميل نفسه. يحجز العملاء المصممين ويتفقون على السعر ويدفعون عبر الموقع.",
-        "facts": [], "points": ["حجوزات وعروض أسعار وتقييمات", "دفعات محفوظة حتى انتهاء العمل", "محادثة مباشرة ولوحات تحكم منفصلة"],
-        "alt": ["الصفحة الرئيسية لموقع ديزاينرز بازل"]
+        "summary": "سوق يحجز فيه العملاء المصممين ويتفقون على السعر ويدفعون.",
+        "alt": "الصفحة الرئيسية لموقع ديزاينرز بازل"
       }
     },
     {
-      "id": "deluxe", "show": true, "reason": "live company site", "kind": "work", "theme": "deluxe",
-      "url": "https://deluxelube.com", "images": ["deluxe"], "shape": "wide",
-      "stack": "PHP, MySQL, JavaScript",
+      "id": "deluxe",
+      "show": true,
+      "reason": "live company site",
+      "url": "https://deluxelube.com",
+      "image": "deluxe",
       "en": {
         "name": "Deluxe Lubricants",
-        "summary": "The product website of a lubricants company in Dubai. The team updates products and the home page without touching code.",
-        "facts": [], "points": ["Full product catalogue", "Admin panel with product import"],
-        "alt": ["Deluxe Lubricants home page with an engine oil bottle"]
+        "summary": "A product website the company's team can update without touching code.",
+        "alt": "Deluxe Lubricants home page with an engine oil bottle"
       },
       "ar": {
         "name": "ديلوكس لزيوت التشحيم",
-        "summary": "موقع منتجات شركة زيوت في دبي. يحدّث الفريق المنتجات والصفحة الرئيسية من دون كتابة أي كود.",
-        "facts": [], "points": ["كتالوج كامل للمنتجات", "لوحة إدارة مع استيراد المنتجات"],
-        "alt": ["الصفحة الرئيسية لموقع ديلوكس مع عبوة زيت محرك"]
+        "summary": "موقع منتجات يحدّثه فريق الشركة من دون كتابة أي كود.",
+        "alt": "الصفحة الرئيسية لموقع ديلوكس مع عبوة زيت محرك"
       }
-    },
-    {
-      "id": "reloq", "show": true, "reason": "capstone", "kind": "study",
-      "stack": "Python, FastAPI, LangGraph, PostgreSQL, Next.js",
-      "en": { "name": "Reloq.ai", "summary": "My university capstone. It helps people choose where to live in the UAE by comparing the daily commute, schools and the true monthly cost, then explains the trade-offs." },
-      "ar": { "name": "Reloq.ai", "summary": "مشروع تخرجي. يساعد الناس على اختيار مكان السكن في الإمارات بمقارنة طريق العمل والمدارس والتكلفة الشهرية الحقيقية، ثم يشرح الفروق بين الخيارات." }
     }
-  ]
+  ],
+  "github": {
+    "user": "IBahaaaldin",
+    "show": 6,
+    "hide": [
+      "IBahaaaldin",
+      "IBahaaaldin.github.io",
+      "hero-*",
+      "navbar-*",
+      "dashboard-*",
+      "GPA-Calculator-*",
+      "To-Do-App-*",
+      "Free_Portfolio",
+      "habebe_store-",
+      "NEON-AURA-AR"
+    ],
+    "text": {
+      "Cloner": {
+        "name": "Cloner",
+        "en": "A Mac app that opens the same desktop app twice, each with its own separate profile.",
+        "ar": "تطبيق ماك يفتح البرنامج نفسه أكثر من مرة، ولكل نسخة ملف شخصي منفصل."
+      },
+      "qr-craft": {
+        "name": "QR Craft",
+        "en": "Turns a file or a link into a QR code in your own colors.",
+        "ar": "يحوّل أي ملف أو رابط إلى رمز QR بالألوان التي تختارها."
+      },
+      "screenshot-taker": {
+        "name": "Screenshot Taker",
+        "en": "Visits every page of a website and photographs it on four screen sizes.",
+        "ar": "يزور كل صفحات الموقع ويصوّرها على أربعة أحجام شاشة."
+      },
+      "apple-tv-os-launcher": {
+        "name": "Clean TV",
+        "en": "A clean, fast home screen for Android TVs, with a UAE and Hijri clock.",
+        "ar": "شاشة رئيسية سريعة ونظيفة لأجهزة أندرويد TV، مع توقيت الإمارات والتاريخ الهجري."
+      },
+      "AIR-CANVAS": {
+        "name": "Air Canvas",
+        "en": "Draw in the air with your hand, using only a webcam.",
+        "ar": "ارسم في الهواء بيدك باستخدام كاميرا الكمبيوتر فقط."
+      },
+      "image-splitter": {
+        "name": "Image Splitter",
+        "en": "Cuts a photo into pieces or a grid, on the web or as a Mac app.",
+        "ar": "يقسّم الصورة إلى أجزاء أو شبكة، على الويب أو كتطبيق ماك."
+      }
+    }
+  }
 }

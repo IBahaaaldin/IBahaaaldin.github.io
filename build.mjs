@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 const root = new URL('./', import.meta.url);
 const d = JSON.parse(readFileSync(new URL('data/site.json', root), 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const github = JSON.parse(readFileSync(new URL('data/github.json', root), 'utf8'));
 const shown = d.projects.filter((p) => p.show);
 
 // Width and height from a WebP header, so images never shift the page.
@@ -29,28 +30,18 @@ function page(lang) {
     const [w, h] = size(name);
     return `<img src="${base}img/${name}.webp" width="${w}" height="${h}" alt="${esc(alt)}" ${extra}>`;
   };
-  const date = new Intl.DateTimeFormat(ar ? 'ar-AE-u-nu-latn' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.updated));
+  const month = (day) => new Intl.DateTimeFormat(ar ? 'ar-AE-u-nu-latn' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day));
 
-  const work = shown.filter((p) => p.kind === 'work').map((p) => {
-    const x = p[lang];
+  const work = shown.map((p) => `
+      <a class="card" href="${p.url}">${img(p.image, p[lang].alt)}<h4>${esc(p[lang].name)}</h4><p>${esc(p[lang].summary)}</p></a>`).join('');
+
+  // A project without its own text here falls back to its GitHub description, in English.
+  const tools = github.map((r) => {
+    const own = d.github.text[r.repo];
+    const text = own?.[lang] ? esc(own[lang]) : `<span lang="en" dir="ltr">${esc(own?.en ?? r.description)}</span>`;
     return `
-  <article class="project ${p.theme} ${p.shape}" id="${p.id}">
-    <div class="wrap">
-      <div class="project-text">
-        <h3>${esc(x.name)}</h3>
-        <p class="summary">${esc(x.summary)}</p>
-        ${x.facts.length ? `<dl class="facts">${x.facts.map(([n, l]) => `<div><dt><bdi>${esc(n)}</bdi></dt><dd>${esc(l)}</dd></div>`).join('')}</dl>` : ''}
-        <ul>${x.points.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-        <p class="stack"><bdi>${esc(p.stack)}</bdi></p>
-        <a class="btn" href="${p.url}">${esc(t.visit)} <bdi>${p.url.replace('https://', '')}</bdi></a>
-      </div>
-      <div class="shots">${p.images.map((n, i) => img(n, x.alt[i])).join('')}</div>
-    </div>
-  </article>`;
+      <li><a href="${r.url}"><bdi>${esc(own?.name ?? r.repo.replace(/[-_]+/g, ' ').trim())}</bdi></a><p>${text}</p><time datetime="${r.pushed}">${month(r.pushed)}</time></li>`;
   }).join('');
-
-  const study = shown.filter((p) => p.kind === 'study').map((p) => `
-      <div class="study-item"><h3><bdi>${esc(p[lang].name)}</bdi></h3><div><p>${esc(p[lang].summary)}</p><p class="stack"><bdi>${esc(p.stack)}</bdi></p></div></div>`).join('');
 
   const person = {
     '@context': 'https://schema.org', '@type': 'Person', name: t.name, jobTitle: 'Full-Stack Developer', url: self,
@@ -86,39 +77,47 @@ function page(lang) {
   <nav class="wrap">
     <a class="logo" href="#main">${esc(t.name)}</a>
     <div class="links">
-      <a href="#work">${esc(t.nav.work)}</a><a href="#services">${esc(t.nav.services)}</a><a href="#about">${esc(t.nav.about)}</a><a href="#contact">${esc(t.nav.contact)}</a>
+      ${['services', 'process', 'about', 'work', 'contact'].map((k) => `<a href="#${k}">${esc(t.nav[k])}</a>`).join('')}
     </div>
     <a class="lang" href="${ar ? '../' : 'ar/'}" lang="${ar ? 'en' : 'ar'}" hreflang="${ar ? 'en' : 'ar'}">${esc(t.nav.other)}</a>
   </nav>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>${esc(t.hero.heading)}</h1>
+      <h1>${esc(t.hero.heading).replace('\n', '<br>')}</h1>
       <p>${esc(t.hero.body)}</p>
-      <div class="actions"><a class="btn" href="#work">${esc(t.hero.primary)}</a><a class="btn line" href="${base}${c.cv}">${esc(t.nav.cv)}</a></div>
+      <div class="actions"><a class="btn" href="#contact">${esc(t.hero.primary)}</a><a class="btn line" href="${base}${c.cv}">${esc(t.nav.cv)}</a></div>
       <p class="status">${esc(t.hero.status)}</p>
     </div>
-    <div class="hero-shot">${img('app-home', shown[0]?.[lang].name ?? '', 'fetchpriority="high"')}</div>
+    <div class="portrait"><span aria-hidden="true" lang="ar">بهاء</span>${img('bahaa', t.name, 'fetchpriority="high"')}</div>
   </div>
 </header>
 <main id="main">
-<section id="work" aria-labelledby="h-work">
-  <h2 class="wrap" id="h-work">${esc(t.workHeading)}</h2>${work}
-</section>
-${study ? `<section class="study wrap" aria-labelledby="h-study"><h2 id="h-study">${esc(t.studyHeading)}</h2>${study}
-</section>` : ''}
-<section class="services wrap" id="services" aria-labelledby="h-services">
-  <h2 id="h-services">${esc(t.servicesHeading)}</h2>
-  <dl>${t.services.map(([n, b]) => `<div><dt>${esc(n)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-</section>
-<section class="about" id="about" aria-labelledby="h-about">
+<section class="services" id="services" aria-labelledby="h-services">
   <div class="wrap">
-    <div class="portrait"><span aria-hidden="true" lang="ar">بهاء</span>${img('bahaa', t.name)}</div>
-    <div>
-      <h2 id="h-about">${esc(t.aboutHeading)}</h2>
-      ${t.about.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
-      <dl><div><dt>${esc(t.skillsLabel)}</dt><dd><bdi>${esc(d.skills.join(', '))}</bdi></dd></div><div><dt>${esc(t.languagesLabel)}</dt><dd>${esc(t.languages)}</dd></div></dl>
-    </div>
+    <h2 id="h-services">${esc(t.servicesHeading)}</h2>
+    <dl>${t.services.map(([n, b]) => `<div><dt>${esc(n)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   </div>
+</section>
+<section class="process wrap" id="process" aria-labelledby="h-process">
+  <h2 id="h-process">${esc(t.processHeading)}</h2>
+  <ol>${t.process.map(([n, b]) => `<li><h3>${esc(n)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
+</section>
+<section class="story" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <h2 id="h-about">${esc(t.aboutHeading)}</h2>
+    <dl class="years">${t.story.map(([y, b]) => `<div><dt>${esc(y)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <dl class="facts"><div><dt>${esc(t.skillsLabel)}</dt><dd><bdi>${esc(d.skills.join(', '))}</bdi></dd></div><div><dt>${esc(t.languagesLabel)}</dt><dd>${esc(t.languages)}</dd></div></dl>
+  </div>
+</section>
+<section class="work wrap" id="work" aria-labelledby="h-work">
+  <h2 id="h-work">${esc(t.workHeading)}</h2>
+  <h3>${esc(t.clientsLabel)}</h3>
+  <div class="cards">${work}
+  </div>
+  <h3>${esc(t.githubLabel)}</h3>
+  <ul class="tools">${tools}
+  </ul>
+  <p class="note">${esc(t.githubNote)} <a href="${c.github}">${esc(t.allGithub)}</a></p>
 </section>
 </main>
 <footer id="contact">
@@ -126,7 +125,7 @@ ${study ? `<section class="study wrap" aria-labelledby="h-study"><h2 id="h-study
     <h2>${esc(t.contactHeading)}</h2>
     <p>${esc(t.contactBody)}</p>
     <div class="actions"><a class="btn" href="https://wa.me/${c.whatsapp}">${esc(t.whatsapp)}</a><a class="btn line" href="mailto:${c.email}">${esc(t.emailLabel)}</a></div>
-    <div class="foot"><span><bdi>${esc(c.email)}</bdi></span><span><bdi>${esc(c.phone)}</bdi></span><a href="${c.linkedin}">LinkedIn</a><a href="${c.github}">GitHub</a><a href="${base}${c.cv}">${esc(t.nav.cv)}</a><span>${esc(t.updated)} ${date}</span></div>
+    <div class="foot"><span><bdi>${esc(c.email)}</bdi></span><span><bdi>${esc(c.phone)}</bdi></span><a href="${c.linkedin}">LinkedIn</a><a href="${c.github}">GitHub</a><a href="${base}${c.cv}">${esc(t.nav.cv)}</a><span>${esc(t.updated)} ${month(d.updated)}</span></div>
   </div>
 </footer>
 </body>
@@ -140,4 +139,4 @@ writeFileSync(new URL('ar/index.html', root), page('ar'));
 writeFileSync(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'ar/'].map((p) => `<url><loc>${d.url}${p}</loc><lastmod>${d.updated}</lastmod></url>`).join('')}</urlset>
 `);
-console.log(`Built 2 pages with ${shown.length} projects`);
+console.log(`Built 2 pages with ${shown.length} client projects and ${github.length} from GitHub`);
