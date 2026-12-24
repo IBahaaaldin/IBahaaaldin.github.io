@@ -278,6 +278,12 @@ function projectPage(lang, p, next) {
 }
 
 // GitHub shows this page at any missing address, so its links are absolute.
+// The demos used to have a repository each. Their old addresses land on the missing page once those are private.
+const movedDemos = `(() => {
+  const [, name] = location.pathname.split('/'), cars = { 'hero-porsche-911-gt3-rs': 'porsche-911/', 'hero-ram-1500-trx': 'trucks/?car=ram', 'hero-gmc-sierra-at4x': 'trucks/?car=sierra', 'hero-ford-f150-raptor-r': 'trucks/?car=raptor', 'hero-chevrolet-silverado-zr2': 'trucks/?car=silverado' };
+  const to = cars[name] ? 'ui-demos/cars/' + cars[name] : name.startsWith('navbar-') ? 'ui-demos/navbars/' + name.slice(7) + '/' : name.startsWith('hero-') ? '' : null;
+  if (to !== null) location.replace('/' + to);
+})()`;
 function missingPage() {
   const one = (lang) => {
     const m = d.text[lang].missing;
@@ -292,6 +298,7 @@ function missingPage() {
 <meta name="robots" content="noindex">
 <link rel="icon" href="${d.url}img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${d.url}style.css">
+<script>${movedDemos}</script>
 </head>
 <body class="missing"><main class="wrap">${one('en')}${one('ar')}</main></body>
 </html>

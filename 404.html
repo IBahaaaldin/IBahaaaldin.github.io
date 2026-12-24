@@ -7,6 +7,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="https://ibahaaaldin.github.io/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://ibahaaaldin.github.io/style.css">
+<script>(() => {
+  const [, name] = location.pathname.split('/'), cars = { 'hero-porsche-911-gt3-rs': 'porsche-911/', 'hero-ram-1500-trx': 'trucks/?car=ram', 'hero-gmc-sierra-at4x': 'trucks/?car=sierra', 'hero-ford-f150-raptor-r': 'trucks/?car=raptor', 'hero-chevrolet-silverado-zr2': 'trucks/?car=silverado' };
+  const to = cars[name] ? 'ui-demos/cars/' + cars[name] : name.startsWith('navbar-') ? 'ui-demos/navbars/' + name.slice(7) + '/' : name.startsWith('hero-') ? '' : null;
+  if (to !== null) location.replace('/' + to);
+})()</script>
 </head>
 <body class="missing"><main class="wrap"><div lang="en" dir="ltr"><h1>This page doesn't exist</h1><p>The link may be old. Everything is on the home page.</p><a class="btn" href="https://ibahaaaldin.github.io/">Go to the home page</a></div><div lang="ar" dir="rtl"><h1>هذه الصفحة غير موجودة</h1><p>ربما الرابط قديم. ستجد كل شيء في الصفحة الرئيسية.</p><a class="btn" href="https://ibahaaaldin.github.io/ar/">إلى الصفحة الرئيسية</a></div></main></body>
 </html>
