@@ -24,13 +24,17 @@ Images go in `img/` as WebP files, with one `share-<id>.jpg` (1200 by 630) for e
 
 ## The interactive parts
 
-`app.js` holds the moving headline, the character's eyes, the four tabs in "What I do", the skills you can throw and the restyle panel. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript.
+`app.js` holds the moving headline, the character's eyes, the lamp shop in "What I do", the skills you can throw and the restyle panel. Everything works by keyboard, respects the reduced motion setting, and the page still reads without JavaScript.
 
-The tabs are samples made for this site, not client work, and each one says so: a lamp shop with a lamp in 3D, a padel club's booking system, and that club's phone app, which shares its bookings with the system. The fourth shows the real Hashtags Studio headline from `data/languages.json`.
+The lamp shop is a sample made for this site, not client work, and its caption says so.
 
-Two libraries, both MIT and both in `vendor/`, load only when needed: Matter.js for the skills, and Three.js for the lamp. The lamp's source is `src/lamp.js`; its first line says how to rebuild `vendor/lamp.js`. Skill logos are in `data/skill-icons.json`, from Simple Icons (CC0).
+Two libraries, both MIT and both in `vendor/`, load only when needed: Matter.js for the skills, and Three.js for the lamp. The lamp's source is `src/lamp.js`; its first line says how to rebuild `vendor/lamp.js`.
 
-Every section fills one screen on a laptop. Client logos are in `img/logos/`. A tool's icon goes in `img/icons/` under its repository name (`.webp` or `.svg`). A new tool without one gets its first letter.
+## Skills
+
+`skills` in `data/site.json` is the list I chose. The daily update adds others when a shown public project proves them, by its main language or its `package.json`, and saves them in `data/found.json`. Logos and brand colours are in `data/tech.json`, from Simple Icons (CC0); a skill that isn't in that file is never added by itself.
+
+Every section fills one screen on a laptop. Client logos are in `img/logos/`. A tool's icon goes in `img/icons/` under its repository name (`.webp` or `.svg`). For a new tool without one, the daily update looks for an icon in its repository, and until it has one the site shows its first letter.
 
 ## Fonts
 

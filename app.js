@@ -112,40 +112,14 @@ function portrait(box) {
   setInterval(() => { if (!document.hidden && scrollY < innerHeight) blink(); }, 4200);
 }
 
-/* What I do: tabs with working samples inside. */
-function tabs(list) {
-  const buttons = $$('[role=tab]', list), panels = buttons.map((b) => $(`#${b.getAttribute('aria-controls')}`));
-  function pick(i, focus) {
-    const swap = () => buttons.forEach((b, n) => {
-      b.setAttribute('aria-selected', n === i);
-      b.tabIndex = n === i ? 0 : -1;
-      panels[n].hidden = n !== i;
-    });
-    swap();
-    if (moving()) panels[i].animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    if (focus) buttons[i].focus();
-  }
-  buttons.forEach((b, i) => {
-    b.addEventListener('click', () => pick(i));
-    b.addEventListener('keydown', (e) => {
-      const flip = root.dir === 'rtl' ? -1 : 1;
-      const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: flip, ArrowLeft: -flip }[e.key];
-      const to = e.key === 'Home' ? 0 : e.key === 'End' ? 3 : step && (i + step + buttons.length) % buttons.length;
-      if (to !== undefined) { e.preventDefault(); pick(to, true); }
-    });
-  });
-  panels.forEach((p, n) => { p.hidden = n !== 0; });
-  panels[0].parentElement.dataset.on = '';
-}
-
-/* 1: a shop with a lamp in 3D. */
+/* What I do: a shop with a lamp in 3D. */
 async function shop(box) {
-  const canvas = $('canvas', box), light = $('.light input', box), buy = $('.shop-buy button', box), bag = $('output', box);
+  const canvas = $('canvas', box), light = $('.light input', box), buy = $('.shop-buy button', box), bag = $('output', box), bagIcon = $('.bag', box);
   let lamp = null;
   buy.addEventListener('click', () => {
     bag.textContent = +bag.textContent + 1;
     buy.textContent = buy.dataset.added;
-    if (moving()) bag.animate([{ scale: 1.7 }, { scale: 1 }], { duration: 350, easing: 'cubic-bezier(.3,1.45,.45,1)' });
+    if (moving()) bagIcon.animate([{ scale: 1.35 }, { scale: 1 }], { duration: 350, easing: 'cubic-bezier(.3,1.45,.45,1)' });
   });
   try {
     const three = await import('./vendor/lamp.js');
@@ -171,168 +145,6 @@ async function shop(box) {
     const by = { ArrowLeft: -0.35, ArrowRight: 0.35 }[e.key];
     if (by) { e.preventDefault(); lamp.turn(by); }
   });
-}
-
-/* 2 and 3: one padel club. The platform and the phone app share these bookings. */
-const HOURS = [16, 17, 18, 19, 20, 21, 22], COURTS = [1, 2, 3, 4], PRICE = 200;
-const club = {
-  list: [[1, 17, 2, 0, 1], [1, 20, 1, 1, 0], [2, 16, 1, 2, 1], [2, 19, 2, 3, 1], [3, 18, 1, 4, 0], [3, 20, 2, 5, 1], [4, 17, 1, 6, 1], [4, 21, 2, 7, 0]]
-    .map(([court, hour, long, who, paid], id) => ({ id, court, hour, long, who, paid: Boolean(paid) })),
-  next: 8,
-  free(court, hour, long = 1, but) {
-    return hour + long <= 23 && !this.list.some((b) => b !== but && b.court === court && hour < b.hour + b.long && b.hour < hour + long);
-  },
-  add(b) { const made = { id: this.next++, long: 1, paid: false, ...b }; this.list.push(made); this.tell(); return made; },
-  tell() { document.dispatchEvent(new Event('club')); },
-};
-const clock = (h) => `${h}:00`;
-const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
-
-function platform(box) {
-  const t = JSON.parse(box.dataset.club), board = $('.board', box), info = $('.club-info', box);
-  let chosen = null, fresh = null;
-  const who = (b) => (b.app ? t.you : b.who === undefined ? t.guest : t.people[b.who]);
-  const money = (n) => t.money.replace('#', n.toLocaleString('en'));
-  const place = (b) => `${t.court} ${b.court}, ${clock(b.hour)}`;
-
-  function move(b, court, hour) {
-    if (!COURTS.includes(court) || hour < 16 || !club.free(court, hour, b.long, b)) return false;
-    Object.assign(b, { court, hour });
-    club.tell();
-    return true;
-  }
-  function draw() {
-    const focus = board.contains(document.activeElement) ? document.activeElement.dataset.id : null;
-    if (!club.list.includes(chosen)) chosen = null;
-    const cells = [make('i')].concat(HOURS.map((h) => make('span', { textContent: clock(h) })));
-    COURTS.forEach((c) => {
-      cells.push(make('span', { textContent: `${t.court} ${c}` }));
-      HOURS.forEach((h) => {
-        const slot = make('button', { type: 'button', className: 'slot', disabled: !club.free(c, h), ariaLabel: `${t.book} ${t.court} ${c} ${t.at} ${clock(h)}` });
-        slot.dataset.c = c;
-        slot.dataset.h = h;
-        slot.style.gridArea = `${c + 1}/${h - 14}`;
-        slot.onclick = () => { chosen = fresh = club.add({ court: c, hour: h }); draw(); $(`[data-id="${chosen.id}"]`, board).focus({ preventScroll: true }); };
-        cells.push(slot);
-      });
-    });
-    club.list.forEach((b) => {
-      const el = make('button', { type: 'button', className: `booking${b.paid ? ' paid' : ''}${b.app ? ' app' : ''}${b.id === fresh?.id ? ' new' : ''}`, ariaPressed: b === chosen }, make('b', { textContent: who(b) }), make('small', { textContent: b.paid ? t.paid : t.unpaid }));
-      el.dataset.id = b.id;
-      el.style.gridArea = `${b.court + 1}/${b.hour - 14}/auto/span ${b.long}`;
-      el.setAttribute('aria-label', `${who(b)}, ${place(b)}, ${b.paid ? t.paid : t.unpaid}`);
-      el.onclick = () => { chosen = b; draw(); };
-      el.onkeydown = (e) => {
-        const flip = root.dir === 'rtl' ? -1 : 1;
-        const step = { ArrowLeft: [0, -flip], ArrowRight: [0, flip], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
-        if (step) { e.preventDefault(); chosen = b; move(b, b.court + step[0], b.hour + step[1]); }
-      };
-      el.onpointerdown = (e) => { if (e.pointerType === 'mouse' && e.button === 0) drag(e, el, b); };
-      cells.push(el);
-    });
-    board.replaceChildren(...cells);
-    fresh = null;
-    if (focus) $(`[data-id="${focus}"]`, board)?.focus({ preventScroll: true });
-
-    const hours = club.list.reduce((n, b) => n + b.long, 0);
-    const stats = { bookings: club.list.length, income: money(hours * PRICE), full: `${Math.round(hours / 28 * 100)}%` };
-    for (const [k, v] of Object.entries(stats)) {
-      const el = $(`[data-stat=${k}]`, box);
-      if (el.textContent && el.textContent !== String(v) && moving()) el.animate([{ opacity: 0, transform: 'translateY(.5em)' }, { opacity: 1, transform: 'none' }], 260);
-      el.textContent = v;
-    }
-    if (!chosen) return info.replaceChildren(make('p', { textContent: t.tip }));
-    const now = chosen;
-    const text = make('p', {}, make('b', { textContent: who(now) }), ` ${place(now)}. ${now.app ? t.fromApp : money(now.long * PRICE)}`);
-    const pay = make('button', { type: 'button', textContent: t.pay, onclick: () => { now.paid = true; club.tell(); } });
-    const cancel = make('button', { type: 'button', className: 'quiet', textContent: t.cancel, onclick: () => { club.list = club.list.filter((b) => b !== now); club.tell(); } });
-    info.replaceChildren(text, ...(now.paid ? [] : [pay]), cancel);
-  }
-  function drag(e, el, b) {
-    const box0 = el.getBoundingClientRect(), one = box0.width / b.long;
-    let dx = 0, dy = 0;
-    el.setPointerCapture(e.pointerId);
-    el.onpointermove = (m) => {
-      dx = m.clientX - e.clientX; dy = m.clientY - e.clientY;
-      if (Math.hypot(dx, dy) > 5) { el.classList.add('held'); el.style.transform = `translate(${dx}px,${dy}px)`; }
-    };
-    el.onlostpointercapture = () => {
-      el.onpointermove = null;
-      if (!el.classList.contains('held')) return;
-      el.onclick = null;
-      const x = root.dir === 'rtl' ? box0.right + dx - one / 2 : box0.left + dx + one / 2;
-      const slot = document.elementsFromPoint(x, box0.top + dy + box0.height / 2).find((o) => o.matches('.slot'));
-      chosen = b;
-      if (slot && move(b, +slot.dataset.c, +slot.dataset.h)) return;
-      if (!moving()) return draw();
-      el.animate([{ transform: el.style.transform }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(draw, draw);
-      el.style.transform = '';
-    };
-  }
-  document.addEventListener('club', () => { const last = club.list.at(-1); if (last?.app && !last.seen) { last.seen = true; chosen = fresh = last; } draw(); });
-  draw();
-}
-
-function phone(box) {
-  const t = JSON.parse(box.dataset.phone), page = $('.phone-page', box), names = JSON.parse($('[data-club]').dataset.club);
-  let court = 2, hour = null, busy = false;
-  const show = () => { if (moving()) page.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
-  function choose() {
-    const free = HOURS.filter((h) => club.free(court, h));
-    if (!free.includes(hour)) hour = free.includes(18) ? 18 : free[0] ?? null;
-    const focus = page.contains(document.activeElement) ? document.activeElement.dataset.k : null;
-    const pick = (label, items) => make('div', { role: 'group', ariaLabel: label }, make('p', { textContent: label }), make('div', { className: 'chips' }, ...items));
-    const chip = (key, text, on, off, act) => { const el = make('button', { type: 'button', textContent: text, ariaPressed: on, disabled: off, onclick: act }); el.dataset.k = key; if (off) el.ariaLabel = `${text}, ${t.taken}`; return el; };
-    const book = make('button', { type: 'button', className: 'book', textContent: hour ? t.book : t.full, disabled: !hour, onclick: async () => {
-      if (busy) return;
-      busy = true;
-      book.textContent = t.booking;
-      book.classList.add('busy');
-      await wait(moving() ? 850 : 0);
-      busy = false;
-      const made = { court, hour, paid: true, app: true };
-      page.dataset.done = '';
-      club.add(made);
-      done(made);
-    } });
-    page.replaceChildren(
-      pick(t.pickCourt, COURTS.map((c) => chip(`c${c}`, c, c === court, false, () => { court = c; choose(); }))),
-      pick(t.pickTime, HOURS.map((h) => chip(`h${h}`, clock(h), h === hour, !free.includes(h), () => { hour = h; choose(); }))), book);
-    if (focus) $(`[data-k="${focus}"]`, page)?.focus({ preventScroll: true });
-  }
-  function done(b) {
-    page.replaceChildren(
-      make('div', { className: 'ticket', role: 'status' }, make('p', { textContent: t.done }), make('b', { textContent: clock(b.hour) }), make('p', { textContent: `${names.court} ${b.court}` })),
-      make('button', { type: 'button', className: 'book', textContent: t.see, onclick: () => $('#tab-1').click() }),
-      make('button', { type: 'button', className: 'quiet', textContent: t.again, onclick: () => { delete page.dataset.done; choose(); show(); } }));
-    show();
-    $('.book', page).focus({ preventScroll: true });
-  }
-  document.addEventListener('club', () => { if (!('done' in page.dataset) && !busy) choose(); });
-  choose();
-}
-
-/* 4: one headline, 75 languages. */
-function tongues(box) {
-  const line = $('p', box), buttons = $$('button', box);
-  let mine = false, seen = false;
-  function say(b) {
-    buttons.forEach((o) => o.setAttribute('aria-pressed', o === b));
-    line.lang = b.dataset.l;
-    line.dir = b.dataset.d;
-    $$('b', line).forEach((el, i) => {
-      el.textContent = i ? b.dataset.z : b.dataset.a;
-      if (moving()) el.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 70, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
-    });
-  }
-  buttons.forEach((b) => b.addEventListener('click', () => { mine = true; say(b); }));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.5 }).observe(box);
-  // Changes by itself until someone picks a language.
-  setInterval(() => {
-    if (mine || !seen || !moving() || document.hidden) return;
-    const now = buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
-    say(buttons[(now + 7) % buttons.length]);
-  }, 1700);
 }
 
 /* Skills: pieces with weight that can be picked up and thrown. */
@@ -459,15 +271,11 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   await wait(1400);
   b.replaceChildren(...was);
 }));
-$$('.case-picture video, [data-play]').forEach((v) => new IntersectionObserver(([e]) => {
+$$('.case-picture video').forEach((v) => new IntersectionObserver(([e]) => {
   if (e.isIntersecting && moving()) v.play().catch(() => {}); else v.pause();
 }, { threshold: 0.2 }).observe(v));
 
-$$('[role=tablist]').forEach(tabs);
 $$('[data-shop]').forEach((b) => once(b, shop, 0.15));
-$$('[data-club]').forEach(platform);
-$$('[data-phone]').forEach(phone);
-$$('[data-tongues]').forEach(tongues);
 $$('.portrait').forEach(portrait);
 $$('[data-throw]').forEach((l) => once(l, (el) => skills(el).catch(() => {}), 0.2));
 restyle($('#look'));

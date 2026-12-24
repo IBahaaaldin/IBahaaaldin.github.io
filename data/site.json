@@ -35,11 +35,11 @@
       "services": [
         [
           "Websites",
-          "Fast company sites in English, Arabic or more languages, with an admin panel you can use yourself."
+          "Fast, in English and Arabic, with an admin panel you can use yourself."
         ],
         [
           "Platforms",
-          "Marketplaces and booking systems with accounts, payments, chat and dashboards."
+          "Marketplaces and booking systems with accounts, payments and chat."
         ],
         [
           "Mobile apps",
@@ -47,7 +47,7 @@
         ],
         [
           "AI features",
-          "Assistants, automatic translation and checks, added to a product you already have."
+          "Assistants, translation and checks inside a product you already have."
         ]
       ],
       "aboutHeading": "My story",
@@ -118,7 +118,6 @@
         "title": "One client trusted me with two projects",
         "body": "I built Hashtags Studio and Designers Puzzle for the same client. Both are online today."
       },
-      "tryIt": "I made these. Try them.",
       "skillsHint": "Pick one up and throw it.",
       "copied": "Copied",
       "restyle": {
@@ -138,71 +137,24 @@
         "motion": "Motion",
         "reset": "Put it back"
       },
-      "shows": {
-        "site": "A sample lamp shop. Turn the lamp, change its colour, switch it on.",
-        "platform": "A sample padel club. Press a free hour to book it, or drag a booking.",
-        "app": "The same club's app. Book a court here and it appears in Platforms.",
-        "ai": "The Hashtags Studio headline in all 75 languages. Pick one.",
-        "pick": "Choose a language",
-        "shop": {
-          "name": "Qamar",
-          "bag": "Bag",
-          "title": "A lamp for late nights",
-          "body": "Powder-coated steel with a brass neck.",
-          "price": "AED 420",
-          "add": "Add to bag",
-          "added": "In your bag",
-          "light": "Light",
-          "colour": "Colour",
-          "colours": [
-            "Terracotta",
-            "Sand",
-            "Olive",
-            "Black"
-          ],
-          "lamp": "A desk lamp in 3D. Use the arrow keys to turn it."
-        },
-        "club": {
-          "name": "Rally",
-          "today": "Tonight",
-          "bookings": "Bookings",
-          "income": "Income",
-          "full": "Full",
-          "court": "Court",
-          "paid": "Paid",
-          "unpaid": "Not paid",
-          "pay": "Mark as paid",
-          "cancel": "Cancel booking",
-          "tip": "Pick a booking to see it here.",
-          "book": "Book",
-          "at": "at",
-          "guest": "Walk-in",
-          "you": "You",
-          "fromApp": "Booked in the app",
-          "people": [
-            "Omar",
-            "Sara",
-            "Khalid",
-            "Layla",
-            "Yousef",
-            "Maya",
-            "Nora",
-            "Hamad"
-          ],
-          "money": "AED #"
-        },
-        "phone": {
-          "title": "Padel tonight",
-          "pickCourt": "Court",
-          "pickTime": "Time",
-          "book": "Book for AED 200",
-          "booking": "Booking",
-          "done": "See you at",
-          "see": "See it in Platforms",
-          "again": "Book another",
-          "taken": "taken",
-          "full": "Court full tonight"
-        }
+      "shop": {
+        "hint": "A sample shop I made. Turn the lamp, pick a colour, switch it on.",
+        "name": "Qamar",
+        "bag": "Bag",
+        "title": "A lamp for late nights",
+        "body": "Powder-coated steel with a brass neck.",
+        "price": "AED 420",
+        "add": "Add to bag",
+        "added": "In your bag",
+        "light": "Light",
+        "colour": "Colour",
+        "colours": [
+          "Terracotta",
+          "Sand",
+          "Olive",
+          "Black"
+        ],
+        "lamp": "A desk lamp in 3D. Use the arrow keys to turn it."
       }
     },
     "ar": {
@@ -230,11 +182,11 @@
       "services": [
         [
           "المواقع",
-          "مواقع سريعة للشركات بالعربية والإنجليزية أو بلغات أكثر، مع لوحة تحكم تديرها بنفسك."
+          "سريعة، بالعربية والإنجليزية، مع لوحة تحكم تديرها بنفسك."
         ],
         [
           "المنصات",
-          "أسواق إلكترونية وأنظمة حجز فيها حسابات ودفع ومحادثة ولوحات تحكم."
+          "أسواق إلكترونية وأنظمة حجز فيها حسابات ودفع ومحادثة."
         ],
         [
           "تطبيقات الجوال",
@@ -242,7 +194,7 @@
         ],
         [
           "مزايا الذكاء الاصطناعي",
-          "مساعد ذكي وترجمة تلقائية وفحص آلي، تضاف إلى منتجك الحالي."
+          "مساعد ذكي وترجمة وفحص آلي داخل منتجك الحالي."
         ]
       ],
       "aboutHeading": "قصتي",
@@ -313,7 +265,6 @@
         "title": "عميل واحد وثق بي في مشروعين",
         "body": "بنيت هاشتاغز ستوديو وديزاينرز بازل للعميل نفسه، والموقعان متاحان الآن على الإنترنت."
       },
-      "tryIt": "هذه من تصميمي. جرّبها بنفسك.",
       "skillsHint": "أمسك واحدة وارمها.",
       "copied": "تم النسخ",
       "restyle": {
@@ -333,71 +284,24 @@
         "motion": "الحركة",
         "reset": "أعده كما كان"
       },
-      "shows": {
-        "site": "متجر مصابيح تجريبي. أدر المصباح وغيّر لونه وأضئه.",
-        "platform": "نادي بادل تجريبي. اضغط ساعة فارغة لحجزها أو اسحب حجزًا لنقله.",
-        "app": "تطبيق النادي نفسه. احجز ملعبًا هنا وسيظهر في المنصات.",
-        "ai": "عنوان هاشتاغز ستوديو بلغاته الـ75. اختر لغة.",
-        "pick": "اختر لغة",
-        "shop": {
-          "name": "قمر",
-          "bag": "السلة",
-          "title": "مصباح لليالي الطويلة",
-          "body": "فولاذ مطلي وعنق من النحاس.",
-          "price": "420 درهمًا",
-          "add": "أضف إلى السلة",
-          "added": "في سلتك",
-          "light": "الإضاءة",
-          "colour": "اللون",
-          "colours": [
-            "طيني",
-            "رملي",
-            "زيتوني",
-            "أسود"
-          ],
-          "lamp": "مصباح مكتب ثلاثي الأبعاد. استخدم الأسهم لتديره."
-        },
-        "club": {
-          "name": "رالي",
-          "today": "الليلة",
-          "bookings": "الحجوزات",
-          "income": "الدخل",
-          "full": "الإشغال",
-          "court": "ملعب",
-          "paid": "مدفوع",
-          "unpaid": "لم يُدفع",
-          "pay": "تأكيد الدفع",
-          "cancel": "إلغاء الحجز",
-          "tip": "اختر حجزًا لترى تفاصيله هنا.",
-          "book": "احجز",
-          "at": "الساعة",
-          "guest": "زائر",
-          "you": "أنت",
-          "fromApp": "حجز من التطبيق",
-          "people": [
-            "عمر",
-            "سارة",
-            "خالد",
-            "ليلى",
-            "يوسف",
-            "مايا",
-            "نورة",
-            "حمد"
-          ],
-          "money": "# درهم"
-        },
-        "phone": {
-          "title": "بادل الليلة",
-          "pickCourt": "الملعب",
-          "pickTime": "الوقت",
-          "book": "احجز مقابل 200 درهم",
-          "booking": "جارٍ الحجز",
-          "done": "نراك الساعة",
-          "see": "شاهده في المنصات",
-          "again": "احجز مرة أخرى",
-          "taken": "محجوز",
-          "full": "الملعب محجوز بالكامل الليلة"
-        }
+      "shop": {
+        "hint": "متجر تجريبي من تصميمي. أدر المصباح واختر لونه وأضئه.",
+        "name": "قمر",
+        "bag": "السلة",
+        "title": "مصباح لليالي الطويلة",
+        "body": "فولاذ مطلي وعنق من النحاس.",
+        "price": "420 درهمًا",
+        "add": "أضف إلى السلة",
+        "added": "في سلتك",
+        "light": "الإضاءة",
+        "colour": "اللون",
+        "colours": [
+          "طيني",
+          "رملي",
+          "زيتوني",
+          "أسود"
+        ],
+        "lamp": "مصباح مكتب ثلاثي الأبعاد. استخدم الأسهم لتديره."
       }
     }
   },
@@ -406,15 +310,23 @@
     "TypeScript",
     "Python",
     "Java",
-    "SQL",
     "PHP",
+    "HTML",
+    "CSS",
     "React",
     "Next.js",
+    "Tailwind CSS",
     "Node.js",
+    "Express",
+    "FastAPI",
     "React Native",
+    "Expo",
     "MySQL",
     "PostgreSQL",
+    "Prisma",
+    "Three.js",
     "Stripe",
+    "GitHub",
     "Claude API",
     "Claude Code"
   ],

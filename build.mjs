@@ -6,8 +6,10 @@ const root = new URL('./', import.meta.url);
 const d = JSON.parse(readFileSync(new URL('data/site.json', root), 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const github = JSON.parse(readFileSync(new URL('data/github.json', root), 'utf8'));
-const languages = JSON.parse(readFileSync(new URL('data/languages.json', root), 'utf8'));
-const logos = JSON.parse(readFileSync(new URL('data/skill-icons.json', root), 'utf8'));
+const read = (name) => JSON.parse(readFileSync(new URL(`data/${name}.json`, root), 'utf8'));
+const tech = read('tech');
+// The skills in site.json, then any that update.mjs found in the public projects.
+const skills = [...new Set([...d.skills, ...read('found')])].slice(0, 28);
 const shown = d.projects.filter((p) => p.show);
 
 // Width and height from a WebP header, so images never shift the page.
@@ -22,10 +24,16 @@ function size(name) {
   return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1];
 }
 
-// A skill's logo: a path, or a path and its own viewBox. A skill without one shows its name only.
-const logo = (s) => {
-  const [path, box = '0 0 24 24'] = [logos[s]].flat();
-  return path ? `<svg viewBox="${box}" aria-hidden="true"><path d="${path}"/></svg>` : '';
+// A skill in its own brand colour, with black or white text, whichever reads better.
+const light = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const skill = (name) => {
+  const t = tech[name];
+  if (!t) return `<li>${esc(name)}</li>`;
+  const l = light(t.colour);
+  return `<li style="--c:${t.colour};--on:${(l + 0.05) / 0.057 > 1.05 / (l + 0.05) ? 'var(--ink)' : '#fff'}"><svg viewBox="${t.box ?? '0 0 24 24'}" aria-hidden="true"><path d="${t.path}"/></svg>${esc(name)}</li>`;
 };
 
 // Everything the pages of one language share. `path` is the page's address inside that language.
@@ -48,37 +56,15 @@ function restyle(t) {
 </form>`;
 }
 
-// "What I do": four working samples in tabs. app.js brings them to life.
+// "What I do": a small shop that works. app.js puts the 3D lamp in it.
 const LAMPS = ['#c8492c', '#e4d3b2', '#56653a', '#1c1c20'];
-function siteShow({ img, t }) {
-  const s = t.shows.shop;
-  return `<div class="browser shop" data-shop>${img('lamp', '')}<canvas tabindex="0" role="img" aria-label="${esc(s.lamp)}"></canvas>
-        <p class="shop-bar"><b>${esc(s.name)}</b><span>${esc(s.bag)} <output>0</output></span></p>
+function shop({ img, t }) {
+  const s = t.shop;
+  return `<div class="shop" data-shop>${img('lamp', '')}<canvas tabindex="0" role="img" aria-label="${esc(s.lamp)}"></canvas>
+        <p class="shop-bar"><b>${esc(s.name)}</b><span class="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm3.500 3V6.500a3.500 3.500 0 0 1 7 0V11"/></svg><span class="sr">${esc(s.bag)}</span><output>0</output></span></p>
         <div class="shop-text"><p class="shop-title">${esc(s.title)}</p><p>${esc(s.body)}</p>
           <div class="shop-pick"><fieldset><legend class="sr">${esc(s.colour)}</legend>${LAMPS.map((c, i) => `<label style="--c:${c}"><input type="radio" name="lamp" value="${i}"${i ? '' : ' checked'}><span class="sr">${esc(s.colours[i])}</span></label>`).join('')}</fieldset><label class="light">${esc(s.light)}<input type="checkbox" role="switch"></label></div>
           <div class="shop-buy"><button type="button" data-added="${esc(s.added)}">${esc(s.add)}</button><b>${esc(s.price)}</b></div></div></div>`;
-}
-
-function platformShow({ t }) {
-  const c = t.shows.club;
-  return `<div class="browser club" data-club="${esc(JSON.stringify(c))}">
-        <div class="club-bar"><p><b>${esc(c.name)}</b> ${esc(c.today)}</p><dl>${['bookings', 'income', 'full'].map((s) => `<div><dt>${esc(c[s])}</dt><dd data-stat="${s}"></dd></div>`).join('')}</dl></div>
-        <div class="board-box"><div class="board"></div></div>
-        <div class="club-info" aria-live="polite"></div></div>`;
-}
-
-function appShow({ img, t }) {
-  const p = t.shows.phone;
-  return `<div class="browser court" data-phone="${esc(JSON.stringify(p))}">${img('court', '')}<p class="court-name" aria-hidden="true">${esc(t.shows.club.name)}</p>
-        <div class="phone-box"><div class="phone-top">${img('court', '')}<b>${esc(p.title)}</b></div><div class="phone-page"></div></div></div>`;
-}
-
-function aiShow({ lang, t }) {
-  const name = (l) => new Intl.DisplayNames([lang], { type: 'language' }).of(l);
-  const rtl = ['ar', 'fa', 'he', 'ps', 'ur'];
-  const first = languages.find(([l]) => l === lang);
-  return `<div class="tongues" data-tongues><p lang="${lang}" dir="${rtl.includes(lang) ? 'rtl' : 'ltr'}"><b>${esc(first[1])}</b> <b>${esc(first[2])}</b></p>
-        <div role="group" aria-label="${esc(t.shows.pick)}" dir="ltr">${languages.map(([l, a, z]) => `<button type="button" title="${esc(name(l))}" aria-label="${esc(name(l))}" aria-pressed="${l === lang}" data-l="${l}" data-d="${rtl.includes(l) ? 'rtl' : 'ltr'}" data-a="${esc(a)}" data-z="${esc(z)}">${l.slice(0, 2)}</button>`).join('')}</div></div>`;
 }
 
 // The character's eyes, drawn over the picture so they can follow the pointer.
@@ -170,7 +156,7 @@ function homePage(lang) {
     const own = d.github.text[r.repo];
     const text = own?.[lang] ? esc(own[lang]) : `<span lang="en" dir="ltr">${esc(own?.en ?? r.description)}</span>`;
     const name = own?.name ?? r.repo.replace(/[-_]+/g, ' ').trim();
-    const file = ['webp', 'svg'].map((x) => `img/icons/${r.repo}.${x}`).find((f) => existsSync(new URL(f, root)));
+    const file = ['webp', 'svg', 'png'].map((x) => `img/icons/${r.repo}.${x}`).find((f) => existsSync(new URL(f, root)));
     const icon = file ? `<img src="${base}${file}" width="256" height="256" alt="" loading="lazy">` : `<i aria-hidden="true">${esc(name[0].toUpperCase())}</i>`;
     return `
       <li><a href="${r.url}">${icon}<bdi>${esc(name)}</bdi></a><p>${text}</p></li>`;
@@ -199,11 +185,8 @@ function homePage(lang) {
 <main id="main">
 <section class="services view" id="services" aria-labelledby="h-services">
   <div class="wrap show">
-    <div class="show-head"><h2 id="h-services">${esc(t.servicesHeading)}</h2><p>${esc(t.tryIt)}</p></div>
-    <div class="tabs" role="tablist" aria-labelledby="h-services">${t.services.map(([n], i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(n)}</button>`).join('')}</div>
-    <div class="panels">${[siteShow, platformShow, appShow, aiShow].map((show, i) => `
-      <div class="panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"><h3>${esc(t.services[i][0])}</h3><p class="say">${esc(t.services[i][1])}</p>${show(k)}<p class="hint">${esc([t.shows.site, t.shows.platform, t.shows.app, t.shows.ai][i])}</p></div>`).join('')}
-    </div>
+    <div class="offer"><h2 id="h-services">${esc(t.servicesHeading)}</h2><ul>${t.services.map(([n, s]) => `<li><h3>${esc(n)}</h3><p>${esc(s)}</p></li>`).join('')}</ul></div>
+    <div class="sample">${shop(k)}<p>${esc(t.shop.hint)}</p></div>
   </div>
 </section>
 <section class="process view" id="process" aria-labelledby="h-process">
@@ -216,7 +199,7 @@ function homePage(lang) {
   <div class="wrap">
     <h2 id="h-about">${esc(t.aboutHeading)}</h2>
     <dl class="years">${t.story.map(([y, b]) => `<div><dt>${esc(y)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${d.skills.map((s) => `<li>${logo(s)}${esc(s)}</li>`).join('')}</ul></div>
+    <div class="skills"><h3>${esc(t.skillsLabel)}</h3><p>${esc(t.skillsHint)}</p><p class="speaks"><b>${esc(t.languagesLabel)}</b> ${esc(t.languages)}</p><ul data-throw="${base}vendor/matter.min.js" dir="ltr">${skills.map(skill).join('')}</ul></div>
   </div>
 </section>
 <section class="work view" id="work" aria-labelledby="h-work">
