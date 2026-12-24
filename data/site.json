@@ -178,21 +178,53 @@
         "to": "Deliver to",
         "place": "Dubai Marina",
         "title": "Hungry?",
-        "cats": ["Popular", "Bowls", "Mains", "Sweet"],
+        "cats": [
+          "Popular",
+          "Bowls",
+          "Mains",
+          "Sweet"
+        ],
         "dishes": [
-          ["Salmon poke", "Salmon, avocado, edamame and radish on warm rice."],
-          ["Grilled chicken", "With hummus, tabbouleh, pickles and lemon."],
-          ["Burrata pasta", "Slow tomato sauce, fresh basil and a whole burrata."],
-          ["Acai bowl", "Strawberry, banana, blueberry and crunchy granola."],
-          ["Falafel bowl", "Crisp falafel, chickpeas, cabbage and tahini."],
-          ["Green curry", "Prawns, coconut, lime and red chilli."],
-          ["Margherita", "Baked hot with mozzarella and basil."],
-          ["Kunafa", "Golden and crisp, with syrup and pistachio."]
+          [
+            "Salmon poke",
+            "Salmon, avocado, edamame and radish on warm rice."
+          ],
+          [
+            "Grilled chicken",
+            "With hummus, tabbouleh, pickles and lemon."
+          ],
+          [
+            "Burrata pasta",
+            "Slow tomato sauce, fresh basil and a whole burrata."
+          ],
+          [
+            "Acai bowl",
+            "Strawberry, banana, blueberry and crunchy granola."
+          ],
+          [
+            "Falafel bowl",
+            "Crisp falafel, chickpeas, cabbage and tahini."
+          ],
+          [
+            "Green curry",
+            "Prawns, coconut, lime and red chilli."
+          ],
+          [
+            "Margherita",
+            "Baked hot with mozzarella and basil."
+          ],
+          [
+            "Kunafa",
+            "Golden and crisp, with syrup and pistachio."
+          ]
         ],
         "currency": "AED {n}",
         "min": "{n} min",
         "kcal": "{n} kcal",
-        "sizes": ["Regular", "Large"],
+        "sizes": [
+          "Regular",
+          "Large"
+        ],
         "size": "Size",
         "add": "Add",
         "more": "One more",
@@ -205,12 +237,20 @@
         "delivery": "Delivery",
         "total": "Total",
         "order": "Place order",
-        "steps": ["Preparing", "On the way", "Delivered"],
+        "steps": [
+          "Preparing",
+          "On the way",
+          "Delivered"
+        ],
         "arrives": "Arrives in",
         "enjoy": "Enjoy your meal",
         "again": "Order again",
         "map": "Map with the rider on the way",
-        "screens": ["Menu", "Dish", "Bag"]
+        "screens": [
+          "Menu",
+          "Dish",
+          "Bag"
+        ]
       },
       "doodle": {
         "hint": "Draw something: a cat, a house, a bicycle",
@@ -222,7 +262,53 @@
         "note": "This small AI learned from Google’s Quick, Draw! drawings. It knows 44 things and runs on your device.",
         "draw": "Draw one for me",
         "clear": "Clear",
-        "things": ["Cat", "Dog", "Rabbit", "Fish", "Bird", "Butterfly", "Snail", "Octopus", "Camel", "House", "Palm tree", "Tree", "Flower", "Cactus", "Mushroom", "Sun", "Moon", "Star", "Cloud", "Rainbow", "Lightning", "Car", "Bicycle", "Airplane", "Sailing boat", "Umbrella", "Cup", "Pizza", "Ice cream", "Apple", "Banana", "Key", "Glasses", "Clock", "Smiley face", "Hand", "T-shirt", "Guitar", "Light bulb", "Crown", "Snowman", "Envelope", "Burger", "Sword", "A scribble"]
+        "things": [
+          "Cat",
+          "Dog",
+          "Rabbit",
+          "Fish",
+          "Bird",
+          "Butterfly",
+          "Snail",
+          "Octopus",
+          "Camel",
+          "House",
+          "Palm tree",
+          "Tree",
+          "Flower",
+          "Cactus",
+          "Mushroom",
+          "Sun",
+          "Moon",
+          "Star",
+          "Cloud",
+          "Rainbow",
+          "Lightning",
+          "Car",
+          "Bicycle",
+          "Airplane",
+          "Sailing boat",
+          "Umbrella",
+          "Cup",
+          "Pizza",
+          "Ice cream",
+          "Apple",
+          "Banana",
+          "Key",
+          "Glasses",
+          "Clock",
+          "Smiley face",
+          "Hand",
+          "T-shirt",
+          "Guitar",
+          "Light bulb",
+          "Crown",
+          "Snowman",
+          "Envelope",
+          "Burger",
+          "Sword",
+          "A scribble"
+        ]
       }
     },
     "ar": {
@@ -393,21 +479,53 @@
         "to": "التوصيل إلى",
         "place": "دبي مارينا",
         "title": "جائع؟",
-        "cats": ["الأشهر", "أطباق", "رئيسي", "حلو"],
+        "cats": [
+          "الأشهر",
+          "أطباق",
+          "رئيسي",
+          "حلو"
+        ],
         "dishes": [
-          ["بوكي السلمون", "سلمون وأفوكادو وإدامامي وفجل على أرز دافئ."],
-          ["دجاج مشوي", "مع حمص وتبولة ومخلل وليمون."],
-          ["باستا البوراتا", "صلصة طماطم وريحان طازج وبوراتا كاملة."],
-          ["وعاء الآساي", "فراولة وموز وتوت أزرق وغرانولا مقرمشة."],
-          ["وعاء الفلافل", "فلافل مقرمشة وحمص وملفوف وطحينة."],
-          ["كاري أخضر", "روبيان وجوز هند وليمون وفلفل أحمر."],
-          ["مارغريتا", "تُخبز ساخنة مع الموزاريلا والريحان."],
-          ["كنافة", "ذهبية مقرمشة مع القطر والفستق."]
+          [
+            "بوكي السلمون",
+            "سلمون وأفوكادو وإدامامي وفجل على أرز دافئ."
+          ],
+          [
+            "دجاج مشوي",
+            "مع حمص وتبولة ومخلل وليمون."
+          ],
+          [
+            "باستا البوراتا",
+            "صلصة طماطم وريحان طازج وبوراتا كاملة."
+          ],
+          [
+            "وعاء الآساي",
+            "فراولة وموز وتوت أزرق وغرانولا مقرمشة."
+          ],
+          [
+            "وعاء الفلافل",
+            "فلافل مقرمشة وحمص وملفوف وطحينة."
+          ],
+          [
+            "كاري أخضر",
+            "روبيان وجوز هند وليمون وفلفل أحمر."
+          ],
+          [
+            "مارغريتا",
+            "تُخبز ساخنة مع الموزاريلا والريحان."
+          ],
+          [
+            "كنافة",
+            "ذهبية مقرمشة مع القطر والفستق."
+          ]
         ],
         "currency": "{n} د.إ",
         "min": "{n} دقيقة",
         "kcal": "{n} سعرة",
-        "sizes": ["عادي", "كبير"],
+        "sizes": [
+          "عادي",
+          "كبير"
+        ],
         "size": "الحجم",
         "add": "أضف",
         "more": "زيادة واحد",
@@ -420,12 +538,20 @@
         "delivery": "التوصيل",
         "total": "المجموع",
         "order": "أكّد الطلب",
-        "steps": ["قيد التحضير", "في الطريق", "تم التوصيل"],
+        "steps": [
+          "قيد التحضير",
+          "في الطريق",
+          "تم التوصيل"
+        ],
         "arrives": "يصل خلال",
         "enjoy": "بالهناء والشفاء",
         "again": "اطلب من جديد",
         "map": "خريطة والسائق في الطريق",
-        "screens": ["القائمة", "الطبق", "السلة"]
+        "screens": [
+          "القائمة",
+          "الطبق",
+          "السلة"
+        ]
       },
       "doodle": {
         "hint": "ارسم شيئًا: قطة أو بيتًا أو دراجة",
@@ -437,7 +563,53 @@
         "note": "تعلّم هذا النموذج الصغير من رسومات ⁦Quick, Draw!⁩ من Google. يعرف 44 شيئًا ويعمل على جهازك.",
         "draw": "ارسم لي شيئًا",
         "clear": "امسح",
-        "things": ["قطة", "كلب", "أرنب", "سمكة", "عصفور", "فراشة", "حلزون", "أخطبوط", "جمل", "بيت", "نخلة", "شجرة", "زهرة", "صبار", "فطر", "شمس", "قمر", "نجمة", "غيمة", "قوس قزح", "برق", "سيارة", "دراجة", "طائرة", "مركب شراعي", "مظلة", "كوب", "بيتزا", "مثلجات", "تفاحة", "موزة", "مفتاح", "نظارة", "ساعة", "وجه مبتسم", "يد", "قميص", "غيتار", "مصباح", "تاج", "رجل ثلج", "ظرف", "برغر", "سيف", "خربشة"]
+        "things": [
+          "قطة",
+          "كلب",
+          "أرنب",
+          "سمكة",
+          "عصفور",
+          "فراشة",
+          "حلزون",
+          "أخطبوط",
+          "جمل",
+          "بيت",
+          "نخلة",
+          "شجرة",
+          "زهرة",
+          "صبار",
+          "فطر",
+          "شمس",
+          "قمر",
+          "نجمة",
+          "غيمة",
+          "قوس قزح",
+          "برق",
+          "سيارة",
+          "دراجة",
+          "طائرة",
+          "مركب شراعي",
+          "مظلة",
+          "كوب",
+          "بيتزا",
+          "مثلجات",
+          "تفاحة",
+          "موزة",
+          "مفتاح",
+          "نظارة",
+          "ساعة",
+          "وجه مبتسم",
+          "يد",
+          "قميص",
+          "غيتار",
+          "مصباح",
+          "تاج",
+          "رجل ثلج",
+          "ظرف",
+          "برغر",
+          "سيف",
+          "خربشة"
+        ]
       }
     }
   },
