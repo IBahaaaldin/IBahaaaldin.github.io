@@ -386,7 +386,10 @@ html:not(.js) .panel{margin-bottom:3rem}
 .case-top .btn{margin-top:1.75rem;background:var(--fg);border-color:var(--fg);color:var(--room)}
 .case-top dl div{padding-block:.8rem;border-top:1px solid var(--line)}
 .case-top dt{font-weight:600}
-.case-picture img,.case-picture video{view-transition-name:picture;display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:calc(1rem*var(--r));box-shadow:0 1.5rem 4rem #0003;background:#fff}
+.case-picture div{view-transition-name:picture;aspect-ratio:16/9;border-radius:calc(1rem*var(--r));box-shadow:0 1.5rem 4rem #0003;overflow:hidden}
+.case-picture :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
+.case-picture img{animation:near 14s cubic-bezier(.2,.6,.3,1) both}
+@keyframes near{from{transform:scale(1.1)}}
 .telling{display:grid;grid-template-columns:1fr 1.6fr;gap:1.25rem 4rem;padding-top:5rem}
 .telling h2{font-size:clamp(1.7rem,3vw,2.3rem)}
 .telling>p{font-size:1.2rem;max-width:42rem}
@@ -395,11 +398,9 @@ html:not(.js) .panel{margin-bottom:3rem}
 .telling dt{font:600 1.25rem/1.3 var(--display)}
 .telling dd{margin-top:.25rem;color:var(--soft)}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;padding-top:5rem}
-.gallery img{width:100%;border-radius:calc(.9rem*var(--r));outline:1px solid var(--rule);outline-offset:-1px}
+.gallery img{width:100%;height:auto;border-radius:calc(.9rem*var(--r));outline:1px solid var(--rule);outline-offset:-1px}
 .gallery figcaption{margin-top:.75rem;color:var(--soft)}
-.gallery .phone{grid-column:1/-1}
-.gallery .phone div{display:flex;justify-content:center;gap:2rem;padding:3rem 1.25rem 0;height:34rem;overflow:hidden;background:var(--accent);border-radius:calc(1rem*var(--r))}
-.gallery .phone img{width:min(46%,290px);height:auto;align-self:start;border-radius:2.2rem;outline:7px solid var(--ink);outline-offset:0}
+.gallery>p{grid-column:1/-1;color:var(--soft)}
 .next{display:block;margin-top:6rem;background:var(--room);color:var(--fg);text-decoration:none}
 .next .wrap{display:block;padding-block:3.5rem}
 .next small{display:block;font-size:1.05rem}
@@ -457,14 +458,10 @@ footer p{font-size:1.15rem;margin-top:1rem;font-weight:400}
       .process li{animation:step both;animation-timeline:view(block);animation-range:entry 0% entry 100%}
       .process li:nth-child(even){animation-name:step2}
     }
-    .gallery .phone img{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .gallery .phone img+img{animation-name:lift2}
   }
 }
 @keyframes step{from{transform:translateY(90px)}}
 @keyframes step2{from{transform:translateY(190px)}}
-@keyframes lift{from{transform:translateY(130px)}}
-@keyframes lift2{from{transform:translateY(260px)}}
 
 /* Tablets, and phones on their side. Sections are as tall as what is in them. */
 @media (max-width:1000px),(max-width:1100px) and (orientation:portrait){
@@ -529,8 +526,6 @@ footer p{font-size:1.15rem;margin-top:1rem;font-weight:400}
   .case-top{gap:2rem;padding-block:2rem 2.5rem}
   .case{background:linear-gradient(var(--room) calc(100% - 5rem),var(--bg) 0)}
   .telling,.gallery{padding-top:3.5rem}
-  .gallery .phone div{gap:1rem;height:24rem;padding-top:2rem}
-  .gallery .phone img{border-radius:1.5rem;outline-width:4px}
   .next{margin-top:4rem}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-.75rem)}}

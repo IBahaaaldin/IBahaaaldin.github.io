@@ -251,7 +251,7 @@ function projectPage(lang, p, next) {
   const w = t.project;
   const site = p.url.replace('https://', '');
   const picture = p.video
-    ? `<video controls muted loop playsinline preload="none" poster="${base}img/${p.image}.webp" width="1120" height="700" aria-label="${esc(w.video)}"><source src="${base}img/${p.video}.mp4" type="video/mp4"></video>`
+    ? `<video controls muted loop playsinline preload="none" poster="${base}img/${p.image}.webp" width="1280" height="720" aria-label="${esc(x.alt)}"><source src="${base}img/${p.video}.mp4" type="video/mp4"></video>`
     : img(p.image, x.alt, 'fetchpriority="high"');
   return layout(k, { title: `${x.name} | ${t.name}`, description: x.summary, share: `share-${p.id}.jpg`, body: `<header class="case ${p.theme}">
   <div class="wrap case-top">
@@ -262,15 +262,12 @@ function projectPage(lang, p, next) {
     </div>
     <dl><div><dt>${esc(w.role)}</dt><dd>${esc(x.role)}</dd></div><div><dt>${esc(w.year)}</dt><dd>${esc(p.year)}</dd></div><div><dt>${esc(w.tech)}</dt><dd><bdi>${esc(p.tech)}</bdi></dd></div></dl>
   </div>
-  <div class="wrap case-picture">${picture}</div>
+  <div class="wrap case-picture"><div>${picture}</div></div>
 </header>
 <main id="main">
 <section class="wrap telling"><h2>${esc(w.problem)}</h2><p>${esc(x.problem)}</p></section>
 <section class="wrap telling"><h2>${esc(w.built)}</h2><dl>${x.built.map(([n, b]) => `<div><dt>${esc(n)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
-<section class="gallery wrap">${p.gallery.map((names, i) => {
-    const phone = size(names[0])[0] < size(names[0])[1];
-    return `<figure class="${phone ? 'phone' : ''}"><div>${names.map((n) => img(n, x.captions[i])).join('')}</div><figcaption>${esc(x.captions[i])}</figcaption></figure>`;
-  }).join('')}</section>
+<section class="gallery wrap">${p.gallery.map((n, i) => `<figure>${img(n, x.pictures[i])}<figcaption>${esc(x.captions[i])}</figcaption></figure>`).join('')}<p>${esc(w.made)}</p></section>
 <section class="wrap telling"><h2>${esc(w.hard)}</h2><p>${esc(x.hard)}</p></section>
 <section class="wrap telling"><h2>${esc(w.now)}</h2><p>${esc(x.now)}</p></section>
 <a class="next ${next.theme}" href="${home}projects/${next.id}/"><span class="wrap"><small>${esc(w.next)}</small><b>${esc(next[lang].name)}</b></span></a>

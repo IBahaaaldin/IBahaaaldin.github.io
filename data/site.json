@@ -109,7 +109,7 @@
         "hard": "The hard part",
         "now": "Where it is today",
         "next": "Next project",
-        "video": "A short walk through the website"
+        "made": "I made the pictures on this page with AI. To see the real thing, open the website."
       },
       "missing": {
         "title": "This page doesn't exist",
@@ -411,7 +411,7 @@
         "hard": "أصعب جزء",
         "now": "أين وصل المشروع اليوم",
         "next": "المشروع التالي",
-        "video": "جولة قصيرة في الموقع"
+        "made": "صنعت صور هذه الصفحة بالذكاء الاصطناعي. لرؤية المشروع الحقيقي، افتح الموقع."
       },
       "missing": {
         "title": "هذه الصفحة غير موجودة",
@@ -646,11 +646,11 @@
       "show": true,
       "reason": "paid, live users",
       "url": "https://hashtagsstudios.com",
-      "image": "hashtags",
+      "image": "hashtags-cover",
       "en": {
         "name": "Hashtags Studio",
         "summary": "A casting platform where companies post jobs, book talent and pay. I'm the only developer.",
-        "alt": "Hashtags Studios home page: One platform. Every skill.",
+        "alt": "An empty director's chair under a studio light, with a microphone, ballet shoes, a guitar, a film camera and costumes around it",
         "role": "Only developer",
         "problem": "A casting job involves a company, a talent and sometimes an agency. They have to find each other, agree on the pay, sign and get paid. The client wanted all of that to happen in one place.",
         "built": [
@@ -677,16 +677,19 @@
         ],
         "hard": "Every day the platform matches talents with open castings. In a test with 500 talents, that took 91 seconds. I reworked it, and the same test now takes 11.",
         "now": "The website is live, with more than 950 registered users as of November 2026. I'm still building the iPhone and Android app.",
+        "pictures": [
+          "A film camera facing an empty stool in warm light",
+          "An empty theatre stage with one stool under a spotlight"
+        ],
         "captions": [
-          "Plans for each type of account",
-          "The same site in Arabic, laid out from right to left",
-          "The mobile app, still in progress"
+          "Companies post the job",
+          "The right talent takes the stage"
         ]
       },
       "ar": {
         "name": "هاشتاغز ستوديو",
         "summary": "منصة كاستينغ تنشر فيها الشركات الوظائف وتحجز المواهب وتدفع. أنا المطوّر الوحيد.",
-        "alt": "الصفحة الرئيسية لموقع هاشتاغز ستوديو",
+        "alt": "كرسي مخرج فارغ تحت ضوء الاستوديو، وحوله ميكروفون وحذاء باليه وغيتار وكاميرا سينمائية وأزياء",
         "role": "المطوّر الوحيد",
         "problem": "في كل عمل كاستينغ شركة وموهبة وأحياناً وكالة. عليهم أن يجدوا بعضهم ويتفقوا على الأجر ويوقّعوا ويدفعوا. أراد العميل أن يتم كل ذلك في مكان واحد.",
         "built": [
@@ -713,27 +716,21 @@
         ],
         "hard": "كل يوم تطابق المنصة المواهب مع الفرص المفتوحة. في اختبار على 500 موهبة استغرق ذلك 91 ثانية. أعدت بناء هذا الجزء، وصار الاختبار نفسه يستغرق 11 ثانية.",
         "now": "الموقع يعمل الآن، وفيه أكثر من 950 مستخدماً مسجّلاً حتى نوفمبر 2026. وما زلت أبني تطبيق الآيفون والأندرويد.",
+        "pictures": [
+          "كاميرا سينمائية أمام كرسي فارغ في ضوء دافئ",
+          "مسرح فارغ وعليه كرسي واحد تحت الضوء"
+        ],
         "captions": [
-          "باقات لكل نوع من الحسابات",
-          "الموقع نفسه بالعربية، من اليمين إلى اليسار",
-          "تطبيق الجوال، قيد التطوير"
+          "الشركات تنشر العمل",
+          "والموهبة المناسبة تصعد إلى المسرح"
         ]
       },
       "theme": "dark",
       "year": "2026",
       "tech": "Next.js, TypeScript, MySQL, Stripe, Claude API, React Native",
-      "video": "hashtags",
       "gallery": [
-        [
-          "hashtags-packages"
-        ],
-        [
-          "hashtags-ar"
-        ],
-        [
-          "app-casting",
-          "app-company"
-        ]
+        "hashtags-camera",
+        "hashtags-stage"
       ],
       "logo": "hashtags"
     },
@@ -742,11 +739,11 @@
       "show": true,
       "reason": "paid, live",
       "url": "https://designerspuzzle.com",
-      "image": "designers-puzzle",
+      "image": "designers-puzzle-cover",
       "en": {
         "name": "Designers Puzzle",
         "summary": "A home and interiors marketplace. Customers shop, book verified designers and get clear quotes.",
-        "alt": "Designers Puzzle home page",
+        "alt": "A small living room built on wooden puzzle pieces, with an armchair on the last piece about to slot in",
         "role": "Developer, hired by the same client as Hashtags Studio",
         "problem": "To design or furnish a home, people have to find someone they trust, agree on a price and buy the pieces. The client wanted one website for all of it.",
         "built": [
@@ -773,16 +770,19 @@
         ],
         "hard": "This is the second version. I built the first with Node.js and Express, then rebuilt the whole website in Next.js and TypeScript with a new design. Quotes, held payments and seller payouts all had to keep working in the new one.",
         "now": "The marketplace is online at designerspuzzle.com.",
+        "pictures": [
+          "Fabric, stone, wood and brass samples laid out on a table, one of them a puzzle piece",
+          "A terracotta armchair beside a small stone table and a glowing lamp"
+        ],
         "captions": [
-          "The sellers' dashboard, with demo data",
-          "The home page in Arabic",
-          "The home page on a phone"
+          "Every piece, from many sellers, in one cart",
+          "A designer helps put the room together"
         ]
       },
       "ar": {
         "name": "ديزاينرز بازل",
         "summary": "سوق للمنازل والديكور. يتسوّق فيه العملاء ويحجزون مصممين موثّقين ويحصلون على عروض أسعار واضحة.",
-        "alt": "الصفحة الرئيسية لموقع ديزاينرز بازل",
+        "alt": "غرفة جلوس صغيرة مبنية على قطع أحجية خشبية، وكرسي على القطعة الأخيرة قبل أن تكتمل",
         "role": "المطوّر، للعميل نفسه صاحب هاشتاغز ستوديو",
         "problem": "من يريد تصميم منزله أو تأثيثه عليه أن يجد من يثق به ويتفق على السعر ويشتري القطع. أراد العميل موقعاً واحداً لكل ذلك.",
         "built": [
@@ -809,25 +809,21 @@
         ],
         "hard": "هذه هي النسخة الثانية. بنيت الأولى باستخدام Node.js وExpress، ثم أعدت بناء الموقع كله باستخدام Next.js وTypeScript وبتصميم جديد. وكان لا بد أن تعمل عروض الأسعار والمدفوعات المحفوظة وتحويلات البائعين كلها في النسخة الجديدة.",
         "now": "السوق متاح الآن على designerspuzzle.com.",
+        "pictures": [
+          "عينات من القماش والحجر والخشب والنحاس على طاولة، إحداها قطعة أحجية",
+          "كرسي بلون الطين بجانب طاولة حجرية صغيرة ومصباح مضاء"
+        ],
         "captions": [
-          "لوحة البائعين، ببيانات تجريبية",
-          "الصفحة الرئيسية بالعربية",
-          "الصفحة الرئيسية على الجوال"
+          "كل القطع من بائعين كثيرين في سلة واحدة",
+          "ومصمم يساعد في ترتيب الغرفة"
         ]
       },
       "theme": "cream",
       "year": "2026",
       "tech": "Next.js, TypeScript, MySQL, Stripe",
       "gallery": [
-        [
-          "designers-puzzle-studio"
-        ],
-        [
-          "designers-puzzle-ar"
-        ],
-        [
-          "designers-puzzle-phone"
-        ]
+        "designers-puzzle-samples",
+        "designers-puzzle-corner"
       ],
       "logo": "designers-puzzle"
     },
@@ -836,11 +832,11 @@
       "show": true,
       "reason": "live company site",
       "url": "https://deluxelube.com",
-      "image": "deluxe",
+      "image": "deluxe-cover",
       "en": {
         "name": "Deluxe Lubricants",
         "summary": "A product website the company's team can update without touching code.",
-        "alt": "Deluxe Lubricants home page with an engine oil bottle",
+        "alt": "Golden oil pouring over steel gears and a piston on a red background",
         "role": "Web developer and IT support, part-time",
         "problem": "The company sells oils and fluids for cars, trucks, ships and machines. It needed the full range online, and a way to change it without calling a developer.",
         "built": [
@@ -859,14 +855,19 @@
         ],
         "hard": "The people who update this site are not developers. So every part that changes often had to be a simple form, from product details to the slides on the home page.",
         "now": "The website is online at deluxelube.com, and I look after it along with the company's everyday IT.",
+        "pictures": [
+          "Five glass beakers with oils of different colours and a grease",
+          "Polished engine parts covered in golden oil"
+        ],
         "captions": [
-          "The company and product pages on a phone"
+          "Engine, gear, hydraulic and marine oils, and greases",
+          "For cars, trucks, ships and machines"
         ]
       },
       "ar": {
         "name": "ديلوكس لزيوت التشحيم",
         "summary": "موقع منتجات يحدّثه فريق الشركة من دون كتابة أي كود.",
-        "alt": "الصفحة الرئيسية لموقع ديلوكس مع عبوة زيت محرك",
+        "alt": "زيت ذهبي ينسكب على تروس فولاذية ومكبس أمام خلفية حمراء",
         "role": "مطوّر مواقع ودعم تقني بدوام جزئي",
         "problem": "تبيع الشركة زيوتاً وسوائل للسيارات والشاحنات والسفن والآلات. كانت تحتاج إلى عرض كل منتجاتها على الإنترنت، وإلى طريقة لتعديلها من دون الاتصال بمطوّر.",
         "built": [
@@ -885,18 +886,21 @@
         ],
         "hard": "من يحدّث هذا الموقع ليس مطوّراً. لذلك كان يجب أن يكون كل جزء يتغيّر كثيراً نموذجاً بسيطاً، من تفاصيل المنتجات إلى شرائح الصفحة الرئيسية.",
         "now": "الموقع متاح الآن على deluxelube.com، وأتابعه مع أعمال الشركة التقنية اليومية.",
+        "pictures": [
+          "خمسة أكواب زجاجية فيها زيوت بألوان مختلفة وشحم",
+          "أجزاء محرك لامعة يغطيها زيت ذهبي"
+        ],
         "captions": [
-          "صفحتا الشركة والمنتجات على الجوال"
+          "زيوت محركات وتروس وهيدروليك وزيوت بحرية وشحوم",
+          "للسيارات والشاحنات والسفن والآلات"
         ]
       },
       "theme": "red",
       "year": "2023 – 2026",
       "tech": "PHP, MySQL, JavaScript",
       "gallery": [
-        [
-          "deluxe-phone",
-          "deluxe-products"
-        ]
+        "deluxe-oils",
+        "deluxe-engine"
       ],
       "logo": "deluxe"
     }
