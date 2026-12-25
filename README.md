@@ -16,9 +16,9 @@ To change what shows, edit `"github"` in `data/site.json`: `hide` leaves reposit
 
 ## Client projects and reviews
 
-Each entry in `"projects"` gets a card on the home page and its own page in both languages. `image` is its main picture, `gallery` lists the smaller ones, and `pictures` describes them for people who can't see them. `video` is optional: a short loop in `img/` as MP4, which replaces the main picture.
+Each entry in `"projects"` gets a card on the home page and its own page in both languages. `image` is its main picture, `gallery` lists the smaller ones, and `pictures` describes them for people who can't see them. `video` is optional: a short silent loop in `img/` as MP4, which replaces the main picture on the project page, with its first frame as `<id>-poster.webp`.
 
-The project pictures (`img/*-cover.webp` and the gallery) were made with image generators, and each page says so. They show what the project is about, never a made-up screen of it.
+The project pictures (`img/*-cover.webp` and the gallery) and the loops were made with image generators, and each page says so. They show what the project is about, never a made-up screen of it.
 
 Add a review to `"quotes"` as `{"name", "role_en", "role_ar", "en", "ar"}`. It shows in the black band near the end of the home page, under `proof`. Only use words a client really wrote and agreed to share.
 

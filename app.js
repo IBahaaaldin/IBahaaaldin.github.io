@@ -643,9 +643,17 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   await wait(1400);
   b.replaceChildren(...was);
 }));
-$$('.case-picture video').forEach((v) => new IntersectionObserver(([e]) => {
-  if (e.isIntersecting && moving()) v.play().catch(() => {}); else v.pause();
-}, { threshold: 0.2 }).observe(v));
+// The loop on a project page plays while it can be seen, until the visitor pauses it.
+$$('.case-picture video').forEach((v) => {
+  const b = v.nextElementSibling;
+  let stopped = !moving() || navigator.connection?.saveData;
+  const show = () => { b.classList.toggle('on', !v.paused); b.setAttribute('aria-label', v.paused ? b.dataset.play : b.dataset.pause); };
+  const start = () => v.play().catch(() => {});
+  v.addEventListener('play', show);
+  v.addEventListener('pause', show);
+  b.addEventListener('click', () => { stopped = !v.paused; if (stopped) v.pause(); else start(); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!stopped) start(); }, { threshold: 0.2 }).observe(v);
+});
 
 $$('[data-shop]').forEach((b) => once(b, shop, 0.15));
 $$('.portrait').forEach(portrait);

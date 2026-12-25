@@ -251,7 +251,7 @@ function projectPage(lang, p, next) {
   const w = t.project;
   const site = p.url.replace('https://', '');
   const picture = p.video
-    ? `<video controls muted loop playsinline preload="none" poster="${base}img/${p.image}.webp" width="1280" height="720" aria-label="${esc(x.alt)}"><source src="${base}img/${p.video}.mp4" type="video/mp4"></video>`
+    ? `<video muted loop playsinline preload="none" poster="${base}img/${p.video}-poster.webp" width="1280" height="720" aria-label="${esc(x.alt)}"><source src="${base}img/${p.video}.mp4" type="video/mp4"></video><button type="button" class="play" data-play="${esc(w.play)}" data-pause="${esc(w.pause)}" aria-label="${esc(w.play)}"></button>`
     : img(p.image, x.alt, 'fetchpriority="high"');
   return layout(k, { title: `${x.name} | ${t.name}`, description: x.summary, share: `share-${p.id}.jpg`, body: `<header class="case ${p.theme}">
   <div class="wrap case-top">

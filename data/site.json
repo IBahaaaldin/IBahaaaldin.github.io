@@ -109,7 +109,9 @@
         "hard": "The hard part",
         "now": "Where it is today",
         "next": "Next project",
-        "made": "I made the pictures on this page with AI. To see the real thing, open the website."
+        "made": "I made the pictures and the video on this page with AI. To see the real thing, open the website.",
+        "play": "Play the video",
+        "pause": "Pause the video"
       },
       "missing": {
         "title": "This page doesn't exist",
@@ -411,7 +413,9 @@
         "hard": "أصعب جزء",
         "now": "أين وصل المشروع اليوم",
         "next": "المشروع التالي",
-        "made": "صنعت صور هذه الصفحة بالذكاء الاصطناعي. لرؤية المشروع الحقيقي، افتح الموقع."
+        "made": "صنعت صور هذه الصفحة والفيديو بالذكاء الاصطناعي. لرؤية المشروع الحقيقي، افتح الموقع.",
+        "play": "تشغيل الفيديو",
+        "pause": "إيقاف الفيديو"
       },
       "missing": {
         "title": "هذه الصفحة غير موجودة",
@@ -732,7 +736,8 @@
         "hashtags-camera",
         "hashtags-stage"
       ],
-      "logo": "hashtags"
+      "logo": "hashtags",
+      "video": "hashtags"
     },
     {
       "id": "designers-puzzle",
@@ -825,7 +830,8 @@
         "designers-puzzle-samples",
         "designers-puzzle-corner"
       ],
-      "logo": "designers-puzzle"
+      "logo": "designers-puzzle",
+      "video": "designers-puzzle"
     },
     {
       "id": "deluxe",
@@ -902,7 +908,8 @@
         "deluxe-oils",
         "deluxe-engine"
       ],
-      "logo": "deluxe"
+      "logo": "deluxe",
+      "video": "deluxe"
     }
   ],
   "github": {

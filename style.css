@@ -386,9 +386,14 @@ html:not(.js) .panel{margin-bottom:3rem}
 .case-top .btn{margin-top:1.75rem;background:var(--fg);border-color:var(--fg);color:var(--room)}
 .case-top dl div{padding-block:.8rem;border-top:1px solid var(--line)}
 .case-top dt{font-weight:600}
-.case-picture div{view-transition-name:picture;aspect-ratio:16/9;border-radius:calc(1rem*var(--r));box-shadow:0 1.5rem 4rem #0003;overflow:hidden}
+.case-picture div{position:relative;view-transition-name:picture;aspect-ratio:16/9;border-radius:calc(1rem*var(--r));box-shadow:0 1.5rem 4rem #0003;overflow:hidden}
 .case-picture :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
 .case-picture img{animation:near 14s cubic-bezier(.2,.6,.3,1) both}
+.play{position:absolute;inset-block-end:1rem;inset-inline-start:1rem;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#0009;color:#fff;cursor:pointer}
+.js .play{display:grid}
+.play::before{content:"";width:14px;height:16px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.play.on::before{clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
+.play:hover{background:#000}
 @keyframes near{from{transform:scale(1.1)}}
 .telling{display:grid;grid-template-columns:1fr 1.6fr;gap:1.25rem 4rem;padding-top:5rem}
 .telling h2{font-size:clamp(1.7rem,3vw,2.3rem)}
