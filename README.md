@@ -2,6 +2,8 @@
 
 The source of [ibahaaaldin.github.io](https://ibahaaaldin.github.io), in English and Arabic.
 
+[![The share picture of the portfolio](img/share.png)](https://ibahaaaldin.github.io)
+
 ## Projects update themselves
 
 Every day a GitHub Action looks at my public repositories, puts the most recently updated ones on the site and publishes it. A new repository appears once it has a description. Private repositories, forks and archived ones are never shown.
