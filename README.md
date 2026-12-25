@@ -6,7 +6,7 @@ The source of [ibahaaaldin.github.io](https://ibahaaaldin.github.io), in English
 
 Every day a GitHub Action looks at my public repositories, puts the most recently updated ones on the site and publishes it. A new repository appears once it has a description. Private repositories, forks and archived ones are never shown.
 
-To change what shows, edit `"github"` in `data/site.json`: `hide` leaves repositories out, `text` sets a better name and description in both languages, and `show` is how many to list.
+To change what shows, edit `"github"` in `data/site.json`: `hide` leaves repositories out, `text` sets a better name and description in both languages (about 50 characters, because phones show two lines), and `show` is how many to list.
 
 ## Changing anything else
 

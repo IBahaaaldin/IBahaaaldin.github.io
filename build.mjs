@@ -171,7 +171,7 @@ function homePage(lang) {
   const { t, base, img, c } = k;
 
   const work = shown.map((p) => `
-      <a class="tile ${p.theme}" href="projects/${p.id}/">${img(`logos/${p.logo}`, '')}<div><b>${esc(p[lang].name)}</b><p><span>${esc(p[lang].summary)}</span></p></div></a>`).join('');
+      <a class="tile ${p.theme}" href="projects/${p.id}/">${img(`logos/${p.logo}`, p[lang].name)}<div><p><span>${esc(p[lang].summary)}</span></p></div></a>`).join('');
 
   // A project without its own text here falls back to its GitHub description, in English.
   const tools = github.map((r) => {

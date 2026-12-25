@@ -929,35 +929,45 @@
       "ui-demos"
     ],
     "text": {
+      "unpick": {
+        "name": "unpick",
+        "en": "Finds the JavaScript line behind any value.",
+        "ar": "يريك سطر JavaScript الذي أنتج أي قيمة."
+      },
+      "Vitrine": {
+        "name": "Vitrine",
+        "en": "A SQL database that shows how every query runs.",
+        "ar": "قاعدة بيانات SQL تريك كيف يعمل كل استعلام."
+      },
       "Cloner": {
         "name": "Cloner",
-        "en": "A Mac app that opens the same desktop app twice, each with its own separate profile.",
-        "ar": "تطبيق ماك يفتح البرنامج نفسه أكثر من مرة، ولكل نسخة ملف شخصي منفصل."
+        "en": "Opens the same Mac app twice, with separate profiles.",
+        "ar": "يفتح تطبيق الماك نفسه مرتين، بملفين منفصلين."
       },
       "qr-craft": {
         "name": "QR Craft",
-        "en": "Turns a file or a link into a QR code in your own colors.",
-        "ar": "يحوّل أي ملف أو رابط إلى رمز QR بالألوان التي تختارها."
+        "en": "Turns a file or link into your own QR code.",
+        "ar": "يحوّل أي ملف أو رابط إلى رمز QR بألوانك."
       },
       "screenshot-taker": {
         "name": "Screenshot Taker",
-        "en": "Visits every page of a website and photographs it on four screen sizes.",
-        "ar": "يزور كل صفحات الموقع ويصوّرها على أربعة أحجام شاشة."
+        "en": "Screenshots every page of a site in four sizes.",
+        "ar": "يصوّر كل صفحات الموقع بأربعة أحجام شاشة."
       },
       "apple-tv-os-launcher": {
         "name": "Clean TV",
-        "en": "A clean, fast home screen for Android TVs, with a UAE and Hijri clock.",
-        "ar": "شاشة رئيسية سريعة ونظيفة لأجهزة أندرويد TV، مع توقيت الإمارات والتاريخ الهجري."
+        "en": "A clean, fast home screen for Android TVs.",
+        "ar": "شاشة رئيسية سريعة ونظيفة لأجهزة أندرويد TV."
       },
       "AIR-CANVAS": {
         "name": "Air Canvas",
-        "en": "Draw in the air with your hand, using only a webcam.",
-        "ar": "ارسم في الهواء بيدك باستخدام كاميرا الكمبيوتر فقط."
+        "en": "Draw in the air with your hand and a webcam.",
+        "ar": "ارسم في الهواء بيدك، بكاميرا الكمبيوتر فقط."
       },
       "image-splitter": {
         "name": "Image Splitter",
-        "en": "Cuts a photo into pieces or a grid, on the web or as a Mac app.",
-        "ar": "يقسّم الصورة إلى أجزاء أو شبكة، على الويب أو كتطبيق ماك."
+        "en": "Cuts a photo into pieces, on the web or your Mac.",
+        "ar": "يقسّم الصورة إلى أجزاء، على الويب أو الماك."
       }
     }
   },
