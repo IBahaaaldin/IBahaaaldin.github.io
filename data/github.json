@@ -1,5 +1,17 @@
 [
   {
+    "repo": "unpick",
+    "description": "Click any value your JavaScript printed or drew, and follow it back to the line that caused it.",
+    "url": "https://github.com/IBahaaaldin/unpick",
+    "pushed": "2026-12-24"
+  },
+  {
+    "repo": "Vitrine",
+    "description": "A SQL database you can see through. Built from scratch in TypeScript, with a playground that replays every query page by page.",
+    "url": "https://github.com/IBahaaaldin/Vitrine",
+    "pushed": "2026-12-24"
+  },
+  {
     "repo": "screenshot-taker",
     "description": "Crawl a website, screenshot every section at 4 device viewports, and build ready-to-post composite mockup images.",
     "url": "https://github.com/IBahaaaldin/screenshot-taker",
@@ -22,17 +34,5 @@
     "description": "Split images vertically, horizontally, or into a grid — web app + native macOS desktop app",
     "url": "https://github.com/IBahaaaldin/image-splitter",
     "pushed": "2026-12-24"
-  },
-  {
-    "repo": "Cloner",
-    "description": "Run multiple independent accounts simultaneously for AI desktop apps on macOS (ChatGPT, Claude, Antigravity, Codex) with APFS instant cloning",
-    "url": "https://github.com/IBahaaaldin/Cloner",
-    "pushed": "2026-11-10"
-  },
-  {
-    "repo": "apple-tv-os-launcher",
-    "description": "Apple TV-style lightweight launcher & debloat suite with frosted dock, Quranic Athkar, UAE time & Hijri date for Android TV",
-    "url": "https://github.com/IBahaaaldin/apple-tv-os-launcher",
-    "pushed": "2026-10-26"
   }
 ]
