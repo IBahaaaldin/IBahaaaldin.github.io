@@ -2,5 +2,7 @@
   "JavaScript",
   "TypeScript",
   "React",
+  "Express",
+  "Electron",
   "Vite"
 ]
