@@ -1,0 +1,26 @@
+:root {
+  --page: #E6ECE7; --panel: #FAFCFA; --ink: #10201D; --dim: #4C5E59; --link: #0B6B5F;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0F1A1D; --panel: #1A292D; --ink: #EAF2EE; --dim: #A3B7B2; --link: #D6F84C; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 44rem; padding: 1.5rem 1rem 3rem;
+  background: var(--page); color: var(--ink);
+  font: 1.0625rem/1.6 -apple-system, system-ui, sans-serif;
+}
+header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.tiles { width: 9rem; height: auto; }
+nav { display: flex; gap: 0.25rem; }
+nav a { padding: 0.6rem 0.75rem; border-radius: 0.6rem; font-weight: 600; text-decoration: none; }
+nav a[aria-current] { background: var(--panel); color: var(--ink); }
+main { background: var(--panel); border-radius: 1.25rem; padding: 1.5rem; overflow-wrap: anywhere; }
+h1 { font-size: 2rem; line-height: 1.15; font-weight: 900; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 800; margin: 2.25rem 0 0.5rem; }
+h3 { font-size: 1.0625rem; margin: 1.5rem 0 0.25rem; }
+h3 + p { margin-top: 0; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+ul { padding-left: 1.25rem; }
+li { margin: 0.35rem 0; }
