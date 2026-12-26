@@ -1,0 +1,7 @@
+/* The app's own web view doesn't scroll, so the page has to. */
+html { height: 100%; overflow: hidden; }
+body { box-sizing: border-box; height: 100%; overflow-y: auto; margin: 0; background: #ffc31f; color: #26160e; font: 18px/1.6 Rubik, system-ui, sans-serif; padding: max(20px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom)); }
+main { max-width: 640px; margin: 0 auto; background: #fff6e3; border: 4px solid #26160e; border-radius: 28px; padding: 24px 26px 30px; }
+h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; } h2 { font-size: 21px; margin: 28px 0 4px; } p, ul { margin: 6px 0; } ul { padding-inline-start: 22px; }
+nav { max-width: 640px; margin: 0 auto 16px; display: flex; justify-content: space-between; } nav a { color: inherit; font-weight: 700; padding: 12px 4px; text-underline-offset: 4px; }
+[lang]:not(html) { display: none; } html[lang=en] [lang=en]:not(html), html[lang=ar] [lang=ar]:not(html) { display: revert; } nav [data-switch] { display: inline !important; }
