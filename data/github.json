@@ -1,9 +1,15 @@
 [
   {
+    "repo": "Cloner",
+    "description": "Run multiple independent accounts simultaneously for AI desktop apps on macOS (ChatGPT, Claude, Antigravity, Codex) with APFS instant cloning",
+    "url": "https://github.com/IBahaaaldin/Cloner",
+    "pushed": "2026-12-27"
+  },
+  {
     "repo": "maraya",
     "description": "Can AI agents use Arabic websites? An open benchmark that separates language from layout, with replays of every run",
     "url": "https://github.com/IBahaaaldin/maraya",
-    "pushed": "2026-12-26"
+    "pushed": "2026-12-27"
   },
   {
     "repo": "cutwire",
@@ -27,12 +33,6 @@
     "repo": "qr-craft",
     "description": "Instant text-to-organized-view QR code generator & reader",
     "url": "https://github.com/IBahaaaldin/qr-craft",
-    "pushed": "2026-12-25"
-  },
-  {
-    "repo": "AIR-CANVAS",
-    "description": "Draw in the air with your hand — browser-based hand-tracking drawing app with gestures, brush styles, undo, symmetry, and export.",
-    "url": "https://github.com/IBahaaaldin/AIR-CANVAS",
     "pushed": "2026-12-25"
   }
 ]
