@@ -15,16 +15,82 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/munch-my-photo/touch-icon.png">
+<link rel="preload" as="fetch" type="application/wasm" href="/munch-my-photo/canvaskit.wasm" crossorigin>
+<link rel="preload" as="script" href="/munch-my-photo/_expo/static/js/web/Root-ee6c1d95f04fe0d253419a7ea3848a49.js">
 <style>
 html, body { height: 100%; margin: 0; background: #12777f; overscroll-behavior: none; }
 body { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 input { -webkit-user-select: text; user-select: text; }
 #root { display: flex; height: 100%; flex: 1; }
+#boot { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; background: #12777f; color: #fff4dd; font: 17px/1.4 "Arial Rounded MT Bold", system-ui, sans-serif; text-align: center; transition: opacity .25s; }
+#boot[hidden], #boot [hidden] { display: none; }
+#boot .title { width: min(300px, 80vw); }
+#boot .monster { width: 120px; transform-origin: 50% 100%; animation: munch .9s ease-in-out infinite alternate; }
+#boot .bar { width: 180px; height: 12px; border-radius: 6px; background: #08424c; overflow: hidden; }
+#boot .bar i { display: block; height: 100%; width: 6%; border-radius: 6px; background: #ffc42e; transition: width .3s; }
+#boot p { margin: 0; max-width: 320px; }
+#boot button { font: inherit; font-size: 20px; color: #1c2b36; background: #ffc42e; border: 0; border-bottom: 6px solid #d18f00; border-radius: 20px; padding: 14px 30px; min-height: 56px; }
+@keyframes munch { to { transform: scaleY(.93); } }
+@media (prefers-reduced-motion: reduce) { #boot .monster { animation: none; } }
 </style>
+<script>
+/* What the player sees until the game is ready, and if a part of it can't be loaded. Works without any other file. */
+(function () {
+  var over = false, timer;
+  function el(q) { return document.querySelector('#boot ' + q); }
+  function say(text, stop) {
+    if (over || !el('p')) return;
+    el('p').textContent = text;
+    el('p').hidden = el('button').hidden = false;
+    el('.bar').hidden = !!stop;
+    document.getElementById('boot').setAttribute('aria-label', text);
+  }
+  function wait() {
+    clearTimeout(timer);
+    timer = setTimeout(function () { say('Still loading. A slow connection needs a moment.'); }, 15000);
+  }
+  window.munchBoot = {
+    /** How much is there, from 0 to 1. */
+    step: function (part) { if (!over && el('i')) el('i').style.width = Math.round(6 + part * 94) + '%'; if (!over) wait(); },
+    fail: function () { clearTimeout(timer); say('The game couldn\u2019t be loaded. Check your connection.', true); },
+    done: function () {
+      var b = document.getElementById('boot');
+      clearTimeout(timer);
+      if (over || !b) return;
+      over = true;
+      b.style.opacity = 0;
+      b.style.pointerEvents = 'none';
+      setTimeout(function () { b.remove(); }, 300);
+    }
+  };
+  /* A script that is missing or breaks before the game is on screen. */
+  window.addEventListener('error', function (e) { if (e.error || (e.target && e.target.tagName === 'SCRIPT')) window.munchBoot.fail(); }, true);
+  wait();
+
+  /* Browsers give no frames to a page that opens out of sight, so it would stay half drawn in a preview. Until it has been
+     seen for the first time, slow timers stand in for them. */
+  if (document.hidden) {
+    var frame = window.requestAnimationFrame.bind(window), cancel = window.cancelAnimationFrame.bind(window), unseen = true;
+    window.requestAnimationFrame = function (f) {
+      if (!unseen || !document.hidden) return frame(f);
+      return -setTimeout(function () { f(performance.now()); }, 60);
+    };
+    window.cancelAnimationFrame = function (id) { if (id < 0) clearTimeout(-id); else cancel(id); };
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) unseen = false; });
+  }
+})();
+</script>
 <link rel="icon" href="/munch-my-photo/favicon.ico"/></head>
 <body>
-<noscript>Munch My Photo needs JavaScript to run.</noscript>
+<noscript><style>#boot { display: none }</style>Munch My Photo needs JavaScript to run.</noscript>
+<div id="boot" role="status" aria-label="Munch My Photo is loading">
+<svg class="title" viewBox="0 0 300 104" aria-hidden="true"><path fill="#08424c" transform="translate(0 4)" d="M43 58L43 58Q42 58 39 58Q36 58 35 58Q33 57 33 56L33 56L33 16Q33 14 37 13Q41 13 46 13Q50 13 52 14Q54 15 54 16L54 16L59 33L59 33L63 17Q64 15 68 14Q71 13 76 13Q80 13 82 13Q85 14 85 15L85 15L85 56Q85 57 81 57Q77 58 72 58Q67 58 67 56L67 56Q67 51 68 38L68 38L67 38L64 55Q64 56 62 56Q61 57 58 57Q56 57 55 56Q54 56 54 55L54 55L51 38L50 38Q51 51 51 56L51 56Q51 58 43 58ZM131 40Q131 49 126 54Q121 59 111 59Q100 59 95 54Q90 49 90 40L90 40L90 17Q90 15 93 14Q97 12 102 12L102 12Q106 12 107 14L107 14Q108 15 108 16L108 16L108 35Q108 42 108 45Q109 47 110 47Q112 47 113 45Q113 42 113 35L113 35L113 17Q113 15 117 14Q120 12 125 12L125 12Q129 12 130 14L130 14Q131 15 131 16L131 16L131 40ZM154 56Q154 57 150 57Q146 58 142 58Q138 58 137 58Q136 57 136 56L136 56L136 17Q136 15 140 14Q144 13 148 13L148 13Q150 13 151 13L151 13Q153 13 154 15L154 15L160 32L160 32L160 17Q160 15 164 14Q168 13 172 13L172 13Q176 13 177 14L177 14Q178 15 178 16L178 16L178 56Q178 57 174 57Q170 58 165 58Q161 58 160 57L160 57L154 41L154 41L154 56ZM215 58Q213 58 210 58Q207 59 205 59Q202 59 201 58Q200 58 197 58Q195 57 193 56Q191 56 189 54Q187 52 186 50L186 50Q183 44 183 35L183 35Q183 30 184 25Q186 21 189 18Q191 16 195 14L195 14Q200 12 206 12L206 12Q213 12 217 13L217 13Q218 14 219 15Q221 16 221 19Q221 21 220 24Q218 28 216 28L216 28Q216 28 212 27Q208 26 206 26L206 26Q204 26 202 28Q201 31 201 35Q201 40 202 43Q203 45 206 45L206 45Q207 45 211 44Q216 43 216 43L216 43Q218 43 219 46Q221 50 221 52Q221 54 219 56Q218 57 215 58ZM243 56Q243 57 239 57Q235 58 231 58Q227 58 226 58Q225 57 225 56L225 56L225 17Q225 15 229 14Q233 13 237 13L237 13Q243 13 243 15L243 15L243 30L249 30L249 17Q249 15 252 14Q256 13 261 13L261 13Q267 13 267 15L267 15L267 56Q267 57 263 57Q259 58 255 58Q251 58 250 58Q249 57 249 56L249 56L249 41L243 41L243 56Z"/><path fill="#ffc42e" d="M43 58L43 58Q42 58 39 58Q36 58 35 58Q33 57 33 56L33 56L33 16Q33 14 37 13Q41 13 46 13Q50 13 52 14Q54 15 54 16L54 16L59 33L59 33L63 17Q64 15 68 14Q71 13 76 13Q80 13 82 13Q85 14 85 15L85 15L85 56Q85 57 81 57Q77 58 72 58Q67 58 67 56L67 56Q67 51 68 38L68 38L67 38L64 55Q64 56 62 56Q61 57 58 57Q56 57 55 56Q54 56 54 55L54 55L51 38L50 38Q51 51 51 56L51 56Q51 58 43 58ZM131 40Q131 49 126 54Q121 59 111 59Q100 59 95 54Q90 49 90 40L90 40L90 17Q90 15 93 14Q97 12 102 12L102 12Q106 12 107 14L107 14Q108 15 108 16L108 16L108 35Q108 42 108 45Q109 47 110 47Q112 47 113 45Q113 42 113 35L113 35L113 17Q113 15 117 14Q120 12 125 12L125 12Q129 12 130 14L130 14Q131 15 131 16L131 16L131 40ZM154 56Q154 57 150 57Q146 58 142 58Q138 58 137 58Q136 57 136 56L136 56L136 17Q136 15 140 14Q144 13 148 13L148 13Q150 13 151 13L151 13Q153 13 154 15L154 15L160 32L160 32L160 17Q160 15 164 14Q168 13 172 13L172 13Q176 13 177 14L177 14Q178 15 178 16L178 16L178 56Q178 57 174 57Q170 58 165 58Q161 58 160 57L160 57L154 41L154 41L154 56ZM215 58Q213 58 210 58Q207 59 205 59Q202 59 201 58Q200 58 197 58Q195 57 193 56Q191 56 189 54Q187 52 186 50L186 50Q183 44 183 35L183 35Q183 30 184 25Q186 21 189 18Q191 16 195 14L195 14Q200 12 206 12L206 12Q213 12 217 13L217 13Q218 14 219 15Q221 16 221 19Q221 21 220 24Q218 28 216 28L216 28Q216 28 212 27Q208 26 206 26L206 26Q204 26 202 28Q201 31 201 35Q201 40 202 43Q203 45 206 45L206 45Q207 45 211 44Q216 43 216 43L216 43Q218 43 219 46Q221 50 221 52Q221 54 219 56Q218 57 215 58ZM243 56Q243 57 239 57Q235 58 231 58Q227 58 226 58Q225 57 225 56L225 56L225 17Q225 15 229 14Q233 13 237 13L237 13Q243 13 243 15L243 15L243 30L249 30L249 17Q249 15 252 14Q256 13 261 13L261 13Q267 13 267 15L267 15L267 56Q267 57 263 57Q259 58 255 58Q251 58 250 58Q249 57 249 56L249 56L249 41L243 41L243 56Z"/><path fill="#fff4dd" d="M103 82L103 82L103 91Q103 92 101 92Q99 92 97 92Q96 92 95 92Q95 92 95 91L95 91L95 83Q95 79 94 79L94 79Q93 79 93 79Q93 79 93 79L93 79L93 91Q93 92 91 92Q90 92 88 92Q86 92 85 92Q85 92 85 91L85 91L85 83Q85 80 85 79L85 79Q84 79 84 79L84 79Q83 79 83 79L83 79L83 91Q83 92 82 92Q80 92 78 92Q76 92 76 92Q75 92 75 91L75 91L75 76Q75 76 77 75Q79 75 81 75Q83 75 83 76L83 76L83 77L83 77Q84 75 86 75L86 75Q87 74 88 74L88 74Q91 74 92 77L92 77Q93 76 94 75Q96 74 98 74L98 74Q101 74 102 76Q103 78 103 82ZM115 90L115 90L115 88L115 88Q114 88 114 89Q114 89 113 89Q112 90 110 90Q109 90 108 89Q107 89 106 88Q106 87 105 86L105 86Q105 84 105 81L105 81L105 76Q105 76 107 75Q108 75 110 75L110 75Q113 75 113 76L113 76L113 80Q113 86 114 86L114 86Q114 86 114 85L114 85L114 76Q114 76 116 75Q118 75 120 75Q123 75 123 76L123 76L123 90Q123 97 113 97L113 97Q109 97 107 96L107 96Q106 95 106 95L106 95Q106 94 107 92Q107 91 108 91L108 91Q108 91 109 91L109 91Q111 92 112 92Q114 92 114 91Q115 91 115 90ZM131 96L131 96L131 77Q131 76 133 75Q135 75 137 75L137 75Q138 75 138 75Q139 75 139 75L139 75Q139 75 139 77L139 77L139 77Q139 77 140 76Q140 76 141 75Q141 75 142 75Q143 74 145 74Q146 74 147 75Q148 75 148 76Q149 77 149 78Q149 79 149 80Q149 81 149 82Q149 83 149 84Q149 86 149 87Q149 88 148 89Q148 90 147 91L147 91Q146 92 143 92L143 92Q142 92 141 92Q141 92 140 91L140 91Q140 90 139 90L139 90L139 90L139 90L140 92L140 96Q140 96 138 96Q136 96 134 96Q133 96 132 96Q131 96 131 96ZM141 83Q141 81 141 80Q141 79 140 79Q140 79 139 79L139 79L139 87Q139 88 140 88L140 88Q141 88 141 83L141 83ZM161 91L161 91L161 83Q161 81 161 80Q161 79 160 79L160 79Q159 79 159 79L159 79L159 91Q159 92 158 92Q156 92 154 92Q152 92 152 92Q151 92 151 91L151 91L151 70Q151 70 153 69Q155 69 157 69L157 69Q159 69 159 69L159 69Q159 70 159 70L159 70L159 74L159 76L159 76Q160 76 161 75L161 75Q162 74 164 74L164 74Q167 74 168 76Q169 78 169 82L169 82L169 91Q169 92 167 92Q166 92 164 92Q162 92 161 92Q161 92 161 91ZM180 92L180 92Q178 92 177 92Q175 91 174 91L174 91Q171 89 171 83L171 83Q171 78 174 76L174 76Q176 74 180 74L180 74Q182 74 183 74Q185 75 186 75Q187 76 188 77Q189 78 189 79Q190 81 190 83L190 83Q190 88 187 90Q185 92 180 92ZM179 86Q180 88 180 88Q180 88 180 88Q181 88 181 88Q181 88 181 86Q182 85 182 84Q182 82 182 81Q181 80 181 80Q181 79 181 79L181 79Q181 79 180 79Q180 79 180 79Q180 79 179 80Q179 81 179 83Q179 85 179 86ZM204 92Q203 92 201 92Q199 92 198 92Q197 92 195 91L195 91Q193 90 193 85L193 85L193 80L192 80Q191 80 191 79Q191 79 191 78Q191 76 191 75Q192 75 192 75L192 75L193 75L193 71Q193 70 195 69Q197 69 199 69L199 69Q201 69 201 70L201 70L201 75L204 75Q204 75 204 77L204 77Q204 78 204 79Q204 80 203 80L203 80L201 80L201 86Q201 86 202 87Q203 87 203 87Q204 87 204 88Q204 88 204 89L204 89Q204 91 204 92ZM215 92L215 92Q213 92 212 92Q210 91 209 91L209 91Q206 89 206 83L206 83Q206 78 209 76L209 76Q211 74 215 74L215 74Q217 74 218 74Q220 75 221 75Q222 76 223 77Q224 78 224 79Q225 81 225 83L225 83Q225 88 222 90Q220 92 215 92ZM214 86Q215 88 215 88Q215 88 215 88Q216 88 216 88Q216 88 216 86Q217 85 217 84Q217 82 217 81Q216 80 216 80Q216 79 216 79L216 79Q216 79 215 79Q215 79 215 79Q215 79 214 80Q214 81 214 83Q214 85 214 86Z"/></svg>
+<svg class="monster" viewBox="-52 -112 104 122" aria-hidden="true"><ellipse cx="0" cy="2" rx="42" ry="7" fill="#08424c"/><g stroke="#8d2420" stroke-width="5" stroke-linejoin="round"><path fill="#fff4dd" d="M14-86C18-100 30-108 40-106C40-92 36-80 30-74ZM-14-86C-18-100-30-108-40-106C-40-92-36-80-30-74Z"/><path fill="#f3403a" d="M-42-4C-50-48-40-92 0-92C40-92 50-48 42-4C36 4 26 4 21-3C14 4 6 4 0-3C-6 4-14 4-21-3C-26 4-36 4-42-4Z"/></g><g fill="#fff" stroke="#8d2420" stroke-width="3"><circle cx="-16" cy="-65" r="13"/><circle cx="16" cy="-65" r="13"/></g><g fill="#1c2b36"><circle cx="-16" cy="-61" r="7"/><circle cx="16" cy="-61" r="7"/></g><path fill="none" stroke="#1c2b36" stroke-width="4.5" stroke-linecap="round" d="M-13-43Q0-30 13-43"/></svg>
+<div class="bar"><i></i></div>
+<p hidden></p>
+<button hidden type="button" onclick="location.reload()">Try again</button>
+</div>
 <div id="root"></div>
-<script src="/munch-my-photo/_expo/static/js/web/index-43a163cfb883f132e8ef33e9b975eee4.js" defer></script>
+<script src="/munch-my-photo/_expo/static/js/web/index-2cf79e73b1b43196e15aafe55648421e.js" defer></script>
 </body>
 </html>
