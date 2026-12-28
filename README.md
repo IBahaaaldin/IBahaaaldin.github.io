@@ -47,3 +47,7 @@ Every section fills one screen on a laptop. Client logos are in `img/logos/`. A 
 ## Fonts
 
 Kufam and Readex Pro, both under the SIL Open Font License (see `fonts/`).
+
+## License
+
+The site's own code is under the MIT License. The folders `munch-my-photo/` and `apps/` are not: all rights reserved. See `LICENSE.txt`.

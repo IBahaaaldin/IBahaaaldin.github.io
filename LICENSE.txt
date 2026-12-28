@@ -19,3 +19,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-----------------------------------------------------------------------------
+
+The MIT License above does not cover these folders:
+
+  munch-my-photo/   the web version of the game Munch My Photo
+  apps/             the pages of the apps by Bahaa Mohammed
+
+Copyright (c) 2026 Bahaa Mohammed. All rights reserved. Their code, pictures,
+sounds, texts and names may not be copied, changed, published or sold without
+written permission. Open source parts and fonts inside them keep their own
+licenses.
